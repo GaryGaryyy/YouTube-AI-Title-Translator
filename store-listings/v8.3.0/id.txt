@@ -1,0 +1,51 @@
+🎬 JUDUL YOUTUBE DWIBAHASA — Terjemahan di atas, asli di bawah, langsung paham!
+
+Tanpa perlu arahkan kursor. Jelajahi video global dengan nyaman di beranda, pencarian, dan Shorts.
+
+━━━━━━━━━━━━━━
+✨ FITUR UNGGULAN
+━━━━━━━━━━━━━━
+
+📌 TAMPILAN DWIBAHASA · URUTAN BEBAS
+• Menampilkan terjemahan dan judul asli secara bersamaan
+• Bebas pilih urutan “Terjemahan dulu” atau “Asli dulu” kapan saja
+• Mendukung Beranda, Pencarian, Halaman Tonton, Shorts, dan YouTube Seluler
+
+⚡ LOKAL GRATIS + AI PAHAM KONTEKS
+• Siap pakai di Chrome 138+ dengan terjemahan perangkat (gratis, tanpa kunci API)
+• Mode AI opsional: pakai kunci API sendiri untuk model cloud atau lokal yang kompatibel
+• Tag topik otomatis di mode AI: [Teknologi] [Musik] [Hidup] [Finansial] [Game]
+
+🎯 LEWATI OTOMATIS · PINTASAN CEPAT
+• Otomatis melewati bahasa target dan bahasa lain yang sudah Anda kuasai
+• Tekan Alt+Shift+T untuk menjeda atau melanjutkan terjemahan seketika
+
+🚀 CACHE LOKAL · COBA ULANG SEKALI KLIK
+• Menyimpan terjemahan di browser untuk menghemat kuota dan permintaan
+• Klik badge gagal untuk langsung mencoba ulang
+
+━━━━━━━━━━━━━━
+🧭 MULAI DALAM 3 LANGKAH
+━━━━━━━━━━━━━━
+
+1️⃣ Pasang ekstensi, konfirmasi bahasa target, lalu sematkan ikon di toolbar
+2️⃣ Buka YouTube untuk terjemahan lokal otomatis (unduh paket bahasa di awal)
+3️⃣ Ingin gaya bahasa AI & tag topik? Klik ikon, pilih mode AI, lalu masukkan kunci API
+
+━━━━━━━━━━━━━━
+🔒 BAHASA & PRIVASI
+━━━━━━━━━━━━━━
+
+🌍 Mendukung 12 bahasa target dan 14 bahasa antarmuka
+
+Terjemahan berjalan di perangkat Anda dan tidak mengirim judul ke penyedia AI. Kunci dan pengaturan tetap disimpan di browser ini. Chrome mungkin mengunduh paket bahasa saat pertama kali digunakan.
+
+Kunci dan pengaturan disimpan di browser ini. Terjemahan AI dan pengujian konfigurasi mengirim judul serta kredensial yang diperlukan untuk memanggil API langsung ke penyedia pilihan Anda. Penyedia memprosesnya sesuai kebijakan privasinya.
+
+Jika disetujui, pengembang menerima total mingguan terjemahan, paket bahasa, verifikasi, kesalahan, dan versi ekstensi melalui Cloudflare selama maksimal 90 hari. Tanpa judul, URL, kunci, atau ID pengguna. Nonaktifkan kapan saja di Setelan lainnya.
+
+Apa yang ingin Anda bagikan?
+Kategori, teks, dan diagnostik yang Anda pilih akan dikirim ke pengembang melalui Cloudflare dan disimpan hingga 90 hari.
+
+Mengapa Anda menghapus ekstensi?
+Jika dikirim, alasan yang dipilih akan diteruskan ke pengembang melalui Cloudflare dan disimpan hingga 90 hari.

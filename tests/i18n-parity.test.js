@@ -76,3 +76,14 @@ test('_locales: 每个语言的 messages.json 可解析且包含商店三件套'
         }
     }
 });
+
+test('Each interface offers a translated retry hint and AI setup disclosure', () => {
+    const { WELCOME_TEXT } = require('../welcome-locales.js');
+    for (const [lang, copy] of Object.entries(content.CONTENT_TEXT)) {
+        if (lang !== 'en') {
+            assert.notEqual(copy.retryHint, content.CONTENT_TEXT.en.retryHint, lang);
+            assert.notEqual(WELCOME_TEXT[lang].aiNote, WELCOME_TEXT.en.aiNote, lang);
+        }
+        assert.ok(WELCOME_TEXT[lang].aiNote?.trim(), lang);
+    }
+});

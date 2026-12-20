@@ -42,13 +42,13 @@
 
 ---
 
-## 📌 Kürzliche Updates (v8.0.3)
+## 📌 Kürzliche Updates (v8.3.0)
 
-- **Funktioniert ohne API-Key**: Bei fehlendem Key wird automatisch auf die integrierte On-Device-Übersetzung von Chrome 138+ zurückgegriffen.
-- **Klick-Wiederholung**: Fehlgeschlagene Titel zeigen einen roten Indikator; ein Klick startet die Übersetzung erneut.
-- **DeepSeek V4 Thinking-Fix**: Thinking-Modus für V4-Modelle deaktiviert, um ein Abschneiden der JSON-Ausgabe zu verhindern.
-- Neues Popup mit Cache-Bereinigungs-Schaltfläche (inkl. Zähler), grüner Punkt auf Karten mit gespeichertem Key und Vorschau beim Konfigurationstest.
-- 12 neue Lokalisierungssprachen hinzugefügt (jetzt insgesamt 14 Oberflächensprachen).
+- Nach Zustimmung erhält der Entwickler über Cloudflare wöchentliche Summen zu Übersetzungen, Sprachpaketen, Prüfungen und Fehlern sowie die Erweiterungsversion. Maximal 90 Tage, ohne Titel, URLs, Schlüssel oder Nutzer-IDs. Jederzeit in weiteren Einstellungen abschaltbar.
+- **Was möchtest du mitteilen?**　Kategorie, Text und freiwillig angehängte Diagnosedaten werden über Cloudflare an den Entwickler gesendet und bis zu 90 Tage gespeichert.
+- **Warum hast du die Erweiterung deinstalliert?**　Bei der Übermittlung wird der gewählte Grund über Cloudflare an den Entwickler gesendet und bis zu 90 Tage gespeichert.
+
+[v8.3.0](RELEASE_NOTES_v8.3.0.md)
 
 ---
 
@@ -150,9 +150,13 @@ Wählen Sie **Custom**, um jeden mit OpenAI Chat Completions kompatiblen Dienst 
 
 Die integrierten KI-Anbieter sind OpenAI / Claude / DeepSeek; eigene OpenAI-kompatible Endpunkte werden ebenfalls unterstützt. Skripteinbindung und Seitenzugriff sind auf `https://www.youtube.com/*` und `https://m.youtube.com/*` begrenzt; der integrierte API-Zugriff auf `https://api.openai.com/*`, `https://api.anthropic.com/*` und `https://api.deepseek.com/*`; optionale Hostrechte für eigene Endpunkte werden beim Speichern angefordert.
 
-- **Keine Datenerfassung**: Wir verfolgen kein Nutzerverhalten und speichern keine persönlichen Daten.
-- **Rein lokaler Speicher**: API-Keys, Einstellungen und Cache verbleiben ausschließlich in Ihrem Browser (`chrome.storage.local`).
-- **Keine Zwischenserver**: Anfragen gehen direkt zum gewählten KI-Dienst oder bleiben lokal auf dem Gerät.
+- Die Übersetzung läuft auf Ihrem Gerät und sendet keine Titel an KI-Anbieter. Schlüssel und Einstellungen bleiben in diesem Browser.  Beim ersten Einsatz kann Chrome Sprachpakete herunterladen.
+- Schlüssel und Einstellungen werden in diesem Browser gespeichert. KI-Übersetzungen und Konfigurationstests senden Titel und die für den API-Aufruf nötigen Zugangsdaten direkt an den gewählten Anbieter. Dieser verarbeitet sie gemäß seiner eigenen Datenschutzerklärung.
+- Nach Zustimmung erhält der Entwickler über Cloudflare wöchentliche Summen zu Übersetzungen, Sprachpaketen, Prüfungen und Fehlern sowie die Erweiterungsversion. Maximal 90 Tage, ohne Titel, URLs, Schlüssel oder Nutzer-IDs. Jederzeit in weiteren Einstellungen abschaltbar.
+- **Was möchtest du mitteilen?**　Kategorie, Text und freiwillig angehängte Diagnosedaten werden über Cloudflare an den Entwickler gesendet und bis zu 90 Tage gespeichert.
+- **Warum hast du die Erweiterung deinstalliert?**　Bei der Übermittlung wird der gewählte Grund über Cloudflare an den Entwickler gesendet und bis zu 90 Tage gespeichert.
+
+[Datenschutzerklärung](PRIVACY.md)
 
 ---
 
@@ -182,7 +186,7 @@ Neben dem Titel erscheint ein rotes Fehlersymbol. Klicken Sie einfach darauf, um
 git clone https://github.com/GaryGaryyy/YouTube-AI-Title-Translator.git
 cd YouTube-AI-Title-Translator
 
-# Alle Tests ausführen (Node.js 18+, keine externen Abhängigkeiten)
+# Alle Tests ausführen (Node.js 24, keine externen Abhängigkeiten)
 npm test
 ```
 

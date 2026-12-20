@@ -42,16 +42,13 @@
 
 ---
 
-## 📌 Recent Updates (v8.1.0)
+## 📌 Recent Updates (v8.3.0)
 
-- Retained OpenAI / Claude / DeepSeek / custom OpenAI-compatible endpoints and refreshed models; retired presets migrate to custom endpoints and require saving to authorize access again
-- Explicit **On-device** and **AI translation** modes. On-device mode preserves saved keys, cancels cloud work that has not started, and uses a separate translation cache
-- Compact red-and-white popup with a fixed action area, collapsed extra settings, dark mode, and keyboard focus styles. Switching providers or modes preserves drafts within the current popup
-- The globe changes interface text and shows the full locale name. Choose the translation mode before the title target. Larger provider logos, a fixed save area, and privacy details keep the settings compact
-- **Verify & save** saves only after receiving a sample translation. **More settings → Save without verification** skips the test. A gray dot means a key is saved, green means the current configuration is verified, and orange means unsaved changes
-- Provider-specific reasoning parameters and output budgets, clearer parameter/auth/quota/model errors, and localized settings and error messages in all 14 UI languages
+- Try a real example on the welcome page. Switching back to on-device mode takes effect immediately. AI mode requires saving.
+- Changing custom endpoints separates cached translations. Repeated authentication errors stop automatic calls.
+- Opt-in reliability reports, previewable feedback, a permanent store review link and an optional uninstall survey.
 
-Changes and verification limits are recorded in the [8.1.0 release notes](RELEASE_NOTES_v8.1.0.md).
+[Release notes](RELEASE_NOTES_v8.3.0.md)
 
 ---
 
@@ -155,9 +152,14 @@ Remote endpoints require HTTPS. `localhost`, `127.0.0.1`, and `[::1]` may use HT
 
 Built-in AI providers are limited to OpenAI / Claude / DeepSeek, with custom OpenAI-compatible endpoints also supported. Page injection and access are limited to `https://www.youtube.com/*` and `https://m.youtube.com/*`; built-in API access is limited to `https://api.openai.com/*`, `https://api.anthropic.com/*`, and `https://api.deepseek.com/*`; optional host access for a custom endpoint is requested when saving it.
 
-- **Zero Data Collection**: We do not track browsing activity or collect any personal information.
-- **Local Storage Only**: API keys, preferences, and cache live entirely in your browser's `chrome.storage.local`.
-- **Mode-Specific Processing**: On-device mode processes titles locally. AI mode sends title text and the required API credentials directly to your selected provider or custom endpoint. The developer collects no data. **Verify & save** sends one sample title to the chosen endpoint. The info button in the footer opens the full privacy explanation.
+- On-device translation runs on your device and does not send titles to an AI provider. Keys and settings remain in this browser. Chrome may download language packs on first use.
+- Keys and settings are stored in this browser. AI translation and configuration tests send title text and the credentials needed for the API call directly to your chosen provider. That provider processes them under its own privacy policy.
+- If you opt in, the developer receives weekly totals for translation, language packs, checks and errors, plus the extension version, via Cloudflare for up to 90 days. No titles, URLs, keys or user IDs. Turn off anytime in More settings.
+- **What would you like to share?**　Your category, text and diagnostics you choose to include will be sent to the developer through Cloudflare and kept for up to 90 days.
+- **Why did you uninstall?**　If you submit, your selected reason will be sent to the developer through Cloudflare and kept for up to 90 days.
+- Sharing is off by default. Settings clicks, review state and display counts stay local. Feedback requires no login. Diagnostics are optional and can be previewed before sending. You can skip the post-uninstall survey.
+
+[Privacy policy](PRIVACY.md)
 
 ---
 
@@ -187,7 +189,7 @@ If an individual title fails to translate, a red status badge appears next to it
 git clone https://github.com/GaryGaryyy/YouTube-AI-Title-Translator.git
 cd YouTube-AI-Title-Translator
 
-# Run all unit tests (Node.js 18+ native test runner, zero third-party dependencies)
+# Run all unit tests (Node.js 24 native test runner, zero third-party dependencies)
 npm test
 ```
 

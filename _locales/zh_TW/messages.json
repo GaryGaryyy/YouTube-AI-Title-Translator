@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Traditional Chinese"
   },
   "extDescription": {
-    "message": "將 YouTube 標題翻譯成所選語言，並保留原文對照。設定與 API Key 僅儲存在本機瀏覽器。",
+    "message": "在 YouTube 同時查看譯文和原標題。可免費使用裝置端翻譯，或自備 API 金鑰使用 AI 翻譯和主題標籤。",
     "description": "Chrome Web Store extension description in Traditional Chinese"
   },
   "actionTitle": {

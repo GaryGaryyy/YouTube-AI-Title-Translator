@@ -1,4 +1,4 @@
-const { getBrowserDefaultLanguages, getBrowserLanguage, buildPublicConfig, getDisplayPreferences, isChineseLanguage } =
+const { waitForLocalEngine, getBrowserDefaultLanguages, getBrowserLanguage, buildPublicConfig, getDisplayPreferences, isChineseLanguage } =
     typeof require === "function" ? require("./shared.js") : globalThis.GaryShared;
 
 // ================= 配置区 =================
@@ -32,7 +32,7 @@ const CONTENT_TEXT = {
         failedPrefix: "Translation failed",
         retryHint: "Click to retry",
         extension: "Extension updated. Refresh the page.",
-        auth: "Invalid key",
+        auth: "Invalid API key",
         quota: "Quota or rate limit",
         model: "Model may be wrong",
         parse: "Unexpected model response",
@@ -55,7 +55,7 @@ const CONTENT_TEXT = {
         failedPrefix: "翻译失败",
         retryHint: "点击重试",
         extension: "插件已更新，请刷新页面",
-        auth: "Key 无效",
+        auth: "API 密钥无效",
         quota: "余额不足或被限流",
         model: "模型名可能错误",
         parse: "模型返回格式异常",
@@ -67,7 +67,7 @@ const TARGET_STATUS_TEXT = {
     en: {
         failedPrefix: "Translation failed",
         extension: "Extension updated. Refresh the page.",
-        auth: "Invalid key",
+        auth: "Invalid API key",
         quota: "Quota or rate limit",
         model: "Model may be wrong",
         parse: "Unexpected model response",
@@ -76,7 +76,7 @@ const TARGET_STATUS_TEXT = {
     "zh-Hans": {
         failedPrefix: "翻译失败",
         extension: "插件已更新，请刷新页面",
-        auth: "Key 无效",
+        auth: "API 密钥无效",
         quota: "余额不足或被限流",
         model: "模型名可能错误",
         parse: "模型返回格式异常",
@@ -85,16 +85,16 @@ const TARGET_STATUS_TEXT = {
     "zh-Hant": {
         failedPrefix: "翻譯失敗",
         extension: "擴充功能已更新，請重新整理頁面",
-        auth: "Key 無效",
-        quota: "額度不足或被限流",
+        auth: "API 金鑰無效",
+        quota: "額度不足或達到速率限制",
         model: "模型名稱可能錯誤",
         parse: "模型回傳格式異常",
-        network: "網路或服務商異常"
+        network: "網路或服務供應商異常"
     },
     ja: {
         failedPrefix: "翻訳失敗",
         extension: "拡張機能が更新されました。ページを再読み込みしてください。",
-        auth: "キーが無効です",
+        auth: "API キーが無効です",
         quota: "残高不足またはレート制限",
         model: "モデル名が間違っている可能性があります",
         parse: "モデルの応答形式が異常です",
@@ -103,7 +103,7 @@ const TARGET_STATUS_TEXT = {
     ko: {
         failedPrefix: "번역 실패",
         extension: "확장 프로그램이 업데이트되었습니다. 페이지를 새로고침하세요.",
-        auth: "Key가 유효하지 않습니다",
+        auth: "API 키가 유효하지 않습니다",
         quota: "잔액 부족 또는 속도 제한",
         model: "모델 이름이 잘못되었을 수 있습니다",
         parse: "모델 응답 형식 오류",
@@ -112,8 +112,8 @@ const TARGET_STATUS_TEXT = {
     th: {
         failedPrefix: "แปลล้มเหลว",
         extension: "ส่วนขยายอัปเดตแล้ว โปรดรีเฟรชหน้า",
-        auth: "Key ไม่ถูกต้อง",
-        quota: "โควตาไม่พอหรือถูกจำกัดความเร็ว",
+        auth: "คีย์ API ไม่ถูกต้อง",
+        quota: "โควตาไม่พอหรือจำนวนคำขอถูกจำกัด",
         model: "ชื่อโมเดลอาจไม่ถูกต้อง",
         parse: "รูปแบบคำตอบของโมเดลผิดปกติ",
         network: "เครือข่ายหรือผู้ให้บริการผิดพลาด"
@@ -121,8 +121,8 @@ const TARGET_STATUS_TEXT = {
     es: {
         failedPrefix: "Error de traducción",
         extension: "Extensión actualizada. Recarga la página.",
-        auth: "Key no válida",
-        quota: "Sin cuota o límite de velocidad",
+        auth: "Clave de API no válida",
+        quota: "Cuota insuficiente o límite de solicitudes alcanzado",
         model: "El modelo puede ser incorrecto",
         parse: "Formato de respuesta inesperado",
         network: "Error de red o proveedor"
@@ -130,7 +130,7 @@ const TARGET_STATUS_TEXT = {
     fr: {
         failedPrefix: "Échec de traduction",
         extension: "Extension mise à jour. Actualisez la page.",
-        auth: "Clé invalide",
+        auth: "Clé API invalide",
         quota: "Quota insuffisant ou limite atteinte",
         model: "Le nom du modèle est peut-être incorrect",
         parse: "Format de réponse inattendu",
@@ -139,8 +139,8 @@ const TARGET_STATUS_TEXT = {
     de: {
         failedPrefix: "Übersetzung fehlgeschlagen",
         extension: "Erweiterung aktualisiert. Seite neu laden.",
-        auth: "Ungültiger Key",
-        quota: "Kein Kontingent oder Ratenlimit",
+        auth: "Ungültiger API-Schlüssel",
+        quota: "Kontingent oder Anfragelimit erreicht",
         model: "Modellname möglicherweise falsch",
         parse: "Unerwartetes Antwortformat",
         network: "Netzwerk- oder Anbieterfehler"
@@ -148,8 +148,8 @@ const TARGET_STATUS_TEXT = {
     pt: {
         failedPrefix: "Falha na tradução",
         extension: "Extensão atualizada. Atualize a página.",
-        auth: "Key inválida",
-        quota: "Sem cota ou limite de taxa",
+        auth: "Chave de API inválida",
+        quota: "Cota insuficiente ou limite de requisições atingido",
         model: "O nome do modelo pode estar errado",
         parse: "Formato de resposta inesperado",
         network: "Erro de rede ou provedor"
@@ -157,7 +157,7 @@ const TARGET_STATUS_TEXT = {
     id: {
         failedPrefix: "Terjemahan gagal",
         extension: "Ekstensi diperbarui. Segarkan halaman.",
-        auth: "Key tidak valid",
+        auth: "Kunci API tidak valid",
         quota: "Kuota habis atau dibatasi",
         model: "Nama model mungkin salah",
         parse: "Format respons model tidak sesuai",
@@ -166,7 +166,7 @@ const TARGET_STATUS_TEXT = {
     vi: {
         failedPrefix: "Dịch thất bại",
         extension: "Tiện ích đã cập nhật. Hãy tải lại trang.",
-        auth: "Key không hợp lệ",
+        auth: "Khóa API không hợp lệ",
         quota: "Hết hạn mức hoặc bị giới hạn tốc độ",
         model: "Tên mô hình có thể sai",
         parse: "Định dạng phản hồi không hợp lệ",
@@ -191,34 +191,56 @@ Object.entries({
     vi: "Chưa thể dịch trên thiết bị. Nhấp để thử lại; có thể cần tải gói ngôn ngữ."
 }).forEach(([code, local]) => { TARGET_STATUS_TEXT[code].local = local; });
 
+const UI_ONLY_ERROR_TEXT = {
+    ru: { extension: "Расширение обновлено. Перезагрузите страницу.", auth: "Недействительный ключ API",
+        quota: "Недостаточно квоты или достигнут лимит запросов", model: "Возможно, неверное имя модели",
+        parse: "Неожиданный формат ответа модели", network: "Ошибка сети или поставщика сервиса" },
+    ar: { extension: "تم تحديث الإضافة. أعد تحميل الصفحة.", auth: "مفتاح API غير صالح",
+        quota: "الحصة غير كافية أو تم بلوغ حد الطلبات", model: "قد يكون اسم النموذج غير صحيح",
+        parse: "تنسيق استجابة النموذج غير متوقع", network: "خطأ في الشبكة أو مزود الخدمة" },
+    hi: { extension: "एक्सटेंशन अपडेट हो गया है। पेज फिर से लोड करें।", auth: "API कुंजी अमान्य है",
+        quota: "कोटा कम है या अनुरोधों की दर सीमा पूरी हो गई है", model: "मॉडल का नाम गलत हो सकता है",
+        parse: "मॉडल की प्रतिक्रिया का प्रारूप अप्रत्याशित है", network: "नेटवर्क या सेवा प्रदाता की त्रुटि" }
+};
+
 [
-    ["ja", "元のタイトル", "状態", "設定", "拡張機能を設定してください", "キュー", "待機中...", "翻訳中...", "完了", "キャッシュ済み", "翻訳失敗"],
-    ["ko", "원본 제목", "상태", "설정", "확장 프로그램을 설정하세요", "대기", "대기 중...", "번역 중...", "완료", "캐시됨", "번역 실패"],
-    ["th", "ชื่อเดิม", "สถานะ", "ตั้งค่า", "โปรดตั้งค่าส่วนขยาย", "คิว", "กำลังรอ...", "กำลังแปล...", "เสร็จแล้ว", "แคชแล้ว", "แปลล้มเหลว"],
-    ["es", "Original", "Estado", "Config", "Configura la extensión", "Cola", "En cola...", "Traduciendo...", "Listo", "En caché", "Error de traducción"],
-    ["fr", "Original", "État", "Config", "Configurez l'extension", "File", "En attente...", "Traduction...", "Terminé", "En cache", "Échec de traduction"],
-    ["de", "Original", "Status", "Setup", "Erweiterung konfigurieren", "Warteschlange", "Wartet...", "Übersetzt...", "Fertig", "Cache", "Übersetzung fehlgeschlagen"],
-    ["pt", "Original", "Status", "Config", "Configure a extensão", "Fila", "Na fila...", "Traduzindo...", "Concluído", "Em cache", "Falha na tradução"],
-    ["id", "Asli", "Status", "Atur", "Konfigurasikan ekstensi", "Antrean", "Mengantre...", "Menerjemahkan...", "Selesai", "Cache", "Terjemahan gagal"],
-    ["vi", "Gốc", "Trạng thái", "Cài đặt", "Hãy cấu hình tiện ích", "Hàng đợi", "Đang chờ...", "Đang dịch...", "Xong", "Đã lưu đệm", "Dịch thất bại"],
-    ["ru", "Оригинал", "Статус", "Настр.", "Настройте расширение", "Очередь", "В очереди...", "Перевод...", "Готово", "Из кэша", "Ошибка перевода"],
-    ["ar", "الأصل", "الحالة", "إعداد", "يرجى إعداد الإضافة", "قائمة", "في الانتظار...", "جار الترجمة...", "تم", "مخزن", "فشل الترجمة"],
-    ["hi", "मूल", "स्थिति", "सेटअप", "एक्सटेंशन कॉन्फ़िगर करें", "कतार", "कतार में...", "अनुवाद हो रहा...", "पूर्ण", "कैश", "अनुवाद विफल"]
-].forEach(([code, original, status, unconfiguredTag, unconfiguredTitle, queuedTag, queuedTitle, translatingTitle, completedStatus, cachedStatus, failedPrefix]) => {
+    ["ja", "元のタイトル", "状態", "設定", "拡張機能を設定してください", "未設定", "キュー", "待機中...", "翻訳中...", "完了", "キャッシュ済み", "翻訳失敗", "クリックして再試行", "AI"],
+    ["ko", "원본 제목", "상태", "설정", "확장 프로그램을 설정하세요", "설정되지 않음", "대기", "대기 중...", "번역 중...", "완료", "캐시됨", "번역 실패", "클릭하여 다시 시도", "AI"],
+    ["th", "ชื่อเดิม", "สถานะ", "ตั้งค่า", "โปรดตั้งค่าส่วนขยาย", "ยังไม่ได้ตั้งค่า", "คิว", "กำลังรอ...", "กำลังแปล...", "เสร็จแล้ว", "แคชแล้ว", "แปลล้มเหลว", "คลิกเพื่อลองอีกครั้ง", "AI"],
+    ["es", "Original", "Estado", "Ajustes", "Configura la extensión", "Sin configurar", "Cola", "En cola...", "Traduciendo...", "Listo", "En caché", "Error de traducción", "Haz clic para reintentar", "IA"],
+    ["fr", "Original", "État", "Configuration", "Configurez l’extension", "Non configurée", "File d’attente", "En attente...", "Traduction en cours...", "Terminé", "En cache", "Échec de traduction", "Cliquez pour réessayer", "IA"],
+    ["de", "Original", "Status", "Einrichtung", "Erweiterung konfigurieren", "Nicht konfiguriert", "Warteschlange", "In Warteschlange...", "Wird übersetzt...", "Fertig", "Im Cache", "Übersetzung fehlgeschlagen", "Zum Wiederholen klicken", "KI"],
+    ["pt", "Original", "Status", "Configuração", "Configure a extensão", "Não configurada", "Fila", "Na fila...", "Traduzindo...", "Concluído", "Em cache", "Falha na tradução", "Clique para tentar novamente", "IA"],
+    ["id", "Judul asli", "Status", "Setelan", "Konfigurasikan ekstensi", "Belum dikonfigurasi", "Antrean", "Mengantre...", "Menerjemahkan...", "Selesai", "Tersimpan di cache", "Terjemahan gagal", "Klik untuk mencoba lagi", "AI"],
+    ["vi", "Tiêu đề gốc", "Trạng thái", "Cài đặt", "Hãy cấu hình tiện ích", "Chưa được cấu hình", "Hàng đợi", "Đang chờ...", "Đang dịch...", "Xong", "Đã lưu vào bộ nhớ đệm", "Dịch thất bại", "Nhấp để thử lại", "AI"],
+    ["ru", "Оригинал", "Статус", "Настр.", "Настройте расширение", "Не настроено", "Очередь", "В очереди...", "Перевод...", "Готово", "Из кэша", "Ошибка перевода", "Нажмите, чтобы повторить попытку", "ИИ"],
+    ["ar", "العنوان الأصلي", "الحالة", "إعداد", "يرجى إعداد الإضافة", "لم يتم الإعداد", "قائمة الانتظار", "في الانتظار...", "جارٍ الترجمة...", "تم", "من ذاكرة التخزين المؤقت", "فشل الترجمة", "انقر لإعادة المحاولة", "ذكاء اصطناعي"],
+    ["hi", "मूल शीर्षक", "स्थिति", "सेटअप", "एक्सटेंशन कॉन्फ़िगर करें", "कॉन्फ़िगर नहीं किया गया", "कतार", "कतार में...", "अनुवाद हो रहा है...", "पूर्ण", "कैश से", "अनुवाद विफल", "दोबारा कोशिश करने के लिए क्लिक करें", "AI"]
+].forEach(([code, original, status, unconfiguredTag, unconfiguredTitle, unconfiguredStatus, queuedTag, queuedTitle, translatingTitle, completedStatus, cachedStatus, failedPrefix, retryHint, translatingTag]) => {
+    // Error titles follow the translation target, while the rest of the badge follows the interface language.
+    const errors = TARGET_STATUS_TEXT[code] || UI_ONLY_ERROR_TEXT[code];
     CONTENT_TEXT[code] = Object.assign({}, CONTENT_TEXT.en, {
         original,
         status,
         unconfiguredTag,
         unconfiguredTitle,
-        unconfiguredStatus: unconfiguredTitle,
+        unconfiguredStatus,
         queuedTag,
         queuedTitle,
         queuedStatus: queuedTitle,
+        translatingTag,
         translatingTitle,
         translatingStatus: translatingTitle,
         completedStatus,
         cachedStatus,
-        failedPrefix
+        failedPrefix,
+        retryHint,
+        extension: errors.extension,
+        auth: errors.auth,
+        quota: errors.quota,
+        model: errors.model,
+        parse: errors.parse,
+        network: errors.network
     });
 });
 
@@ -229,13 +251,13 @@ Object.entries({
     "ko": "클릭하여 {language} 언어 팩 다운로드",
     "th": "คลิกเพื่อดาวน์โหลดชุดภาษา{language}",
     "es": "Haz clic para descargar el paquete de {language}",
-    "fr": "Cliquez pour télécharger le pack de langue {language}",
+    "fr": "Cliquez pour télécharger le pack linguistique ({language})",
     "de": "Klicken, um das Sprachpaket für {language} herunterzuladen",
-    "pt": "Clique para baixar o pacote de idioma {language}",
+    "pt": "Clique para baixar o pacote de idioma ({language})",
     "id": "Klik untuk mengunduh paket bahasa {language}",
     "vi": "Nhấp để tải gói ngôn ngữ {language}",
     "ru": "Нажмите, чтобы скачать языковой пакет: {language}",
-    "ar": "انقر لتنزيل حزمة اللغة {language}",
+    "ar": "انقر لتنزيل حزمة اللغة ({language})",
     "hi": "{language} भाषा पैक डाउनलोड करने के लिए क्लिक करें"
 }).forEach(([code, text]) => { CONTENT_TEXT[code].downloadLanguagePack = text; });
 
@@ -256,6 +278,22 @@ Object.entries({
     "hi": "डिवाइस पर भाषा पहचान डाउनलोड और चालू करने के लिए क्लिक करें"
 }).forEach(([code, text]) => { CONTENT_TEXT[code].downloadDetector = text; });
 
+const AUTH_BLOCKED_TEXT = {
+    en: "AI translation stopped after repeated authentication failures. Check your API key in settings.",
+    "zh-Hans": "多次身份验证失败，AI 翻译已停止。请在设置中检查 API 密钥。",
+    ja: "認証に繰り返し失敗したため、AI 翻訳を停止しました。設定で API キーを確認してください。",
+    ko: "인증이 여러 번 실패해 AI 번역을 중단했습니다. 설정에서 API 키를 확인하세요.",
+    th: "หยุดแปลด้วย AI เพราะการยืนยันตัวตนล้มเหลวหลายครั้ง โปรดตรวจสอบคีย์ API ในการตั้งค่า",
+    es: "La traducción con IA se ha detenido tras varios fallos de autenticación. Revisa la clave de API en los ajustes.",
+    fr: "La traduction par IA a été arrêtée après plusieurs échecs d’authentification. Vérifiez la clé API dans les réglages.",
+    de: "KI-Übersetzung nach mehreren Authentifizierungsfehlern gestoppt. Prüfe deinen API-Schlüssel in den Einstellungen.",
+    pt: "A tradução por IA parou após várias falhas de autenticação. Verifique a chave de API nas configurações.",
+    id: "Terjemahan AI berhenti setelah autentikasi gagal beberapa kali. Periksa kunci API di setelan.",
+    vi: "Đã dừng dịch bằng AI sau nhiều lần xác thực thất bại. Hãy kiểm tra khóa API trong phần cài đặt.",
+    ru: "Перевод с ИИ остановлен после нескольких ошибок аутентификации. Проверьте ключ API в настройках.",
+    ar: "توقفت الترجمة بالذكاء الاصطناعي بعد فشل المصادقة عدة مرات. تحقق من مفتاح API في الإعدادات.",
+    hi: "कई बार प्रमाणीकरण विफल होने के कारण AI अनुवाद रुक गया है। सेटिंग में API कुंजी जाँचें।"
+};
 const SETUP_TEXT_KEYS = ["setupUnsupported", "setupUnavailable", "setupAi", "openSetup", "closeSetup"];
 const SETUP_TEXT = {
     en: ["This browser doesn’t support on-device title translation.", "On-device translation is unavailable for some titles. You can use AI translation.", "Set up an AI API key to translate titles.", "Open settings", "Close"],
@@ -274,6 +312,7 @@ const SETUP_TEXT = {
     hi: ["यह ब्राउज़र डिवाइस पर शीर्षकों के अनुवाद की सुविधा नहीं देता।", "कुछ शीर्षकों का अनुवाद डिवाइस पर संभव नहीं है। आप AI अनुवाद का इस्तेमाल कर सकते हैं।", "शीर्षकों का अनुवाद करने के लिए AI की API कुंजी सेट करें।", "सेटिंग खोलें", "बंद करें"]
 };
 for (const [code, values] of Object.entries(SETUP_TEXT)) {
+    CONTENT_TEXT[code].authBlocked = AUTH_BLOCKED_TEXT[code];
     SETUP_TEXT_KEYS.forEach((key, index) => { CONTENT_TEXT[code][key] = values[index]; });
 }
 
@@ -308,7 +347,7 @@ function localizeTag(tag) {
     return labels[TARGET_LANGUAGE] || labels[UI_LANGUAGE] || labels.en;
 }
 
-console.log("🚀 Gary插件 v8.2.0 已启动");
+console.log("🚀 Gary插件 v8.3.0 已启动");
 
 // 页面只保留本页热缓存；持久化与跨标签页查询由 SW 管理。
 const CACHE_LIMIT = 2000;
@@ -334,7 +373,9 @@ function normalizeCachedResult(value) {
 
 function getLookupKeys(text) {
     const key = getCacheKey(text);
-    return TRANSLATION_MODE === "ai" && aiCacheScope && aiCacheScope === legacyAiCacheScope
+    let initialScope = false;
+    try { initialScope = JSON.parse(aiCacheScope).length === 2; } catch (e) { /* No legacy scope. */ }
+    return TRANSLATION_MODE === "ai" && initialScope && aiCacheScope === legacyAiCacheScope
         ? [key, getCacheKey(text, TARGET_LANGUAGE, "ai", "")] : [key];
 }
 
@@ -453,6 +494,18 @@ function initConfig() {
     let receivedUpdate = false;
     chrome.runtime.onMessage?.addListener(msg => {
         if (msg?.type === "cacheCleared") clearPageCache(msg.clearedAt);
+        if (msg?.type === "aiAuthRecovered") {
+            if (TRANSLATION_MODE === "ai" && aiAuthBlocked) {
+                aiAuthBlocked = false;
+                translationGeneration++;
+                resetAllRenderedTranslations();
+                setupBanner?.remove();
+                setupBanner = null;
+                setupBannerDismissed = false;
+                scheduleProcess();
+            }
+            return;
+        }
         if (msg?.type !== "configUpdated" || !msg.config) return;
         receivedUpdate = true;
         const wasEnabled = ENABLED;
@@ -462,6 +515,7 @@ function initConfig() {
         setupBanner = null;
         setupBannerDismissed = false;
         CONFIG_READY = true;
+        resetAiDispatchState();
         if (wasEnabled === ENABLED) {
             // 凭证或端点变更也会通知页面，即使这次公开配置内容相同。
             if (generation === translationGeneration) translationGeneration++;
@@ -596,6 +650,16 @@ function renderSuccess(box, result) {
     setBadgeState(box, "done");
 }
 
+function renderTranslatedBadge(box, result, cached = false) {
+    const candidate = box.garyTitle;
+    if (candidate && isUnchangedTranslation(candidate.text, result.translatedTitle)) {
+        skipDuplicateTranslation({ ...candidate, box });
+        return;
+    }
+    renderSuccess(box, result);
+    trackDisplay(box, result, cached);
+}
+
 function getFriendlyErrorText(error) {
     const type = error && error.type ? error.type : "";
     if (type === "extension") return getTargetText("extension");
@@ -610,14 +674,17 @@ function getFriendlyErrorText(error) {
 function makeRuntimeError(error) {
     const message = error && error.message ? error.message : String(error || "");
     if (message.includes("Extension context invalidated")) {
-        return { type: "extension", message };
+        return { type: "extension" };
     }
-    return { type: "network", message };
+    return { type: "network" };
 }
 
 function safeErrorCode(error) {
-    const raw = typeof error?.detail === "string" ? error.detail : "";
-    return /^[A-Za-z0-9_-]{1,40}$/.test(raw) ? raw : "";
+    const status = error?.detail?.status;
+    if (Number.isInteger(status) && status >= 100 && status <= 599) return String(status);
+    const localCodes = ["NotAllowedError", "NotSupportedError", "InvalidStateError", "UnknownError", "OperationError",
+        "AbortError", "DetectorError", "EmptyDetection", "TranslatorUnavailable", "TranslateError", "EmptyTranslation"];
+    return error?.type === "local" && localCodes.includes(error.detail) ? error.detail : "";
 }
 
 function renderError(box, error) {
@@ -629,7 +696,8 @@ function renderError(box, error) {
     const code = safeErrorCode(error);
     if (tag)   { tag.classList.add('gary-error');   tag.textContent = "❌"; }
     if (title) { title.classList.add('gary-error'); title.textContent = `${failedPrefix}: ${reason}`; }
-    setBoxTooltip(box, box.dataset.garyOriginal || "", `${failedPrefix}: ${reason}${code ? ` [${code}]` : ""}\n${getText("retryHint")}`);
+    const hint = error?.type === "auth" && error?.detail?.blocked ? getText("openSetup") : getText("retryHint");
+    setBoxTooltip(box, box.dataset.garyOriginal || "", `${failedPrefix}: ${reason}${code ? ` [${code}]` : ""}\n${hint}`);
 }
 
 // --- 内置翻译兜底（Chrome 138+ Translator / LanguageDetector，设备端、无需 Key） ---
@@ -652,14 +720,14 @@ function createBuiltinDetector() {
     let creating;
     try { creating = LanguageDetector.create(); }
     catch (e) { creating = Promise.reject(e); }
-    builtinDetectorPromise = Promise.resolve(creating)
+    builtinDetectorPromise = waitForLocalEngine(creating)
         .then(detector => {
             if (!detector) throw new Error("Language detector unavailable");
             builtinDetectorAvailability = null;
             return detector;
         })
         .catch(e => {
-            console.warn("[Gary] LanguageDetector 创建失败:", e);
+            console.warn("[Gary] LanguageDetector error");
             builtinDetectorPromise = null;
             builtinDetectorAvailability = e.name === "NotAllowedError" ? Promise.resolve("downloadable") : null;
             throw e;
@@ -685,6 +753,11 @@ async function getBuiltinDetector() {
 async function readBuiltinSource(text) {
     try {
         const { detector, state } = await getBuiltinDetector();
+        if (!detector && state === "unavailable") {
+            // Chrome may support the translator even when the separate detector is unavailable.
+            const source = await detectAiSourceLanguageWithTimeout(text) || inferScriptSourceLanguage(text);
+            return source && source !== "und" ? { source } : { state };
+        }
         if (!detector) return { state };
         const results = await detector.detect(text);
         const pick = results?.find(item => item?.detectedLanguage && item.detectedLanguage !== "und" &&
@@ -742,11 +815,11 @@ function createBuiltinTranslatorSession(source, target) {
         let creation;
         try { creation = Translator.create({ sourceLanguage: builtinLanguageCode(source), targetLanguage: builtinLanguageCode(target) }); }
         catch (e) {
-            console.warn("[Gary] Translator 创建失败:", key, e?.name || "Error", e?.message || e);
+            console.warn("[Gary] Translator error");
             if (e?.name === "NotAllowedError") builtinPairAvailability.delete(key);
             return Promise.resolve({ translator: null, error: e });
         }
-        builtinTranslators.set(key, Promise.resolve(creation).then(translator => {
+        builtinTranslators.set(key, waitForLocalEngine(creation).then(translator => {
             if (!translator) throw new Error("Translator unavailable");
             builtinPairAvailability.delete(key);
             for (const box of builtinDownloadBoxes) {
@@ -757,7 +830,7 @@ function createBuiltinTranslatorSession(source, target) {
             }
             return { translator, error: null };
         }).catch(e => {
-            console.warn("[Gary] Translator 创建失败:", key, e?.name || "Error", e?.message || e);
+            console.warn("[Gary] Translator error");
             builtinTranslators.delete(key);
             if (e?.name === "NotAllowedError") builtinPairAvailability.delete(key);
             return { translator: null, error: e };
@@ -816,7 +889,7 @@ async function translateBuiltin(text, targetLanguage) {
         if (!translator) return null;
         return await translator.translate(text);
     } catch (e) {
-        console.warn("[Gary] 内置翻译失败:", e);
+        console.warn("[Gary] Local translation error");
         return null;
     }
 }
@@ -848,6 +921,9 @@ function attachTitleBadge(el, targetElement, isMainTitle, box, text) {
             e.preventDefault();
             if (!isCurrentBox(box, box.garyTitle, generation)) return;
             if (box.dataset.garyDownloadKind === "detector") retryBuiltinDetector(box);
+            else if (USER_CONFIG.configured && aiAuthBlocked) {
+                try { chrome.runtime.sendMessage({ type: "openSetup" })?.catch?.(() => {}); } catch (e) {}
+            }
             else if (USER_CONFIG.configured) translateChunk([{ text, box, el, targetElement }]);
             else translateBuiltinIntoBox(text, box, box.dataset.garyTarget || TARGET_LANGUAGE,
                 box.dataset.garySource || inferScriptSourceLanguage(text), box.dataset.garyState === "download");
@@ -972,7 +1048,7 @@ async function translateBuiltinIntoBox(text, box, requestLanguage, source, downl
         builtinDownloadBoxes.delete(box);
         translatedTitle = await translator.translate(text);
     } catch (e) {
-        console.warn("[Gary] 本机翻译执行失败:", `${source || "?"}→${requestLanguage}`, e?.name || "Error", e?.message || e);
+        console.warn("[Gary] Local translation error");
         if (source && ["InvalidStateError", "UnknownError", "OperationError"].includes(e?.name)) {
             builtinTranslators.delete(getBuiltinPairKey(source, requestLanguage));
         }
@@ -988,7 +1064,7 @@ async function translateBuiltinIntoBox(text, box, requestLanguage, source, downl
     }
     if (translatedTitle) {
         recordLocalMetric(true);
-        if (isCurrentBox(box, box.garyTitle, generation)) renderSuccess(box, { tag: BUILTIN_TAG, translatedTitle });
+        if (isCurrentBox(box, box.garyTitle, generation)) renderTranslatedBadge(box, { tag: BUILTIN_TAG, translatedTitle });
         if (requestCacheEpoch === localCacheEpoch) {
             cacheSet(text, { tag: BUILTIN_TAG, translatedTitle }, requestLanguage, "", requestStartedAt);
         }
@@ -999,7 +1075,7 @@ async function translateBuiltinIntoBox(text, box, requestLanguage, source, downl
 }
 
 // 无 Key 用户的内置翻译流程：先判源语言和语言对可用性，再决定渲染哪种 badge
-async function processBuiltinCandidate({ text, el, targetElement, isMainTitle, box, cached }) {
+async function processBuiltinCandidate({ text, el, targetElement, isMainTitle, box, cached, discoveredAt }) {
     const requestLanguage = TARGET_LANGUAGE;
     const generation = translationGeneration;
     const cacheEpoch = localCacheEpoch;
@@ -1022,10 +1098,15 @@ async function processBuiltinCandidate({ text, el, targetElement, isMainTitle, b
         skipDuplicateTranslation({ ...candidate, box });
         return;
     }
+    markDisplayOpportunity(box || targetElement, discoveredAt);
     if (cached && cacheEpoch === localCacheEpoch) {
+        if (isUnchangedTranslation(text, cached.translatedTitle)) {
+            skipDuplicateTranslation({ ...candidate, box });
+            return;
+        }
         const cachedBox = createSafeBadge(localizeTag(cached.tag), cached.translatedTitle, isMainTitle,
             text, getText("cachedStatus"), "done", targetElement);
-        attachTitleBadge(el, targetElement, isMainTitle, cachedBox, text);
+        if (attachTitleBadge(el, targetElement, isMainTitle, cachedBox, text)) trackDisplay(cachedBox, cached, true);
         return;
     }
     if (source?.toLowerCase() === "zh") source = inferChineseScript(text, getChineseScript(requestLanguage)) || source;
@@ -1090,6 +1171,8 @@ function isCurrentTitle({ text, el, targetElement }, generation) {
 function discardBox(box) {
     detectorDownloadBoxes.delete(box);
     builtinDownloadBoxes.delete(box);
+    pendingDisplayBoxes.delete(box);
+    waitingAiBoxes.delete(box);
     box.remove?.();
 }
 
@@ -1150,6 +1233,9 @@ function resetTitleProcessingState(el, targetElement) {
 function resetAllRenderedTranslations() {
     detectorDownloadBoxes.clear();
     builtinDownloadBoxes.clear();
+    pendingDisplayBoxes.clear();
+    waitingAiBoxes.clear();
+    queuedAiItems.length = 0;
     document.querySelectorAll('.gary-cn-box[data-gary-role="translation"]').forEach(box => box.remove());
     document.querySelectorAll('[data-gary-done], [data-gary-original], .gary-en-sub, .gary-original-source-hidden').forEach(el => {
         el.removeAttribute('data-gary-done');
@@ -1303,6 +1389,205 @@ const VIDEO_CARD_SELECTORS = [
     "ytm-video-with-context-renderer", "ytm-compact-video-renderer"
 ].join(", ");
 
+function isActuallyVisible(el) {
+    if (!el?.isConnected || document.hidden || document.visibilityState === "hidden") return false;
+    const rect = el.getBoundingClientRect?.();
+    if (!rect || rect.width <= 0 || rect.height <= 0 || rect.bottom <= 0 || rect.top >= window.innerHeight) return false;
+    if (Number.isFinite(window.innerWidth) && (rect.right <= 0 || rect.left >= window.innerWidth)) return false;
+    if (el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true, contentVisibilityAuto: true })) return false;
+    const style = window.getComputedStyle?.(el);
+    if (style?.visibility === "hidden" || style?.visibility === "collapse" || style?.display === "none" || style?.opacity === "0") return false;
+    // A carousel can clip a card even while the card lies inside the window.
+    let left = Math.max(0, rect.left), right = Math.min(window.innerWidth, rect.right);
+    let top = Math.max(0, rect.top), bottom = Math.min(window.innerHeight, rect.bottom);
+    for (let parent = el.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
+        const css = window.getComputedStyle?.(parent);
+        if (!css) break;
+        if (css.opacity === "0") return false;
+        if (css.display === "contents" || (css.overflowX === "visible" && css.overflowY === "visible")) continue;
+        const clip = parent.getBoundingClientRect();
+        if (css.overflowX && css.overflowX !== "visible") {
+            left = Math.max(left, clip.left);
+            right = Math.min(right, clip.right);
+        }
+        if (css.overflowY && css.overflowY !== "visible") {
+            top = Math.max(top, clip.top);
+            bottom = Math.min(bottom, clip.bottom);
+        }
+        if (left >= right || top >= bottom) return false;
+    }
+    return true;
+}
+
+const pendingDisplayBoxes = new Set();
+let displayedCardKeys = new Set();
+let displayedCards = new WeakMap();
+let displayRoute = window.location?.href;
+let firstOpportunityAt = null;
+let firstDisplayRecorded = false;
+let pageHiddenAt = null;
+let hiddenDuration = 0;
+
+function foregroundTime() {
+    const now = Date.now();
+    return now - hiddenDuration - (pageHiddenAt === null ? 0 : now - pageHiddenAt);
+}
+
+function updateDisplayRoute() {
+    const route = window.location?.href;
+    if (route === displayRoute) return;
+    displayRoute = route;
+    displayedCardKeys = new Set();
+    displayedCards = new WeakMap();
+    firstOpportunityAt = null;
+    firstDisplayRecorded = false;
+    translationGeneration++;
+    resetAllRenderedTranslations();
+}
+
+function markDisplayOpportunity(element, discoveredAt) {
+    if (firstDisplayRecorded || (discoveredAt == null && !isActuallyVisible(element))) return;
+    const startedAt = discoveredAt ?? foregroundTime();
+    firstOpportunityAt = firstOpportunityAt === null ? startedAt : Math.min(firstOpportunityAt, startedAt);
+}
+
+function trackDisplay(box, result, cached) {
+    if (!box.garyTitle || isUnchangedTranslation(box.garyTitle.text, result.translatedTitle)) return;
+    box.garyDisplay = { engine: result.tag === BUILTIN_TAG ? "local" : "ai", cached };
+    pendingDisplayBoxes.add(box);
+    flushPendingDisplays();
+}
+
+function flushPendingDisplays() {
+    for (const box of pendingDisplayBoxes) {
+        const candidate = box.garyTitle;
+        if (!box.isConnected || !candidate || box.garyGeneration !== translationGeneration ||
+            !isCurrentTitle(candidate, box.garyGeneration) || scannedTitles.get(candidate.el) !== candidate.owner) {
+            pendingDisplayBoxes.delete(box);
+            continue;
+        }
+        if (!isActuallyVisible(box)) continue;
+        pendingDisplayBoxes.delete(box);
+        const link = candidate.targetElement.closest("a");
+        const href = link?.href;
+        const card = candidate.el.closest(VIDEO_CARD_SELECTORS) || candidate.targetElement.parentElement || candidate.el;
+        const key = JSON.stringify([href || "", candidate.text]);
+        if (href ? displayedCardKeys.has(key) : displayedCards.get(card) === key) continue;
+        if (href) displayedCardKeys.add(key);
+        else displayedCards.set(card, key);
+        const metric = { type: "recordDisplay", ...box.garyDisplay };
+        if (!firstDisplayRecorded) {
+            const now = foregroundTime();
+            const elapsed = Math.max(0, now - (firstOpportunityAt ?? now));
+            metric.latency = elapsed < 3000 ? "fast" : elapsed < 10000 ? "medium" : "slow";
+            firstDisplayRecorded = true;
+        }
+        try { chrome.runtime.sendMessage(metric)?.catch?.(() => {}); } catch (e) { /* Do not interrupt translation. */ }
+    }
+}
+
+function onPageVisibilityChange() {
+    if (document.hidden || document.visibilityState === "hidden") pageHiddenAt ??= Date.now();
+    else {
+        if (pageHiddenAt !== null) hiddenDuration += Date.now() - pageHiddenAt;
+        pageHiddenAt = null;
+        scheduleProcess();
+    }
+}
+
+const deferredAiTitles = new WeakMap();
+const waitingAiBoxes = new Set();
+const queuedAiItems = [];
+const MAX_PAGE_AI_CHUNKS = 2;
+let activeAiChunks = 0;
+let aiAuthBlocked = false;
+let aiRetryAt = 0;
+let aiRetryTimer = null;
+let scrollSettling = false;
+let scrollSettleTimer = null;
+
+function resetAiDispatchState() {
+    aiAuthBlocked = false;
+    aiRetryAt = 0;
+    clearTimeout(aiRetryTimer);
+    aiRetryTimer = null;
+    queuedAiItems.length = 0;
+    waitingAiBoxes.clear();
+}
+
+function isAiCandidateVisible(item) {
+    // In a clipped carousel, inserting the badge can push the original out of view.
+    if (item.box?.garyTitle && isActuallyVisible(item.box)) return true;
+    return item.targetElement ? isActuallyVisible(item.targetElement) : !document.hidden && document.visibilityState !== "hidden";
+}
+
+function deferAiTitle(item) {
+    if (!item.el || (item.box && scannedTitles.get(item.el) !== item.box.garyTitle?.owner)) return;
+    deferredAiTitles.set(item.el, { text: item.text, generation: translationGeneration });
+    resetTitleProcessingState(item.el, item.targetElement);
+}
+
+function renderAiWaiting(item, retryAfterMs) {
+    aiRetryAt = Math.max(aiRetryAt, Date.now() + retryAfterMs);
+    waitingAiBoxes.add(item.box);
+    const status = `${getTargetText("quota")} · ⏳ ${Math.ceil((aiRetryAt - Date.now()) / 1000)}s`;
+    renderStatus(item.box, "⏳", status, status);
+    clearTimeout(aiRetryTimer);
+    aiRetryTimer = setTimeout(() => {
+        aiRetryTimer = null;
+        scheduleProcess();
+    }, Math.max(1, aiRetryAt - Date.now()));
+}
+
+function renderAiError(item, error) {
+    if (error?.type === "auth" && error.detail?.blocked) {
+        aiAuthBlocked = true;
+        showSetupBanner("authBlocked");
+    }
+    if (error?.type === "quota" && error.detail?.status === 429 && error.detail.retryAfterMs > 0) {
+        // A persistent quota error must not create a background polling loop.
+        if (item.box.garyRateLimited) {
+            renderError(item.box, error);
+            return;
+        }
+        item.box.garyRateLimited = true;
+        renderAiWaiting(item, error.detail.retryAfterMs);
+        return;
+    }
+    renderError(item.box, error);
+}
+
+function pumpAiQueue() {
+    if (scrollSettling || document.hidden || document.visibilityState === "hidden") return;
+    while (activeAiChunks < MAX_PAGE_AI_CHUNKS && queuedAiItems.length) {
+        const ready = [];
+        while (queuedAiItems.length && ready.length < getDynamicBatchSize()) {
+            const item = queuedAiItems.shift();
+            if (!isCurrentBox(item.box, item, item.generation)) continue;
+            const hit = cacheGet(item.text);
+            if (hit) { renderTranslatedBadge(item.box, hit, true); continue; }
+            if (!isAiCandidateVisible(item)) { deferAiTitle(item); continue; }
+            if (aiAuthBlocked) { renderAiError(item, { type: "auth", detail: { blocked: true } }); continue; }
+            if (Date.now() < aiRetryAt) { renderAiWaiting(item, aiRetryAt - Date.now()); continue; }
+            ready.push(item);
+        }
+        if (!ready.length) continue;
+        activeAiChunks++;
+        translateChunk(ready).finally(() => { activeAiChunks--; pumpAiQueue(); });
+    }
+}
+
+function resumeWaitingAi() {
+    if (Date.now() < aiRetryAt) return;
+    for (const box of waitingAiBoxes) {
+        if (!isCurrentBox(box, box.garyTitle, box.garyGeneration)) { waitingAiBoxes.delete(box); continue; }
+        const item = { ...box.garyTitle, box, generation: box.garyGeneration };
+        if (!isAiCandidateVisible(item)) continue;
+        waitingAiBoxes.delete(box);
+        queuedAiItems.push(item);
+    }
+}
+
 function isVideoTitle(el) {
     if (!el.matches("h3 a") || el.matches(SPECIFIC_TITLE_SELECTORS) || el.closest(VIDEO_CARD_SELECTORS)) return true;
     try {
@@ -1314,6 +1599,10 @@ function isVideoTitle(el) {
 
 async function process() {
     if (!CONFIG_READY || !ENABLED) return;
+    updateDisplayRoute();
+    flushPendingDisplays();
+    resumeWaitingAi();
+    pumpAiQueue();
     const localAvailable = TRANSLATION_MODE === "local" && builtinApiExists();
     const engineReady = localAvailable || USER_CONFIG.configured;
     const checkFamiliarLanguage = displayPreferences.skipLanguages.some(code =>
@@ -1362,9 +1651,16 @@ async function process() {
         }
         if (!cached && !engineReady) return;
 
+        if (!cached && TRANSLATION_MODE === "ai" && !isActuallyVisible(targetElement)) {
+            deferAiTitle(candidate);
+            return;
+        }
+
         const renderCandidate = () => {
             if (!isCurrentTitle(candidate, generation) || scannedTitles.get(el) !== candidate) return;
-            if (cached && TRANSLATION_MODE === "ai" && isUnchangedTranslation(text, cached.translatedTitle)) {
+            markDisplayOpportunity(targetElement, candidate.discoveredAt);
+            if (!cached && TRANSLATION_MODE === "ai" && aiAuthBlocked) return;
+            if (cached && isUnchangedTranslation(text, cached.translatedTitle)) {
                 skipDuplicateTranslation({ el, targetElement });
                 return;
             }
@@ -1373,7 +1669,7 @@ async function process() {
                 getText(cached ? "cachedStatus" : "queuedStatus"), cached ? "done" : "pending", targetElement);
             if (!attachTitleBadge(el, targetElement, isMainTitle, box, text)) return;
 
-            if (cached) return;
+            if (cached) { trackDisplay(box, cached, true); return; }
 
             pendingBatch.push({ text, box, el, targetElement, generation: translationGeneration });
         };
@@ -1409,6 +1705,9 @@ async function process() {
 
         if (!el.getAttribute('data-gary-done') && !isNearViewport(targetElement)) continue;
 
+        const deferred = deferredAiTitles.get(el);
+        if (TRANSLATION_MODE === "ai" && deferred?.text === text && deferred.generation === generation && !isActuallyVisible(targetElement)) continue;
+
         if (el.getAttribute('data-gary-done')) {
             if (el.dataset.garyOriginal === text && !abandonedTitles.has(el)) continue;
             resetTitleProcessingState(el, targetElement);
@@ -1426,7 +1725,8 @@ async function process() {
 
         el.setAttribute('data-gary-done', 'true');
         el.dataset.garyOriginal = text;
-        const candidate = { text, el, targetElement, isMainTitle };
+        const candidate = { text, el, targetElement, isMainTitle,
+            discoveredAt: isActuallyVisible(targetElement) ? foregroundTime() : null };
         scannedTitles.set(el, candidate);
 
         const cached = cacheGet(text);
@@ -1453,15 +1753,13 @@ async function process() {
     builtinCandidates.forEach(processBuiltinCandidate);
 
     const dispatchPending = () => {
-        const batchSize = getDynamicBatchSize();
         const ready = pendingBatch.splice(0).filter(item => {
             // 其它标题的检测尚未结束时，较早完成的候选也可能已因配置变化失效。
             if (isCurrentBox(item.box, item, item.generation)) {
                 // 排队等其它标题检测的这段时间里，本页其它位置可能已翻好这一条：命中缓存就直接用，不再请求。
                 const hit = cacheGet(item.text);
                 if (!hit) return true;
-                if (isUnchangedTranslation(item.text, hit.translatedTitle)) skipDuplicateTranslation(item);
-                else renderSuccess(item.box, hit);
+                renderTranslatedBadge(item.box, hit, true);
                 return false;
             }
             // 不管卡片此刻在不在文档里都要复位：YouTube 会把节点移出再插回，留着标记会永久卡在“排队中”。
@@ -1470,7 +1768,8 @@ async function process() {
             }
             return false;
         });
-        for (let i = 0; i < ready.length; i += batchSize) translateChunk(ready.slice(i, i + batchSize));
+        queuedAiItems.push(...ready);
+        pumpAiQueue();
     };
     // 非拉丁和缓存命中的标题先处理，不等待异步语言检测。
     dispatchPending();
@@ -1490,7 +1789,13 @@ async function translateChunk(chunk) {
     const requestScope = aiCacheScope;
     const requestCacheEpoch = localCacheEpoch;
     const requestStartedAt = Math.max(Date.now(), cacheClearedAt + 1);
-    chunk = chunk.filter(p => isCurrentBox(p.box, p, p.generation ?? generation));
+    chunk = chunk.filter(p => {
+        if (!isCurrentBox(p.box, p, p.generation ?? generation)) return false;
+        if (!isAiCandidateVisible(p)) { deferAiTitle(p); return false; }
+        if (aiAuthBlocked) { renderAiError(p, { type: "auth", detail: { blocked: true } }); return false; }
+        if (Date.now() < aiRetryAt) { renderAiWaiting(p, aiRetryAt - Date.now()); return false; }
+        return true;
+    });
     if (!chunk.length) return;
     let reply;
     chunk.forEach(p => {
@@ -1500,10 +1805,11 @@ async function translateChunk(chunk) {
         reply = await chrome.runtime.sendMessage({
             type: 'translateBatch',
             items: chunk.map(p => p.text),
-            targetLanguage: requestLanguage
+            targetLanguage: requestLanguage,
+            cacheScope: requestScope
         });
     } catch (e) {
-        console.error("[Gary] SW 通信失败:", e);
+        console.error("[Gary] Worker communication error");
         const runtimeError = makeRuntimeError(e);
         chunk.forEach(p => {
             if (isCurrentBox(p.box, p, generation)) renderError(p.box, runtimeError);
@@ -1514,7 +1820,7 @@ async function translateChunk(chunk) {
     const wrongScope = reply?.cacheScope !== undefined && reply.cacheScope !== requestScope;
     if (!reply || !Array.isArray(reply.results) || wrongScope) {
         chunk.forEach(p => {
-            if (isCurrentBox(p.box, p, generation)) renderError(p.box, reply && reply.error);
+            if (isCurrentBox(p.box, p, generation)) renderAiError(p, reply && reply.error);
         });
         return;
     }
@@ -1524,12 +1830,12 @@ async function translateChunk(chunk) {
         if (result && result.tag && result.translatedTitle) {
             if (isCurrentBox(p.box, p, generation)) {
                 if (isUnchangedTranslation(p.text, result.translatedTitle)) skipDuplicateTranslation(p);
-                else renderSuccess(p.box, result);
+                else renderTranslatedBadge(p.box, result);
             }
             if (requestCacheEpoch === localCacheEpoch) cacheSet(p.text, result, requestLanguage, requestScope, requestStartedAt);
         } else {
             const itemError = Array.isArray(reply.errors) ? reply.errors[i] : null;
-            if (isCurrentBox(p.box, p, generation)) renderError(p.box, itemError || reply.error);
+            if (isCurrentBox(p.box, p, generation)) renderAiError(p, itemError || reply.error);
         }
     });
 }
@@ -1569,8 +1875,17 @@ function startObserver() {
     }
     const observer = new MutationObserver(() => scheduleProcess());
     observer.observe(root, { childList: true, subtree: true });
-    window.addEventListener('scroll', scheduleProcess, { passive: true });
+    window.addEventListener('scroll', () => {
+        scrollSettling = true;
+        clearTimeout(scrollSettleTimer);
+        scrollSettleTimer = setTimeout(() => {
+            scrollSettling = false;
+            scheduleProcess();
+        }, 150);
+    }, { passive: true, capture: true });
     window.addEventListener('resize', scheduleProcess, { passive: true });
+    document.addEventListener('visibilitychange', onPageVisibilityChange);
+    document.addEventListener('yt-navigate-finish', scheduleProcess);
     console.log("👁  MutationObserver 已挂载");
     // 首次扫描（处理 observer 挂载之前已经存在的标题）
     scheduleProcess();

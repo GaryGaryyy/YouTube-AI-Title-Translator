@@ -1,0 +1,18 @@
+#sharingConsent:empty {display:none}
+#sharingConsent {
+  text-align:start; color:var(--text); padding:12px 14px; border:1px solid var(--border);
+  background:var(--surface); border-radius:12px; margin:10px 0; font-size:13px; line-height:1.55;
+}
+#sharingConsent p {color:var(--muted);font-size:inherit;line-height:inherit;margin:5px 0 10px}
+#sharingConsent button {padding:6px 11px;font:inherit;font-weight:550;border:1px solid var(--border-strong,var(--border));
+  border-radius:8px;cursor:pointer;margin-inline-end:8px; color:var(--text);background:var(--soft,var(--surface))}
+#sharingConsent button:hover {border-color:var(--accent)}
+#sharingConsent button.allow-sharing {background:var(--info);border-color:var(--info);color:var(--surface);min-width:5.75em}
+#sharingConsent button.allow-sharing:hover {filter:brightness(.93)}
+#sharingConsent button:focus-visible {outline:2px solid var(--info,var(--accent));outline-offset:3px}
+#sharingConsent [role=status] {color:var(--error)}
+#advancedSettings #sharingConsent {font-size:12px;padding:0;border:0;margin:0 0 6px}
+
+#sharingConsent[data-confirmed] {background:var(--success-bg);border-color:var(--success)}
+#sharingConsent[data-confirmed] strong {color:var(--success)}
+#sharingConsent[data-confirmed] p {margin-bottom:0}

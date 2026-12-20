@@ -24,7 +24,7 @@ async function welcome(stored, translator, detector) {
     return elements;
 }
 
-test('2B-AC1 welcome distinguishes unsupported browser, unavailable detector and unavailable pair', async () => {
+test('2B-AC1 welcome distinguishes an unsupported browser and an unavailable translation pair', async () => {
     const locale = WELCOME_TEXT['zh-Hans'];
     const stored = { uiLanguage: 'zh-Hans', targetLanguage: 'zh-Hans' };
     const unavailable = { availability: async () => 'unavailable', create: () => assert.fail('must not create') };
@@ -32,16 +32,47 @@ test('2B-AC1 welcome distinguishes unsupported browser, unavailable detector and
     for (const [translator, detector, expected] of [
         [available, undefined, locale.tryLocalUnsupported],
         [undefined, available, locale.tryLocalUnsupported],
-        [available, unavailable, locale.tryLocalUnavailable],
         [unavailable, available, locale.tryLocalUnavailable]
     ]) {
         const ui = await welcome(stored, translator, detector);
-        assert.equal(ui.tryLocalBtn.textContent, locale.tryLocal);
-        await ui.tryLocalBtn.fire('click');
+        assert.equal(ui.tryLocalBtn.hidden, true);
         assert.equal(ui.tryLocalStatus.textContent, expected);
         assert.equal(ui.tryLocalOutput.textContent, '');
     }
     assert.match(source('welcome.html'), /id="tryLocalStatus" role="status" aria-live="polite"/);
+});
+
+test('Chrome with unavailable detector can download and translate the known welcome sample', async () => {
+    const detector = { availability: async () => 'unavailable', create: () => assert.fail('unavailable detector') };
+    const translator = { availability: async () => 'downloadable', create: async options => {
+        assert.deepEqual(options, {sourceLanguage:'en',targetLanguage:'zh'});
+        return {translate:async () => '设备上的真实试译'};
+    }};
+    const ui = await welcome({ uiLanguage:'zh-Hans', targetLanguage:'zh-Hans' }, translator, detector);
+    assert.equal(ui.tryLocalBtn.hidden, false);
+    assert.equal(ui.packLine.hidden, false);
+    await ui.tryLocalBtn.fire('click');
+    assert.equal(ui.exampleTranslated.textContent, '设备上的真实试译');
+    assert.equal(ui.previewBadge.dataset.state,'live');
+    assert.equal(ui.packLine.hidden,true);
+});
+
+test('unavailable detector falls back to local browser detection or recognizable script on YouTube', async () => {
+    for (const [text, lang] of [['How to build a desk','en'], ['Muchas recetas caseras','es']]) {
+        const page = createRuntime('content.js', {stored:localSettings, extra:{
+            LanguageDetector:{availability:async()=> 'unavailable',create:()=>assert.fail('detector')},
+            Translator:{availability:async()=> 'available',create:async options=>{
+                assert.equal(options.sourceLanguage,lang);
+                return {translate:async()=> 'Eine Übersetzung'};
+            }}
+        }});
+        if (lang==='es') page.chrome.i18n.detectLanguage=(_,done)=>done({isReliable:true,languages:[{language:'es',percentage:99}]});
+        const item=title(text);
+        page.titles.push(item.el);
+        await page.api.process();
+        await nextTurn();
+        assert.equal(badges(item)[0]?.dataset.garyState,'done');
+    }
 });
 
 for (const state of ['downloadable', 'downloading', 'available']) {
@@ -69,7 +100,7 @@ for (const state of ['downloadable', 'downloading', 'available']) {
             }
         };
         const ui = await welcome({ targetLanguage }, translator, detector);
-        assert.equal(ui.tryLocalBtn.hidden, state === 'available');
+        assert.equal(ui.tryLocalBtn.hidden, false);
         const click = ui.tryLocalBtn.fire('click');
         assert.deepEqual(calls, ['detector', 'translator']);
         assert.equal(ui.tryLocalStatus.textContent, en ? WELCOME_TEXT.en.tryLocalWorking : WELCOME_TEXT.en.tryLocalDownloading);
@@ -92,7 +123,7 @@ test('2B-AC1 a localized NotAllowedError can be retried', async () => {
             return { translate: async () => '翻訳しました' };
         }
     };
-    const ui = await welcome({ uiLanguage: 'ja', targetLanguage: 'ja' }, translator, { create: async () => ({}) });
+    const ui = await welcome({ uiLanguage: 'ja', targetLanguage: 'ja' }, translator, { availability: async () => 'available', create: async () => ({}) });
     await ui.tryLocalBtn.fire('click');
     assert.equal(ui.tryLocalStatus.textContent, WELCOME_TEXT.ja.tryLocalFailed);
     assert.equal(ui.tryLocalBtn.disabled, false);
@@ -395,22 +426,23 @@ test('2B-AC5 aggregated worker stats remain local, reject extra fields and omit 
     providerFails = true;
     assert.equal((await worker.send({ type: 'translateBatch', items: [privateTitle], targetLanguage: 'de' })).ok, false);
     const diagnostic = await worker.send({ type: 'getDiagnostics' });
-    assert.equal(diagnostic.version, '8.2.0');
+    assert.equal(diagnostic.version, '8.3.0');
     assert.equal(diagnostic.cacheEntries, 1);
     assert.equal(diagnostic.usageStats.successCount, 51);
     assert.equal(diagnostic.usageStats.localSuccessCount, 50);
     assert.equal(diagnostic.usageStats.aiSuccessCount, 1);
     assert.equal(diagnostic.usageStats.failureCount, 2);
     assert.deepEqual(plain(diagnostic.usageStats.errorCounts), { detector: 1, auth: 1 });
-    assert.ok(diagnostic.usageStats.firstSuccessAt > 0);
-    assert.equal(diagnostic.usageStats.activeDays.length, 30);
-    assert.equal(new Set(diagnostic.usageStats.activeDays).size, 30);
+    assert.equal(diagnostic.usageStats.firstSuccessAt, undefined);
+    assert.equal(diagnostic.usageStats.activeDays, undefined);
+    assert.equal(diagnostic.usageStats.displayDays, 0);
     assert.doesNotMatch(JSON.stringify(diagnostic), /apiKey|apiUrl|private|secret|https?:\/\//);
     assert.doesNotMatch(JSON.stringify(worker.data.usageStats), /apiKey|apiUrl|private|secret|https?:\/\//);
     assert.equal(await worker.send({ type: 'getDiagnostics' }, { tab: { id: 1 } }), undefined);
     assert.equal((await worker.send({ type: 'dismissReviewPrompt' })).ok, true);
     const restarted = createRuntime('background.js', { stored: worker.data });
-    assert.equal((await restarted.send({ type: 'getDiagnostics' })).usageStats.reviewPromptDismissed, true);
+    assert.equal(restarted.data.usageStats.reviewPromptDismissed, true);
+    assert.equal((await restarted.send({type:'getDiagnostics'})).usageStats.reviewPromptDismissed, undefined);
 });
 
 test('2B-AC4/AC6 command and all four surfaces have complete localized Part B copy', () => {
@@ -419,11 +451,13 @@ test('2B-AC4/AC6 command and all four surfaces have complete localized Part B co
         suggested_key: { default: 'Alt+Shift+T', mac: 'Alt+Shift+T' }, description: '__MSG_commandToggle__'
     });
     const locales = readdirSync(join(__dirname, '..', '_locales'), { withFileTypes: true }).filter(entry => entry.isDirectory());
-    assert.equal(locales.length, 14);
+    assert.deepEqual(locales.map(entry => entry.name).sort(),
+        ['ar','de','en','es','fr','hi','id','ja','ko','pt_BR','ru','th','vi','zh_CN','zh_TW']);
     const catalog = Object.fromEntries(locales.map(({ name }) => [name, JSON.parse(source('_locales/' + name + '/messages.json'))]));
     for (const [name, messages] of Object.entries(catalog)) {
         assert.deepEqual(Object.keys(messages).sort(), Object.keys(catalog.en).sort(), name);
         assert.ok(messages.commandToggle.message.trim(), name);
+        assert.ok(messages.extDescription.message.length <= 132, name);
         if (name !== 'en') assert.notEqual(messages.commandToggle.message, catalog.en.commandToggle.message, name);
     }
     const contentText = createRuntime('content.js').api.CONTENT_TEXT;
@@ -449,4 +483,72 @@ test('2B-AC4/AC6 command and all four surfaces have complete localized Part B co
             }
         }
     }
+});
+
+test('availability errors are retryable and a stale probe never replaces a newer language', async () => {
+    let resolveOld, probes=0;
+    const translator={availability:async()=>{
+        if(++probes===1) throw new Error('unavailable');
+        if(probes===2) return new Promise(resolve=>{resolveOld=resolve;});
+        return 'available';
+    },create:()=>assert.fail('no automatic download')};
+    const ui=await welcome({targetLanguage:'ja'},translator,{availability:async()=>'available',create:()=>({})});
+    assert.equal(ui.tryLocalStatus.textContent,WELCOME_TEXT.en.tryLocalCheckFailed);
+    await ui.tryLocalBtn.fire('click');
+    await nextTurn();
+    ui.targetLanguage.value='fr';
+    await ui.targetLanguage.fire('change');
+    await nextTurn();
+    resolveOld('unavailable');
+    await nextTurn();
+    assert.equal(ui.tryLocalStatus.textContent,WELCOME_TEXT.en.tryLocalCanTranslate);
+});
+
+test('stalled welcome pack download can retry and late engines are discarded', async t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    let complete, released = 0;
+    const translator = {
+        availability: async () => 'downloadable',
+        create: () => new Promise(resolve => { complete = resolve; })
+    };
+    const ui = await welcome({ uiLanguage:'zh-Hans', targetLanguage:'zh-Hans' }, translator,
+        {availability:async () => 'unavailable'});
+    const pending = ui.tryLocalBtn.fire('click');
+    assert.equal(ui.tryLocalBtn.disabled, true);
+    t.mock.timers.tick(120001);
+    await pending;
+    assert.equal(ui.tryLocalBtn.disabled, false);
+    assert.equal(ui.tryLocalStatus.textContent, WELCOME_TEXT['zh-Hans'].tryLocalFailed);
+    translator.create = async () => ({ translate: async () => '重试成功' });
+    await ui.tryLocalBtn.fire('click');
+    complete({ destroy() { released++; } });
+    await nextTurn();
+    assert.equal(released, 1);
+    assert.equal(ui.exampleTranslated.textContent, '重试成功');
+});
+
+test('stalled YouTube language pack releases the pending session and restores a clickable prompt', async () => {
+    let creates = 0;
+    const page = createRuntime('content.js', { stored: localSettings, extra: {
+        LanguageDetector: { create: async () => ({ detect: async () => [{ detectedLanguage: 'en' }] }) },
+        Translator: { availability: async () => 'downloadable', create() {
+            if (++creates === 1) return new Promise(() => {});
+            return { translate: async () => 'Das Ergebnis' };
+        } }
+    } });
+    const item = title('How to build a desk');
+    page.titles.push(item.el);
+    await page.api.process();
+    await nextTurn();
+    const [box] = badges(item);
+    await box.fire('keydown', { key:'Enter' });
+    assert.equal(creates, 1);
+    for (const fn of [...page.timers.values()]) fn();
+    await nextTurn();
+    assert.equal(box.dataset.garyState, 'download');
+    assert.equal(box.tabIndex, 0);
+    await box.fire('keydown', { key:'Enter' });
+    await nextTurn();
+    assert.equal(creates, 2);
+    assert.equal(box.dataset.garyState, 'done');
 });

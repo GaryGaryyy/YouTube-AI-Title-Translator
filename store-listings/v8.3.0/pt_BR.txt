@@ -1,0 +1,19 @@
+🎬 Títulos bilíngues no YouTube
+
+Veja a tradução e o título original juntos na página inicial, na pesquisa e nos Shorts. Escolha a ordem, ignore idiomas que já conhece e use Alt+Shift+T para ativar ou desativar a tradução.
+
+Confirme o idioma de destino na página de boas-vindas. Experimente a tradução no dispositivo ou configure um serviço de IA com sua própria chave para receber também etiquetas por tema.
+
+🔒 Privacidade
+
+A tradução é executada no seu dispositivo e não envia títulos a provedores de IA. As chaves e as configurações ficam neste navegador.  O Chrome pode baixar pacotes de idiomas no primeiro uso.
+
+As chaves e as configurações ficam neste navegador. A tradução com IA e os testes de configuração enviam os títulos e as credenciais necessárias para chamar a API diretamente ao provedor escolhido. Ele processa esses dados conforme sua própria política de privacidade.
+
+Com sua permissão, o desenvolvedor recebe via Cloudflare totais semanais de traduções, pacotes de idiomas, verificações e erros e a versão da extensão. Retenção de até 90 dias, sem títulos, URLs, chaves nem IDs de usuário. Desative em Mais configurações.
+
+O que você gostaria de compartilhar?
+A categoria, o texto e os diagnósticos escolhidos serão enviados ao desenvolvedor pelo Cloudflare e mantidos por até 90 dias.
+
+Por que você desinstalou?
+Se você enviar, o motivo escolhido será enviado ao desenvolvedor pelo Cloudflare e mantido por até 90 dias.

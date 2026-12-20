@@ -1,0 +1,51 @@
+🎬 TITRES BILINGUES YOUTUBE — Traduction en haut, original en bas, en un coup d’œil !
+
+Sans survoler ni gêner la lecture. Comprenez les vidéos du monde entier sur tout YouTube.
+
+━━━━━━━━━━━━━━
+✨ POINTS FORTS
+━━━━━━━━━━━━━━
+
+📌 AFFICHAGE BILINGUE · ORDRE AU CHOIX
+• Affiche la traduction et le titre original directement sur la page
+• Passez de « Traduction d’abord » à « Original d’abord » à tout moment
+• Compatible Accueil, Recherche, Pages vidéo, Shorts et YouTube mobile
+
+⚡ MODE LOCAL GRATUIT + IA CONTEXTUELLE
+• Prêt à l’emploi avec la traduction locale de Chrome 138+ (gratuit, sans clé API)
+• Mode IA en option : connectez votre clé API à un modèle compatible (cloud ou local)
+• Étiquettes auto en mode IA : [Tech] [Musique] [Vie] [Finance] [Jeux]
+
+🎯 EXCLUSION INTELLIGENTE · RACCOURCI EXPRESS
+• Ignore automatiquement votre langue cible et vos langues familières
+• Appuyez sur Alt+Shift+T pour mettre en pause ou reprendre aussitôt
+
+🚀 CACHE LOCAL · NOUVEL ESSAI EN UN CLIC
+• Mémorise les traductions dans le navigateur pour limiter les requêtes
+• Cliquez sur un badge d’erreur pour réessayer immédiatement
+
+━━━━━━━━━━━━━━
+🧭 PRISE EN MAIN EN 3 ÉTAPES
+━━━━━━━━━━━━━━
+
+1️⃣ Installez, confirmez votre langue sur l’accueil et épinglez l’icône
+2️⃣ Ouvrez YouTube pour traduire en local (téléchargez le pack au premier usage)
+3️⃣ Envie d’IA et d’étiquettes ? Cliquez l’icône, passez en mode IA et ajoutez votre clé
+
+━━━━━━━━━━━━━━
+🔒 LANGUES & CONFIDENTIALITÉ
+━━━━━━━━━━━━━━
+
+🌍 12 langues cibles et 14 langues d’interface
+
+La traduction s’exécute sur votre appareil et n’envoie aucun titre à un fournisseur IA. Les clés et les paramètres restent dans ce navigateur. Chrome peut télécharger des packs linguistiques lors de la première utilisation.
+
+Les clés et les paramètres sont stockés dans ce navigateur. La traduction IA et les tests de configuration envoient les titres et les identifiants nécessaires à l’appel API directement au fournisseur choisi. Celui-ci les traite selon sa propre politique de confidentialité.
+
+Avec votre accord, le développeur reçoit via Cloudflare les totaux hebdomadaires des traductions, packs, vérifications et erreurs ainsi que la version de l’extension. Conservation de 90 jours maximum, sans titres, URL, clés ni identifiants. Arrêt possible dans Plus de paramètres.
+
+Que souhaitez-vous partager ?
+La catégorie, votre texte et les diagnostics choisis seront transmis au développeur via Cloudflare et conservés jusqu’à 90 jours.
+
+Pourquoi l’avez-vous désinstallée ?
+Si vous envoyez votre réponse, le motif choisi sera transmis au développeur via Cloudflare et conservé jusqu’à 90 jours.

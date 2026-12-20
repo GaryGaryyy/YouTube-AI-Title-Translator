@@ -2,14 +2,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createRuntime, title, aiSettings, settle, source, plain } = require('./runtime-harness');
 
-test('普通外语标题均会进入翻译，消息只包含标题与目标语言，配置只保留布尔和批量大小', async () => {
+test('普通外语标题均会进入翻译，消息仅附目标语言与缓存范围，配置只保留布尔和批量大小', async () => {
     const runtime = createRuntime('content.js', {stored:aiSettings('zh-Hans')});
     runtime.titles.push(...['Xi Jinping speech highlights', 'Human Rights news', 'Democracy explained'].map(text => title(text).el));
     await runtime.api.process();
     const requests = runtime.messages.filter(msg => msg.type === 'translateBatch');
     assert.equal(requests.length, 1);
     assert.equal(requests[0].items.length, 3);
-    assert.deepEqual(Object.keys(requests[0]).sort(), ['items','targetLanguage','type']);
+    assert.deepEqual(Object.keys(requests[0]).sort(), ['cacheScope','items','targetLanguage','type']);
     assert.deepEqual(Object.keys(runtime.api.getActiveTranslationConfig(aiSettings()).config).sort(), ['batchSize','configured']);
     assert.doesNotMatch(JSON.stringify(requests), /test-key|example\.test/);
 });
@@ -129,11 +129,11 @@ test('迁移后待确认期间不自动翻译，走现有错误路径，不产�
     assert.deepEqual(plain(runtime.data.providerConfigs.custom),{apiKey:'saved-key',apiUrl:'https://api.minimax.io/v1/chat/completions',model:'saved-model'});
 });
 
-test('四家服务商列表、8.2.0 版本和精确域名权限一致，不注入其他 YouTube 子域', () => {
+test('四家服务商列表、8.3.0 版本和精确域名权限一致，不注入其他 YouTube 子域', () => {
     const manifest=JSON.parse(source('manifest.json'));
-    assert.equal(manifest.version,'8.2.0');
-    assert.equal(JSON.parse(source('package.json')).version,'8.2.0');
-    assert.match(source('content.js'),/v8\.2\.0/);
+    assert.equal(manifest.version,'8.3.0');
+    assert.equal(JSON.parse(source('package.json')).version,'8.3.0');
+    assert.match(source('content.js'),/v8\.3\.0/);
     assert.deepEqual(manifest.content_scripts[0].matches,['https://www.youtube.com/*','https://m.youtube.com/*']);
     assert.deepEqual(manifest.host_permissions,[...manifest.content_scripts[0].matches,
         'https://api.deepseek.com/*','https://api.openai.com/*','https://api.anthropic.com/*']);

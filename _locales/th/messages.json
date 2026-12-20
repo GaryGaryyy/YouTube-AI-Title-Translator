@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "แปลชื่อวิดีโอ YouTube สองภาษา",
+    "description": "Chrome Web Store extension name in Thai"
+  },
+  "extDescription": {
+    "message": "อ่านชื่อวิดีโอ YouTube สองภาษา แปลฟรีบนอุปกรณ์ หรือใช้คีย์ API ของคุณเพื่อแปลด้วย AI และแสดงป้ายหมวดหมู่",
+    "description": "Chrome Web Store extension description in Thai"
+  },
+  "actionTitle": {
+    "message": "ตั้งค่าการแปลชื่อวิดีโอ",
+    "description": "Toolbar tooltip"
+  },
+  "commandToggle": {
+    "message": "เปิดหรือหยุดการแปลชื่อวิดีโออัตโนมัติ"
+  }
+}

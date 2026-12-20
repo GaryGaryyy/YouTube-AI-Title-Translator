@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Simplified Chinese"
   },
   "extDescription": {
-    "message": "将 YouTube 标题翻译成所选语言，并保留原文对照。设置与 API Key 仅保存在本地浏览器。",
+    "message": "在 YouTube 上同时查看译文和原标题。支持免费本机翻译，也可自备 API Key 使用 AI 翻译和主题标签。",
     "description": "Chrome Web Store extension description in Simplified Chinese"
   },
   "actionTitle": {

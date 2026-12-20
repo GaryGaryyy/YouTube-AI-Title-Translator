@@ -64,7 +64,7 @@ function createPopup(initial = {}, response = { ok:true, result:{tag:'科技',tr
     };
     const data = structuredClone(initial), messages = [], permissions = [], reads = [];
     let setError = false, grant = true, messagingError = false, messagingThrows = false;
-    const chrome = { i18n:{getUILanguage:()=>browserLanguage}, runtime:{lastError:null,getManifest(){return {version:'8.2.0'};},sendMessage(message,callback){
+    const chrome = { i18n:{getUILanguage:()=>browserLanguage}, runtime:{lastError:null,getManifest(){return {version:'8.3.0'};},sendMessage(message,callback){
         messages.push(structuredClone(message));
         if (messagingThrows) throw new Error('Extension context invalidated');
         if (messagingError) {
@@ -95,6 +95,7 @@ function createPopup(initial = {}, response = { ok:true, result:{tag:'科技',tr
     vm.runInContext(readSource('shared.js'),context,{filename:'shared.js'});
     context.GaryShared = context.module.exports;
     context.module.exports = {};
+    vm.runInContext(readSource('sharing.js'),context,{filename:'sharing.js'});
     vm.runInContext(reviewedCopy,context,{filename:'popup-locales.js'});
     vm.runInContext(source,context,{filename:'popup.js'});
     onReady();
@@ -160,11 +161,11 @@ test('2B-AC3 advanced popup controls save changes without verifying the provider
 });
 
 test('2B-AC5 review visibility requires both thresholds and dismissal persists in the worker', async () => {
-    const activeDays = ['2026-11-20', '2026-11-21', '2026-11-22'];
-    for (const usageStats of [{ successCount: 49, activeDays }, { successCount: 50, activeDays: activeDays.slice(0, 2) }]) {
+    const displayDays = 3;
+    for (const usageStats of [{ displayCount: 49, displayDays }, { displayCount: 50, displayDays: 2 }]) {
         assert.equal(createPopup({ usageStats }).elements.reviewPrompt.hidden, true);
     }
-    const worker = createRuntime('background.js', { stored: { usageStats: { successCount: 50, activeDays } } });
+    const worker = createRuntime('background.js', { stored: { usageStats: { displayCount: 50, displayDays } } });
     const popup = createPopup(worker.data, (message, callback) => worker.send(message).then(callback));
     assert.equal(popup.elements.reviewPrompt.hidden, false);
     assert.match(html, /href="https:\/\/chromewebstore\.google\.com\/detail\/bhajnflcikmidmdalnjhknillnkaojhk\/reviews"/);
@@ -517,4 +518,29 @@ test('已保存的手动模型重开弹窗后原样显示，不被换成推荐�
     assert.equal(ui.elements.modelName.value,'my-finetune');
     assert.equal(ui.elements.manualModelSection.hidden,false);
     assert.equal(ui.data.providerConfigs.openai.model,'my-finetune');
+});
+
+test('returning to local immediately stops cloud mode, reopening AI remains a draft',async()=>{
+    const ui=createPopup(seed());
+    await ui.elements.modeLocal.fire('click');
+    assert.equal(ui.data.translationMode,'local');
+    assert.equal(ui.data.providerConfigs.openai.apiKey,'saved-test-key');
+    await ui.elements.modeAi.fire('click');
+    assert.equal(ui.data.translationMode,'local');
+});
+test('remove all keys including retired credentials, reset preferences separately',async()=>{
+    for(const button of ['deleteKeysBtn','resetSettingsBtn']) {
+        const ui=createPopup({...seed(),retiredProviderConfigs:{google:{apiKey:'retired-key'}},showTags:false,
+            usageStats:{displayCount:8},translationCache:{entries:[]}},undefined,'en',{confirm:()=>true});
+        await ui.elements[button].fire('click');
+        assert.equal(ui.data.translationMode,'local');
+        assert.doesNotMatch(JSON.stringify(ui.data),/saved-test-key|retired-key/);
+        assert.equal(ui.elements.apiKey.value,'');
+        assert.equal(ui.data.usageStats.displayCount,8);
+        assert.deepEqual(ui.data.translationCache,{entries:[]});
+        const reset=button==='resetSettingsBtn';
+        assert.equal(ui.data.showTags,reset);
+        assert.equal(ui.data.providerConfigs.openai?.model,reset?undefined:'gpt-6-luna');
+        assert.equal(ui.messages.some(m=>m.type==='setSharing'&&!m.enabled),reset);
+    }
 });

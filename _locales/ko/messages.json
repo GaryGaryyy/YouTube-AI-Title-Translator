@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Korean"
   },
   "extDescription": {
-    "message": "YouTube 제목을 선택한 언어로 번역하고 원본 제목도 함께 표시합니다. 설정과 API 키는 브라우저에만 저장됩니다.",
+    "message": "YouTube 제목을 원문과 번역문으로 함께 보세요. 무료 기기 내 번역 또는 개인 API 키를 사용하는 AI 번역과 주제 태그를 지원합니다.",
     "description": "Chrome Web Store extension description in Korean"
   },
   "actionTitle": {

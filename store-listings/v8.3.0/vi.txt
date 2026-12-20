@@ -1,0 +1,51 @@
+🎬 DỊCH SONG NGỮ TIÊU ĐỀ YOUTUBE — Bản dịch ở trên, tiêu đề gốc ở dưới, nhìn là hiểu ngay!
+
+Không cần di chuột. Dễ dàng xem video toàn cầu trên trang chủ, tìm kiếm và Shorts.
+
+━━━━━━━━━━━━━━
+✨ ĐIỂM NỔI BẬT
+━━━━━━━━━━━━━━
+
+📌 HIỂN THỊ SONG NGỮ · TÙY CHỌN THỨ TỰ
+• Hiển thị song song bản dịch và tiêu đề gốc ngay tại chỗ
+• Đổi nhanh giữa “Bản dịch trước” hoặc “Tiêu đề gốc trước”
+• Hỗ trợ Trang chủ, Tìm kiếm, Trang xem, Shorts và YouTube di động
+
+⚡ DỊCH CỤC BỘ MIỄN PHÍ + AI HIỂU NGỮ CẢNH
+• Dùng ngay với tính năng dịch trên thiết bị của Chrome 138+ (miễn phí, không cần khóa API)
+• Chế độ AI tùy chọn: dùng khóa API của bạn kết nối mô hình đám mây hoặc cục bộ tương thích
+• Thẻ chủ đề tự động ở chế độ AI: [Công nghệ] [Âm nhạc] [Đời sống] [Tài chính] [Game]
+
+🎯 BỎ QUA THÔNG MINH · PHÍM TẮT TỨC THÌ
+• Tự động bỏ qua ngôn ngữ đích và các ngôn ngữ quen thuộc bạn chọn
+• Nhấn Alt+Shift+T để tạm dừng hoặc tiếp tục dịch ngay lập tức
+
+🚀 BỘ NHỚ ĐỆM CỤC BỘ · BẤM ĐỂ THỬ LẠI
+• Lưu bản dịch trong trình duyệt để giảm yêu cầu lặp lại
+• Bấm vào thông báo lỗi để dịch lại ngay
+
+━━━━━━━━━━━━━━
+🧭 3 BƯỚC BẮT ĐẦU
+━━━━━━━━━━━━━━
+
+1️⃣ Cài đặt, chọn ngôn ngữ đích ở trang chào mừng và ghim biểu tượng
+2️⃣ Mở YouTube để dịch cục bộ tự động (tải gói ngôn ngữ ở lần đầu dùng)
+3️⃣ Muốn bản dịch AI & thẻ chủ đề? Bấm biểu tượng, đổi sang chế độ AI và nhập khóa API
+
+━━━━━━━━━━━━━━
+🔒 NGÔN NGỮ & QUYỀN RIÊNG TƯ
+━━━━━━━━━━━━━━
+
+🌍 Hỗ trợ 12 ngôn ngữ đích và 14 ngôn ngữ giao diện
+
+Bản dịch được xử lý trên thiết bị của bạn và không gửi tiêu đề đến nhà cung cấp AI. Khóa và cài đặt vẫn được lưu trong trình duyệt này. Chrome có thể tải gói ngôn ngữ khi dùng lần đầu.
+
+Khóa và cài đặt được lưu trong trình duyệt này. Khi dịch bằng AI hoặc kiểm tra cấu hình, tiêu đề và thông tin xác thực cần cho lệnh gọi API được gửi trực tiếp đến nhà cung cấp bạn chọn. Nhà cung cấp xử lý theo chính sách quyền riêng tư của họ.
+
+Nếu bạn đồng ý, nhà phát triển nhận tổng số lượt dịch, gói ngôn ngữ, xác minh, lỗi theo tuần và phiên bản tiện ích qua Cloudflare, lưu tối đa 90 ngày. Không gửi tiêu đề, URL, khóa hoặc ID người dùng. Tắt bất cứ lúc nào trong Cài đặt khác.
+
+Bạn muốn chia sẻ điều gì?
+Danh mục, nội dung và thông tin chẩn đoán bạn chọn đính kèm sẽ được gửi cho nhà phát triển qua Cloudflare và lưu tối đa 90 ngày.
+
+Vì sao bạn gỡ cài đặt?
+Khi gửi, lý do đã chọn sẽ được gửi cho nhà phát triển qua Cloudflare và lưu tối đa 90 ngày.

@@ -42,13 +42,13 @@
 
 ---
 
-## 📌 Cập Nhật Gần Đây (v8.0.3)
+## 📌 Cập Nhật Gần Đây (v8.3.0)
 
-- **Dùng được ngay không cần API Key**: Tự động chuyển sang chế độ dịch trên thiết bị của Chrome 138+ khi chưa có Key, hoàn toàn miễn phí.
-- **Thử lại chỉ với một cú nhấp**: Tiêu đề dịch lỗi hiển thị nhãn màu đỏ; nhấp vào để dịch lại ngay lập tức.
-- **Sửa lỗi DeepSeek V4**: Tắt chế độ thinking đối với dòng mô hình V4 để tránh việc suy luận làm cạn kiệt token dẫn đến đứt đoạn chuỗi JSON.
-- Cửa sổ popup có thêm nút xóa bộ nhớ đệm (kèm số lượng mục), chấm xanh trên thẻ đã lưu Key và hiển thị bản dịch mẫu khi kiểm tra cấu hình.
-- Bổ sung 12 ngôn ngữ giao diện mới, nâng tổng số lên 14 ngôn ngữ.
+- Nếu bạn đồng ý, nhà phát triển nhận tổng số lượt dịch, gói ngôn ngữ, xác minh, lỗi theo tuần và phiên bản tiện ích qua Cloudflare, lưu tối đa 90 ngày. Không gửi tiêu đề, URL, khóa hoặc ID người dùng. Tắt bất cứ lúc nào trong Cài đặt khác.
+- **Bạn muốn chia sẻ điều gì?**　Danh mục, nội dung và thông tin chẩn đoán bạn chọn đính kèm sẽ được gửi cho nhà phát triển qua Cloudflare và lưu tối đa 90 ngày.
+- **Vì sao bạn gỡ cài đặt?**　Khi gửi, lý do đã chọn sẽ được gửi cho nhà phát triển qua Cloudflare và lưu tối đa 90 ngày.
+
+[v8.3.0](RELEASE_NOTES_v8.3.0.md)
 
 ---
 
@@ -150,9 +150,13 @@ Chọn **Custom** để kết nối tới bất kỳ dịch vụ nào tuân theo
 
 Các nhà cung cấp AI có sẵn chỉ gồm OpenAI / Claude / DeepSeek; cũng hỗ trợ điểm cuối tùy chỉnh tương thích OpenAI. Việc chèn mã và truy cập trang chỉ giới hạn ở `https://www.youtube.com/*` và `https://m.youtube.com/*`; API có sẵn chỉ gồm `https://api.openai.com/*`, `https://api.anthropic.com/*`, `https://api.deepseek.com/*`; quyền máy chủ tùy chọn cho điểm cuối tùy chỉnh được yêu cầu khi lưu.
 
-- **Không Thu Thập Dữ Liệu**: Tiện ích không theo dõi lịch sử duyệt web và không thu thập bất kỳ thông tin cá nhân nào.
-- **Lưu Trữ Hoàn Toàn Tại Máy**: API Key, cài đặt và bộ nhớ đệm chỉ lưu trong `chrome.storage.local` trên trình duyệt của bạn.
-- **Không Qua Máy Chủ Trung Gian**: Các yêu cầu đi thẳng tới nhà cung cấp AI bạn chọn hoặc xử lý trực tiếp trên máy của bạn.
+- Bản dịch được xử lý trên thiết bị của bạn và không gửi tiêu đề đến nhà cung cấp AI. Khóa và cài đặt vẫn được lưu trong trình duyệt này. Chrome có thể tải gói ngôn ngữ khi dùng lần đầu.
+- Khóa và cài đặt được lưu trong trình duyệt này. Khi dịch bằng AI hoặc kiểm tra cấu hình, tiêu đề và thông tin xác thực cần cho lệnh gọi API được gửi trực tiếp đến nhà cung cấp bạn chọn. Nhà cung cấp xử lý theo chính sách quyền riêng tư của họ.
+- Nếu bạn đồng ý, nhà phát triển nhận tổng số lượt dịch, gói ngôn ngữ, xác minh, lỗi theo tuần và phiên bản tiện ích qua Cloudflare, lưu tối đa 90 ngày. Không gửi tiêu đề, URL, khóa hoặc ID người dùng. Tắt bất cứ lúc nào trong Cài đặt khác.
+- **Bạn muốn chia sẻ điều gì?**　Danh mục, nội dung và thông tin chẩn đoán bạn chọn đính kèm sẽ được gửi cho nhà phát triển qua Cloudflare và lưu tối đa 90 ngày.
+- **Vì sao bạn gỡ cài đặt?**　Khi gửi, lý do đã chọn sẽ được gửi cho nhà phát triển qua Cloudflare và lưu tối đa 90 ngày.
+
+[Chính sách quyền riêng tư](PRIVACY.md)
 
 ---
 
@@ -182,7 +186,7 @@ Một biểu tượng lỗi màu đỏ sẽ xuất hiện bên cạnh tiêu đ�
 git clone https://github.com/GaryGaryyy/YouTube-AI-Title-Translator.git
 cd YouTube-AI-Title-Translator
 
-# Chạy toàn bộ kiểm thử (Node.js 18+ bộ chạy kiểm thử tích hợp sẵn, không phụ thuộc bên ngoài)
+# Chạy toàn bộ kiểm thử (Node.js 24 bộ chạy kiểm thử tích hợp sẵn, không phụ thuộc bên ngoài)
 npm test
 ```
 

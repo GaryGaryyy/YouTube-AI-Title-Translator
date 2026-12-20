@@ -1,6 +1,6 @@
-if (typeof importScripts === "function") importScripts("shared.js");
+if (typeof importScripts === "function") importScripts("shared.js","service-config.js","insights.js");
 
-const { getBrowserDefaultLanguages, getBrowserLanguage, migrateProviderSettings, buildPublicConfig } =
+const { getBrowserDefaultLanguages, getBrowserLanguage, migrateProviderSettings, buildPublicConfig, getAiCacheScope } =
     typeof require === "function" ? require("./shared.js") : globalThis.GaryShared;
 
 try {
@@ -88,6 +88,7 @@ function extractJsonValueCandidates(s, topLevelOnly = false) {
 // 整支队列停摆，页面 badge 永远停在"翻译中"。
 const FETCH_TIMEOUT_MS = 30000;
 const MAX_RETRY_AFTER_MS = 60000;
+const DEFAULT_RATE_LIMIT_WAIT_MS = 15000;
 
 function drainFetchQueue() {
     while (activeFetches < MAX_CONCURRENT_TRANSLATIONS && fetchQueue.length) {
@@ -131,16 +132,16 @@ async function fetchWithTimeout(url, options, canRetry) {
         try {
             return await limitFetch(async () => {
                 if (canRetry) {
-                    if (!await canRetry()) return { error: makeError("cancelled", "翻译设置已变更") };
+                    const blocked = await canRetry();
+                    if (blocked !== true) return { error: blocked || makeError("cancelled", "翻译设置已变更") };
                     const error = getHostCooldown(host);
                     if (error) return { error };
                 }
                 const response = await fetch(url, Object.assign({}, options, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) }));
                 if (response.status !== 429) return { response };
-                const retryAfterMs = getRetryAfterMs(response);
-                if (retryAfterMs > 0) {
-                    hostCooldowns.set(host, Math.max(hostCooldowns.get(host) || 0, Date.now() + retryAfterMs));
-                }
+                const retryAfter = getRetryAfterMs(response);
+                const retryAfterMs = retryAfter || DEFAULT_RATE_LIMIT_WAIT_MS;
+                if (canRetry || retryAfter) hostCooldowns.set(host, Math.max(hostCooldowns.get(host) || 0, Date.now() + retryAfterMs));
                 return { error: quotaError(retryAfterMs) };
             });
         } catch (e) {
@@ -267,29 +268,33 @@ function parseBatchTranslationsFromText(raw, expectedLength) {
 }
 
 function makeError(type, message, detail) {
-    return { type, message, detail };
+    const safe = {};
+    if (Number.isInteger(detail?.status) && detail.status >= 100 && detail.status <= 599) safe.status = detail.status;
+    if (Number.isFinite(detail?.retryAfterMs)) safe.retryAfterMs = Math.max(0, Math.min(detail.retryAfterMs, MAX_RETRY_AFTER_MS));
+    if (detail?.blocked === true) safe.blocked = true;
+    return { type, message, detail: Object.keys(safe).length ? safe : undefined };
 }
 
 function classifyApiError(status, data) {
-    if (status === 429) return makeError("quota", "余额不足或被限流", { status, data });
+    if (status === 429) return makeError("quota", "余额不足或被限流", { status });
     const raw = JSON.stringify(data || {});
     const lower = raw.toLowerCase();
     if (status === 401 || status === 403 || lower.includes("invalid api key") || lower.includes("unauthorized")) {
-        return makeError("auth", "Key 无效", { status, data });
+        return makeError("auth", "Key 无效", { status });
     }
     if (status === 402 || lower.includes("quota") || lower.includes("balance") || lower.includes("rate limit")) {
-        return makeError("quota", "余额不足或被限流", { status, data });
+        return makeError("quota", "余额不足或被限流", { status });
     }
     // 明确提到"模型不存在"才归为模型名错误；普通 400（参数错误等）落到 service，
     // 避免把我们自己的请求体问题误导成"模型名可能错误"
     if (status === 404 || lower.includes("model_not_found") ||
         /model[^"\n]*(?:not found|not exist|does not exist|unavailable)/.test(lower)) {
-        return makeError("model", "模型名可能错误", { status, data });
+        return makeError("model", "模型名可能错误", { status });
     }
     if (status === 400 && /parameter|temperature|max_tokens|max_completion_tokens|thinking|reasoning/.test(lower)) {
-        return makeError("parameter", "模型不接受此请求配置", { status, data });
+        return makeError("parameter", "模型不接受此请求配置", { status });
     }
-    return makeError("service", "网络或服务商异常", { status, data });
+    return makeError("service", "网络或服务商异常", { status });
 }
 
 function getFallbackErrorForMissingItem(batchReply) {
@@ -311,7 +316,7 @@ function drainTranslationQueue() {
         activeTranslations++;
         task.work()
             .then(task.resolve)
-            .catch(error => task.resolve({ ok: false, error: makeError("network", "网络或服务商异常", String(error)) }))
+            .catch(error => task.resolve({ ok: false, error: makeError("network", "网络或服务商异常") }))
             .finally(() => {
                 activeTranslations--;
                 drainTranslationQueue();
@@ -329,7 +334,7 @@ function getRequestKey(text, config, automatic) {
 
 const CONFIG_STORAGE_KEYS = ["enabled", "translationMode", "selectedProvider", "providerConfigs",
     "customApiKey", "customApiUrl", "customModel", "targetLanguage", "uiLanguage", "providerMigrationPending",
-    "retiredProviderConfigs", "showTags", "bilingualOrder", "skipLanguages"];
+    "retiredProviderConfigs", "showTags", "bilingualOrder", "skipLanguages", "customEndpointCacheRevision"];
 let settingsChain = Promise.resolve();
 
 // 每次自动翻译和重试都重读设置；同一个 worker 内的迁移串行执行。
@@ -337,6 +342,14 @@ function readTranslationSettings() {
     const operation = settingsChain.then(async () => {
         const result = await storageCall("get", CONFIG_STORAGE_KEYS);
         const { stored, updates } = migrateProviderSettings(result || {});
+        const custom = stored.providerConfigs?.custom;
+        const apiUrl = custom?.apiKey && custom?.apiUrl || null;
+        const previous = stored.customEndpointCacheRevision;
+        if ((previous || apiUrl) && (!previous || previous.apiUrl !== apiUrl)) {
+            const revision = Number.isSafeInteger(previous?.revision) && previous.revision >= 0
+                ? previous.revision + 1 : 0;
+            stored.customEndpointCacheRevision = updates.customEndpointCacheRevision = { apiUrl, revision };
+        }
         if (Object.keys(updates).length) await storageCall("set", updates);
         return stored;
     });
@@ -352,7 +365,7 @@ function activeTranslationConfig(stored) {
     if (stored.providerMigrationPending) return null;
     if (stored.enabled === false || mode !== "ai" || !active || !active.apiKey || !active.apiUrl || !active.model) return null;
     return Object.assign({}, active, {
-        targetLanguage: getTargetLanguageCode(stored), cacheScope: JSON.stringify([provider, active.model])
+        targetLanguage: getTargetLanguageCode(stored), cacheScope: getAiCacheScope(stored, provider, active)
     });
 }
 
@@ -364,10 +377,86 @@ async function automaticTranslationStillAllowed(config) {
     } catch (e) { return false; }
 }
 
-async function translateFromStorage(items, targetLanguage) {
+const AUTH_FAILURE_LIMIT = 2;
+let authState = null;
+let authChain = Promise.resolve();
+
+function authOperation(work) {
+    const operation = authChain.then(work);
+    authChain = operation.catch(() => {});
+    return operation;
+}
+
+function credentialIdentity(config) {
+    return JSON.stringify([config.apiUrl, config.apiKey, config.model]);
+}
+
+async function getAuthState(config) {
+    const identity = JSON.stringify([credentialIdentity(config), config.cacheScope || ""]);
+    if (authState?.identity === identity) return authState;
+    let fingerprint = null;
+    let failures = 0;
+    if (chrome.storage?.session && globalThis.crypto?.subtle) {
+        try {
+            const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
+            fingerprint = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
+            if (!authState) {
+                const { aiAuthFailureState } = await chrome.storage.session.get("aiAuthFailureState");
+                if (aiAuthFailureState?.fingerprint === fingerprint) {
+                    failures = Math.min(AUTH_FAILURE_LIMIT, Math.max(0, Number(aiAuthFailureState.failures) || 0));
+                }
+            }
+        } catch (e) { /* Keep the current worker's protection if session storage fails. */ }
+    }
+    authState = { identity, fingerprint, failures };
+    return authState;
+}
+
+async function persistAuthState(state) {
+    if (!state.fingerprint || !chrome.storage?.session) return;
+    try {
+        await chrome.storage.session.set({ aiAuthFailureState: { fingerprint: state.fingerprint, failures: state.failures } });
+    } catch (e) { /* In-memory protection remains active. */ }
+}
+
+function authBlockError(state) {
+    return state.failures >= AUTH_FAILURE_LIMIT ? makeError("auth", "Key 无效", { blocked: true }) : null;
+}
+
+async function automaticRequestPermission(config) {
+    if (!await automaticTranslationStillAllowed(config)) return false;
+    return authOperation(async () => authBlockError(await getAuthState(config)) || true);
+}
+
+async function recordAuthOutcome(config, reply, automatic) {
+    if (automatic && !await automaticTranslationStillAllowed(config)) return reply;
+    if (!automatic && !reply.ok) return reply;
+    if (!automatic) {
+        let active;
+        try { active = activeTranslationConfig(await readTranslationSettings()); }
+        catch (e) { return reply; }
+        if (!active || credentialIdentity(active) !== credentialIdentity(config)) return reply;
+        config = active;
+    }
+    return authOperation(async () => {
+        const state = await getAuthState(config);
+        const wasBlocked = !!authBlockError(state);
+        if (!automatic || (!wasBlocked && reply.error?.type !== "auth")) state.failures = 0;
+        else if (reply.error?.type === "auth" && !reply.error.detail?.blocked) state.failures = Math.min(AUTH_FAILURE_LIMIT, state.failures + 1);
+        await persistAuthState(state);
+        if (!automatic && wasBlocked) broadcastToYouTube({ type: "aiAuthRecovered" });
+        if (reply.error?.type === "auth" && authBlockError(state)) {
+            return { ...reply, error: makeError("auth", "Key 无效", { ...reply.error.detail, blocked: true }) };
+        }
+        return reply;
+    });
+}
+
+async function translateFromStorage(items, targetLanguage, expectedScope) {
     try {
         const config = activeTranslationConfig(await readTranslationSettings());
-        if (!config || (targetLanguage && targetLanguage !== config.targetLanguage)) {
+        if (!config || (targetLanguage && targetLanguage !== config.targetLanguage) ||
+            (expectedScope !== undefined && expectedScope !== config.cacheScope)) {
             return { ok:false, results:items.map(() => null), error:makeError("cancelled", "翻译设置已变更") };
         }
         const reply = await fetchAiTranslationBatchDedup(items, config, true);
@@ -511,26 +600,26 @@ async function fetchAiTranslation(text, config, canRetry) {
         if (requestError) return { ok: false, error: requestError };
         const data = await readJsonResponse(response);
         if (!response.ok) {
-            console.error("[Gary BG] API 返回错误", response.status, data);
+            console.error("[Gary BG] API error", response.status);
             return { ok: false, error: classifyApiError(response.status, data) };
         }
 
         raw = extractTextFromResponse(data, apiType);
 
         if (!raw) {
-            console.error("[Gary BG] 模型返回空内容", data);
-            return { ok: false, error: makeError("empty", "网络或服务商异常", data) };
+            console.error("[Gary BG] Empty response");
+            return { ok: false, error: makeError("empty", "网络或服务商异常") };
         }
 
         const result = parseSingleTranslationFromText(raw);
         if (!result) {
-            console.error("[Gary BG] 响应里找不到 JSON 对象。原文:", text, "模型返回:", raw);
-            return { ok: false, error: makeError("parse", "网络或服务商异常", raw) };
+            console.error("[Gary BG] Parse error");
+            return { ok: false, error: makeError("parse", "网络或服务商异常") };
         }
         return { ok: true, result };
 
     } catch (e) {
-        console.error("[Gary BG] 翻译失败:", e, "原文:", text, "模型返回:", raw || "(无)");
+        console.error("[Gary BG] Network error");
     }
     return { ok: false, error: makeError("network", "网络或服务商异常") };
 }
@@ -585,21 +674,21 @@ async function fetchAiTranslationBatch(items, config, canRetry) {
         if (requestError) return { ok: false, results: items.map(() => null), error: requestError };
         const data = await readJsonResponse(response);
         if (!response.ok) {
-            console.error("[Gary BG] 批量 API 错误", response.status, data);
+            console.error("[Gary BG] Batch API error", response.status);
             const error = classifyApiError(response.status, data);
             return { ok: false, results: items.map(() => null), error };
         }
 
         raw = extractTextFromResponse(data, apiType);
         if (!raw) {
-            console.error("[Gary BG] 批量返回空内容", data);
-            return { ok: false, results: items.map(() => null), error: makeError("empty", "网络或服务商异常", data) };
+            console.error("[Gary BG] Batch empty response");
+            return { ok: false, results: items.map(() => null), error: makeError("empty", "网络或服务商异常") };
         }
 
         const arr = parseBatchTranslationsFromText(raw, items.length);
         if (!Array.isArray(arr)) {
-            console.error("[Gary BG] 批量响应没找到 JSON 对象。模型返回:", raw);
-            return { ok: false, results: items.map(() => null), error: makeError("parse", "网络或服务商异常", raw) };
+            console.error("[Gary BG] Batch parse error");
+            return { ok: false, results: items.map(() => null), error: makeError("parse", "网络或服务商异常") };
         }
 
         // 按 i 对齐：模型返回顺序不一定保证，用索引匹配；缺失项 → null（会渲染 ❌）
@@ -610,14 +699,16 @@ async function fetchAiTranslationBatch(items, config, canRetry) {
         return { ok: true, results };
 
     } catch (e) {
-        console.error("[Gary BG] 批量翻译失败:", e, "条数:", items.length, "模型返回:", raw || "(无)");
-        return { ok: false, results: items.map(() => null), error: makeError("network", "网络或服务商异常", String(e)) };
+        console.error("[Gary BG] Batch network error");
+        return { ok: false, results: items.map(() => null), error: makeError("network", "网络或服务商异常") };
     }
 }
 
 async function fetchAiTranslationBatchDedup(items, config, automatic = false) {
     const cooldown = automatic && getHostCooldown(getApiHost(config));
     if (cooldown) return { ok: false, results: items.map(() => null), error: cooldown };
+    const authBlocked = automatic && await authOperation(async () => authBlockError(await getAuthState(config)));
+    if (authBlocked) return { ok: false, results: items.map(() => null), error: authBlocked };
     const promises = [];
     const uniqueItems = [];
     const uniqueKeys = [];
@@ -656,8 +747,8 @@ async function fetchAiTranslationBatchDedup(items, config, automatic = false) {
                     });
                     return { ok:false, error };
                 }
-                const canRetry = automatic ? () => automaticTranslationStillAllowed(config) : null;
-                const batchReply = await fetchAiTranslationBatch(uniqueItems, config, canRetry);
+                const canRetry = automatic ? () => automaticRequestPermission(config) : null;
+                const batchReply = await recordAuthOutcome(config, await fetchAiTranslationBatch(uniqueItems, config, canRetry), automatic);
                 const resolvedItems = batchReply.results ? batchReply.results.slice() : uniqueItems.map(() => null);
                 const itemErrors = uniqueItems.map((_, i) => {
                     return resolvedItems[i] ? null : getFallbackErrorForMissingItem(batchReply);
@@ -676,7 +767,7 @@ async function fetchAiTranslationBatchDedup(items, config, automatic = false) {
                 }
                 if (missingIndexes.length > 0 && retryable) {
                     await Promise.all(missingIndexes.map(async (i) => {
-                        const retry = await fetchAiTranslation(uniqueItems[i], config, canRetry);
+                        const retry = await recordAuthOutcome(config, await fetchAiTranslation(uniqueItems[i], config, canRetry), automatic);
                         if (retry && retry.ok && retry.result) {
                             resolvedItems[i] = retry.result;
                             itemErrors[i] = null;
@@ -704,7 +795,7 @@ async function fetchAiTranslationBatchDedup(items, config, automatic = false) {
             } catch (e) {
                 // 兜底：任务中途抛任何异常都必须 resolve 所有 deferred，
                 // 否则 content 侧的 sendMessage 永远等不到回复，badge 卡在"翻译中"
-                const error = makeError("network", "网络或服务商异常", String(e));
+                const error = makeError("network", "网络或服务商异常");
                 if (automatic) await recordUsage("ai", uniqueKeys.map(() => ({
                     ok: false, errorType: "network"
                 }))).catch(() => {});
@@ -776,71 +867,16 @@ function storageCall(method, value) {
 }
 
 const LOCAL_METRIC_ERRORS = ["local", "detector", "translator", "notAllowed"];
-const METRIC_ERRORS = [...LOCAL_METRIC_ERRORS, "auth", "quota", "model", "parameter", "service", "empty", "parse", "network", "unknown"];
-const USAGE_COUNT_KEYS = ["successCount", "failureCount", "localSuccessCount", "aiSuccessCount"];
-let usageChain = Promise.resolve();
-
-function sanitizeUsageStats(stored = {}) {
-    const count = value => Number.isSafeInteger(value) && value > 0 ? value : 0;
-    const activeDays = Array.isArray(stored.activeDays)
-        ? stored.activeDays.filter(day => typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day)) : [];
-    return {
-        ...Object.fromEntries(USAGE_COUNT_KEYS.map(key => [key, count(stored[key])])),
-        errorCounts: Object.fromEntries(METRIC_ERRORS.filter(key => count(stored.errorCounts?.[key]))
-            .map(key => [key, stored.errorCounts[key]])),
-        activeDays: [...new Set(activeDays)].sort().slice(-30),
-        firstSuccessAt: count(stored.firstSuccessAt) || null,
-        reviewPromptDismissed: stored.reviewPromptDismissed === true
-    };
-}
-
-function updateUsageStats(update) {
-    const operation = usageChain.then(async () => {
-        const { usageStats } = await storageCall("get", ["usageStats"]);
-        const stats = sanitizeUsageStats(usageStats || {});
-        update(stats);
-        await storageCall("set", { usageStats: stats });
-    });
-    usageChain = operation.catch(() => {});
-    return operation;
-}
-
-function recordUsage(engine, metrics) {
-    if (!metrics.length) return Promise.resolve();
-    return updateUsageStats(stats => {
-        const now = new Date();
-        for (const { ok, errorType } of metrics) {
-            if (ok) {
-                stats.successCount++;
-                stats[engine === "ai" ? "aiSuccessCount" : "localSuccessCount"]++;
-                stats.firstSuccessAt ??= now.getTime();
-            } else {
-                const key = METRIC_ERRORS.includes(errorType) ? errorType : "unknown";
-                stats.failureCount++;
-                stats.errorCounts[key] = (stats.errorCounts[key] || 0) + 1;
-            }
-        }
-        const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
-            .map(part => String(part).padStart(2, "0")).join("-");
-        stats.activeDays = [...new Set([...stats.activeDays, day])].sort().slice(-30);
-    });
-}
+const insights = (typeof require === "function" ? require("./insights.js") : globalThis.TitleInsights).create({
+    storageCall, cacheStats, origin: globalThis.TRANSLATOR_SERVICE,
+    getConfig: async () => buildPublicConfig(await readTranslationSettings(),getBrowserLanguage())
+});
+const {recordUsage} = insights;
 
 function validLocalMetric(msg) {
     return typeof msg.ok === "boolean" &&
         Object.keys(msg).every(key => ["type", "ok", "errorType"].includes(key)) &&
         (!Object.hasOwn(msg, "errorType") || (!msg.ok && LOCAL_METRIC_ERRORS.includes(msg.errorType)));
-}
-
-async function getDiagnostics() {
-    const [stored, cache, { usageStats }] = await Promise.all([
-        readTranslationSettings(), cacheStats(),
-        usageChain.then(() => storageCall("get", ["usageStats"]))
-    ]);
-    // cacheScope contains a user-entered model ID, which may contain arbitrary text.
-    const { cacheScope, ...config } = buildPublicConfig(stored, getBrowserLanguage());
-    return { ok: true, version: chrome.runtime.getManifest?.()?.version || "",
-        config, cacheEntries: cache.totalEntries, usageStats: sanitizeUsageStats(usageStats || {}) };
 }
 
 async function openSetup() {
@@ -1068,6 +1104,13 @@ async function getPageBootstrap() {
 let configBroadcastVersion = 0;
 chrome.storage?.onChanged?.addListener((changes, area) => {
     if (area !== "local" || !CONFIG_STORAGE_KEYS.some(key => Object.hasOwn(changes, key))) return;
+    // Credential removal must also forget the session breaker for the deleted key.
+    if (changes.providerConfigs && !Object.values(changes.providerConfigs.newValue || {}).some(cfg => cfg?.apiKey)) {
+        void authOperation(async () => {
+            authState = null;
+            await chrome.storage.session?.remove("aiAuthFailureState");
+        }).catch(() => {});
+    }
     const version = ++configBroadcastVersion;
     const isCurrent = () => version === configBroadcastVersion;
     readTranslationSettings().then(stored => {
@@ -1082,11 +1125,13 @@ chrome.commands?.onCommand?.addListener(command => {
     settingsChain = settingsChain.then(async () => {
         const { enabled } = await storageCall("get", ["enabled"]);
         await storageCall("set", { enabled: enabled === false });
+        void insights.action(enabled === false ? "resume" : "pause").catch(()=>{});
     }).catch(() => {});
 });
 
 if (chrome.runtime.onInstalled && chrome.runtime.onInstalled.addListener) {
     chrome.runtime.onInstalled.addListener(details => {
+        insights.registerUninstall();
         if (details.reason === "install" && chrome.tabs && chrome.tabs.create && chrome.runtime.getURL) {
             chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
         }
@@ -1104,13 +1149,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         operation.then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
         return true;
     }
-    if (!sender?.tab && msg?.type === "getDiagnostics") {
-        getDiagnostics().then(sendResponse, () => sendResponse({ ok: false }));
-        return true;
-    }
-    if (!sender?.tab && msg?.type === "dismissReviewPrompt") {
-        updateUsageStats(stats => { stats.reviewPromptDismissed = true; })
-            .then(() => sendResponse({ ok: true }), () => sendResponse({ ok: false }));
+    if (msg?.type === "getPageBootstrap" || msg?.type === "migrateSettings") void insights.flushIfDue();
+    const operation = insights.handle(msg,sender);
+    if (operation) {
+        operation.then(sendResponse, () => sendResponse({ok:false}));
         return true;
     }
     if (msg && msg.type === 'getPageBootstrap') {
@@ -1140,14 +1182,14 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg && msg.type === 'testTranslation') {
         fetchAiTranslationQueued(msg.text, msg.config, false)
             .then(reply => sendResponse(reply))
-            .catch(e => sendResponse({ ok: false, error: String(e) }));
+            .catch(e => sendResponse({ ok: false, error: makeError("network", "网络或服务商异常") }));
         return true;
     }
     if (msg && (msg.type === 'translateBatch' || msg.type === 'translate')) {
-        translateFromStorage(msg.type === 'translate' ? [msg.text] : msg.items, msg.targetLanguage || (msg.config && msg.config.targetLanguage))
+        translateFromStorage(msg.type === 'translate' ? [msg.text] : msg.items, msg.targetLanguage || (msg.config && msg.config.targetLanguage), msg.cacheScope)
             .then(reply => msg.type === 'translate' ? { ok:reply.ok, result:reply.results[0], error:reply.error } : reply)
             .then(reply => sendResponse(reply))
-            .catch(e => sendResponse({ ok: false, error: String(e) }));
+            .catch(e => sendResponse({ ok: false, error: makeError("network", "网络或服务商异常") }));
         return true;
     }
 });

@@ -6,7 +6,9 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const runtimeFiles = [
     "manifest.json", "LICENSE", "shared.js", "background.js", "content.js", "styles.css",
-    "popup.html", "popup.js", "popup-locales.js", "welcome.html", "welcome.js", "welcome-locales.js"
+    "insights.js", "service-config.js", "sharing.js", "sharing.css",
+    "backend/public/icon128.png", "backend/public/privacy.txt", "backend/public/feedback.html", "backend/public/forms-locales.js", "backend/public/forms.js", "backend/public/forms.css",
+    "popup.html", "popup.js", "popup-locales.js", "welcome.html", "welcome.js", "welcome-ai.js", "welcome-locales.js"
 ];
 const runtimeDirectories = ["icon", "assets", "_locales"];
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
@@ -31,6 +33,9 @@ function localReference(ref, from, files) {
 
 function check(files) {
     for (const file of files) assert(fs.lstatSync(path.join(root, file)).isFile(), `发布文件缺失: ${file}`);
+    assert.deepEqual(fs.readFileSync(path.join(root,"backend/public/icon128.png")),
+        fs.readFileSync(path.join(root,"icon/icon128.png")), "反馈页图标必须与扩展图标一致");
+    assert.equal(read("backend/public/privacy.txt"), read("PRIVACY.md"), "反馈页隐私政策与仓库不一致");
     const manifest = readJson("manifest.json");
     const version = readJson("package.json").version;
     const contentVersion = read("content.js").match(/Gary插件 v(\d+\.\d+\.\d+) 已启动/)?.[1];

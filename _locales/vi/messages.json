@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Vietnamese"
   },
   "extDescription": {
-    "message": "Dịch tiêu đề YouTube sang ngôn ngữ bạn chọn và vẫn hiển thị tiêu đề gốc. Cài đặt và API key chỉ được lưu trong trình duyệt của bạn.",
+    "message": "Xem tiêu đề YouTube song ngữ. Dịch miễn phí trên thiết bị hoặc dùng AI với khóa API của bạn.",
     "description": "Chrome Web Store extension description in Vietnamese"
   },
   "actionTitle": {

@@ -42,13 +42,13 @@
 
 ---
 
-## 📌 Atualizações Recentes (v8.0.3)
+## 📌 Atualizações Recentes (v8.3.0)
 
-- **Funciona sem chave de API**: na ausência de chave configurada, alterna automaticamente para a tradução no dispositivo do Chrome 138+, sem custo inicial.
-- **Retentativa em um clique**: títulos com falha exibem um indicador vermelho; clique uma vez para traduzir novamente.
-- **Ajuste no DeepSeek V4**: modo thinking desativado nos modelos V4 para evitar que o raciocínio esgote os tokens e corte o JSON.
-- Painel pop-up com botão para limpar cache (com contagem), ponto verde em cartões com chave salva e tradução de exemplo no teste.
-- Adicionados 12 novos idiomas de localização, totalizando 14 idiomas na interface.
+- Com sua permissão, o desenvolvedor recebe via Cloudflare totais semanais de traduções, pacotes de idiomas, verificações e erros e a versão da extensão. Retenção de até 90 dias, sem títulos, URLs, chaves nem IDs de usuário. Desative em Mais configurações.
+- **O que você gostaria de compartilhar?**　A categoria, o texto e os diagnósticos escolhidos serão enviados ao desenvolvedor pelo Cloudflare e mantidos por até 90 dias.
+- **Por que você desinstalou?**　Se você enviar, o motivo escolhido será enviado ao desenvolvedor pelo Cloudflare e mantido por até 90 dias.
+
+[v8.3.0](RELEASE_NOTES_v8.3.0.md)
 
 ---
 
@@ -150,9 +150,13 @@ Selecione **Custom** para conectar qualquer serviço que siga o padrão OpenAI C
 
 Os provedores de IA predefinidos são OpenAI / Claude / DeepSeek; endpoints personalizados compatíveis com OpenAI também são aceitos. A injeção e o acesso às páginas se limitam a `https://www.youtube.com/*` e `https://m.youtube.com/*`; as APIs predefinidas a `https://api.openai.com/*`, `https://api.anthropic.com/*` e `https://api.deepseek.com/*`; permissões opcionais para endpoints personalizados são solicitadas ao salvar.
 
-- **Zero Coleta de Dados**: Não rastreamos navegação e não recolhemos informações pessoais.
-- **Armazenamento 100% Local**: Chaves, preferências e cache residem exclusivamente em `chrome.storage.local` no seu navegador.
-- **Sem Servidores Intermediários**: As requisições vão direto para a IA escolhida ou são processadas no seu próprio dispositivo.
+- A tradução é executada no seu dispositivo e não envia títulos a provedores de IA. As chaves e as configurações ficam neste navegador.  O Chrome pode baixar pacotes de idiomas no primeiro uso.
+- As chaves e as configurações ficam neste navegador. A tradução com IA e os testes de configuração enviam os títulos e as credenciais necessárias para chamar a API diretamente ao provedor escolhido. Ele processa esses dados conforme sua própria política de privacidade.
+- Com sua permissão, o desenvolvedor recebe via Cloudflare totais semanais de traduções, pacotes de idiomas, verificações e erros e a versão da extensão. Retenção de até 90 dias, sem títulos, URLs, chaves nem IDs de usuário. Desative em Mais configurações.
+- **O que você gostaria de compartilhar?**　A categoria, o texto e os diagnósticos escolhidos serão enviados ao desenvolvedor pelo Cloudflare e mantidos por até 90 dias.
+- **Por que você desinstalou?**　Se você enviar, o motivo escolhido será enviado ao desenvolvedor pelo Cloudflare e mantido por até 90 dias.
+
+[Política de privacidade](PRIVACY.md)
 
 ---
 
@@ -182,7 +186,7 @@ Um selo vermelho de erro aparecerá ao lado do título. Basta clicar nele para t
 git clone https://github.com/GaryGaryyy/YouTube-AI-Title-Translator.git
 cd YouTube-AI-Title-Translator
 
-# Executar testes unitários (Node.js 18+, sem dependências externas)
+# Executar testes unitários (Node.js 24, sem dependências externas)
 npm test
 ```
 

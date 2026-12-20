@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Extension uninstalled · YouTube Title Translator</title>
+  <link rel="icon" type="image/png" href="icon128.png">
+  <link rel="stylesheet" href="forms.css">
+  <script src="forms-locales.js" defer></script>
+  <script src="forms.js" defer></script>
+</head>
+<body data-page="uninstall">
+  <main class="page">
+    <header class="brand">
+      <img class="brand-mark" src="icon128.png" width="42" height="42" alt="">
+      <span data-copy="brand">YouTube Title Translator</span>
+    </header>
+    <section class="panel">
+      <div class="uninstalled"><span aria-hidden="true">✓</span><span data-copy="uninstalled">Successfully uninstalled</span></div>
+      <h1 data-copy="uninstallTitle">Thanks for trying the extension</h1>
+      <p class="intro" data-copy="uninstallIntro">If you have a moment, tell us why you removed it. This question is optional.</p>
+      <form id="form" method="post" action="/api/uninstall" autocomplete="off" hidden>
+        <fieldset id="fields">
+          <legend data-copy="uninstallQuestion">Why did you uninstall?</legend>
+          <div id="options" class="options"></div>
+        </fieldset>
+        <p class="notice" data-copy="uninstallPrivacy">If you submit, your selected reason will be sent to the developer through Cloudflare and kept for up to 90 days.</p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit" class="primary" id="send" disabled data-copy="send">Send feedback</button>
+          <button type="button" class="secondary" id="skip" data-copy="skip">Skip</button>
+        </div>
+      </form>
+      <div id="done" class="done" hidden>
+        <span class="done-mark" aria-hidden="true">✓</span>
+        <h2 id="doneTitle" tabindex="-1"></h2>
+        <p id="doneText" class="muted"></p>
+        <div class="next-steps">
+          <p id="advice"></p>
+          <div class="next-links">
+            <a id="adviceLink" href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator" rel="noreferrer" data-copy="help">Help and setup guide</a>
+            <a class="reinstall" href="https://chromewebstore.google.com/detail/bhajnflcikmidmdalnjhknillnkaojhk" rel="noreferrer" data-copy="reinstall">Reinstall if you wish</a>
+          </div>
+        </div>
+      </div>
+      <noscript><p>You can close this page or visit the help guide.</p></noscript>
+    </section>
+    <footer><a id="help" href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator" rel="noreferrer" data-copy="help">Help and setup guide</a><a href="privacy.txt" rel="noreferrer" data-copy="privacyPolicy">Privacy policy</a></footer>
+  </main>
+</body>
+</html>

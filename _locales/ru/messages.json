@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Russian"
   },
   "extDescription": {
-    "message": "Переводит заголовки YouTube на выбранный язык, сохраняя оригинал. Настройки и API-ключи хранятся только в вашем браузере.",
+    "message": "Читайте названия видео YouTube на двух языках. Бесплатный перевод на устройстве или ИИ с вашим API-ключом.",
     "description": "Chrome Web Store extension description in Russian"
   },
   "actionTitle": {

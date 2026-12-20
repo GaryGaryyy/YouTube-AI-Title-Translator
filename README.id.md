@@ -42,13 +42,13 @@
 
 ---
 
-## 📌 Pembaruan Terbaru (v8.0.3)
+## 📌 Pembaruan Terbaru (v8.3.0)
 
-- **Bisa Digunakan Tanpa Kunci API**: Jika tidak ada kunci yang dikonfigurasi, sistem otomatis beralih ke terjemahan bawaan perangkat Chrome 138+ tanpa biaya awal.
-- **Coba Lagi Sekali Klik**: Judul yang gagal menampilkan indikator merah; klik sekali untuk mencoba menerjemahkan ulang.
-- **Perbaikan Mode Berpikir DeepSeek V4**: Menonaktifkan mode thinking pada model V4 untuk mencegah habisnya batas token yang dapat memotong hasil JSON.
-- Popup baru dengan tombol hapus cache (disertai hitungan entri), titik hijau pada kartu dengan kunci tersimpan, dan pratinjau terjemahan langsung saat pengujian.
-- Menambahkan 12 bahasa baru, sehingga antarmuka kini mendukung total 14 bahasa.
+- Jika disetujui, pengembang menerima total mingguan terjemahan, paket bahasa, verifikasi, kesalahan, dan versi ekstensi melalui Cloudflare selama maksimal 90 hari. Tanpa judul, URL, kunci, atau ID pengguna. Nonaktifkan kapan saja di Setelan lainnya.
+- **Apa yang ingin Anda bagikan?**　Kategori, teks, dan diagnostik yang Anda pilih akan dikirim ke pengembang melalui Cloudflare dan disimpan hingga 90 hari.
+- **Mengapa Anda menghapus ekstensi?**　Jika dikirim, alasan yang dipilih akan diteruskan ke pengembang melalui Cloudflare dan disimpan hingga 90 hari.
+
+[v8.3.0](RELEASE_NOTES_v8.3.0.md)
 
 ---
 
@@ -150,9 +150,13 @@ Pilih **Custom** untuk menghubungkan layanan apa pun yang mematuhi format OpenAI
 
 Penyedia AI bawaan hanya OpenAI / Claude / DeepSeek; endpoint kustom yang kompatibel dengan OpenAI juga didukung. Injeksi dan akses halaman dibatasi ke `https://www.youtube.com/*` dan `https://m.youtube.com/*`; akses API bawaan ke `https://api.openai.com/*`, `https://api.anthropic.com/*`, dan `https://api.deepseek.com/*`; izin host opsional untuk endpoint kustom diminta saat disimpan.
 
-- **Nol Pengumpulan Data**: Kami tidak memantau aktivitas penjelajahan dan tidak mengumpulkan informasi pribadi apa pun.
-- **Penyimpanan Lokal Saja**: Kunci API, preferensi, dan cache hanya disimpan di `chrome.storage.local` peramban Anda.
-- **Tanpa Server Perantara**: Permintaan dikirim langsung ke penyedia AI yang Anda pilih atau diproses sepenuhnya di perangkat Anda.
+- Terjemahan berjalan di perangkat Anda dan tidak mengirim judul ke penyedia AI. Kunci dan pengaturan tetap disimpan di browser ini. Chrome mungkin mengunduh paket bahasa saat pertama kali digunakan.
+- Kunci dan pengaturan disimpan di browser ini. Terjemahan AI dan pengujian konfigurasi mengirim judul serta kredensial yang diperlukan untuk memanggil API langsung ke penyedia pilihan Anda. Penyedia memprosesnya sesuai kebijakan privasinya.
+- Jika disetujui, pengembang menerima total mingguan terjemahan, paket bahasa, verifikasi, kesalahan, dan versi ekstensi melalui Cloudflare selama maksimal 90 hari. Tanpa judul, URL, kunci, atau ID pengguna. Nonaktifkan kapan saja di Setelan lainnya.
+- **Apa yang ingin Anda bagikan?**　Kategori, teks, dan diagnostik yang Anda pilih akan dikirim ke pengembang melalui Cloudflare dan disimpan hingga 90 hari.
+- **Mengapa Anda menghapus ekstensi?**　Jika dikirim, alasan yang dipilih akan diteruskan ke pengembang melalui Cloudflare dan disimpan hingga 90 hari.
+
+[Kebijakan privasi](PRIVACY.md)
 
 ---
 
@@ -182,7 +186,7 @@ Lencana merah penanda kesalahan akan muncul di samping judul. Cukup klik pada le
 git clone https://github.com/GaryGaryyy/YouTube-AI-Title-Translator.git
 cd YouTube-AI-Title-Translator
 
-# Jalankan semua pengujian unit (Node.js 18+ test runner bawaan, tanpa dependensi pihak ketiga)
+# Jalankan semua pengujian unit (Node.js 24 test runner bawaan, tanpa dependensi pihak ketiga)
 npm test
 ```
 
