@@ -215,17 +215,6 @@
       margin: 0;
       font-weight: 600;
     }
-    .shortcut-badge {
-      padding: 1px 6px;
-      border: 1px solid var(--border-strong);
-      border-radius: 5px;
-      background: var(--soft);
-      color: var(--muted);
-      font: 500 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: nowrap;
-      direction: ltr;
-    }
-
     /* Switch */
     .switch {
       position: relative;
@@ -700,17 +689,53 @@
 
     #reviewPrompt:not([hidden]) {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 6px 10px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 11.5px;
+      align-items: center;
+      gap: 10px 12px;
+      padding: 13px 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 13px;
+      font-size: 12px;
     }
-    #reviewPrompt .ghost-btn { min-height: 26px; padding: 3px 9px; }
+    #inviteText {
+      flex: 1 0 100%;
+      font-size: 13px;
+      line-height: 1.55;
+      font-weight: 600;
+      color: var(--text);
+    }
+    #reviewLink {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: #ce1036;
+      color: white;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 8px 14px;
+      min-height: 34px;
+      border-radius: 9px;
+      box-shadow: 0 2px 5px #a90b3024;
+      text-decoration: none;
+    }
+    #reviewLink::before { content: "☆"; font: 19px/1 sans-serif; }
+    #reviewLink:hover { background: #ae082a; }
+    #reviewFeedback { color: var(--accent-text); font-weight: 600; }
+    #reviewPrompt #dismissReviewBtn {
+      background: transparent;
+      margin-inline-start: auto;
+      color: var(--text);
+      border-color: transparent;
+      padding: 5px 0;
+    }
+    #reviewPrompt #dismissReviewBtn:hover { text-decoration: underline; }
+    #activeMode { color: var(--success); font-weight: 600; }
+    #activeMode:not(:empty)::after { content: " ·"; }
+    #resetSettingsBtn { color: var(--error); }
+    .action-panel .footer-links { flex-wrap: wrap; flex-shrink: 1; }
 
     /* Sticky Action Footer */
     .action-panel {
@@ -836,6 +861,7 @@
       .logo-openai { filter: invert(1); }
     }
   </style>
+  <link rel="stylesheet" href="sharing.css">
 </head>
 <body>
   <div class="app-shell">
@@ -862,7 +888,6 @@
         <div class="card-row">
           <span class="row-title">
             <span data-i18n="masterLabel">Translate</span>
-            <kbd class="shortcut-badge">Alt+Shift+T</kbd>
           </span>
           <label class="switch">
             <input id="masterToggle" type="checkbox" role="switch" checked aria-label="Automatic translation" data-i18n-attr="aria-label:masterDesc;title:masterDesc">
@@ -895,6 +920,12 @@
         </div>
       </section>
 
+      <div id="reviewPrompt" hidden>
+        <strong id="inviteText"></strong>
+        <a id="reviewLink" href="https://chromewebstore.google.com/detail/bhajnflcikmidmdalnjhknillnkaojhk/reviews" target="_blank" rel="noopener noreferrer" data-i18n="rateInStore">Rate on the Chrome Web Store</a>
+        <a id="reviewFeedback" href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator/issues" target="_blank" rel="noopener noreferrer" data-i18n="feedback">Feedback</a>
+        <button type="button" id="dismissReviewBtn" class="ghost-btn" data-i18n="dismissReview">Don’t show again</button>
+      </div>
       <div class="info-strip" id="localNotice">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
         <span data-i18n="localNotice">Uses Chrome’s on-device translator. Supported browser and languages required.</span>
@@ -985,23 +1016,24 @@
             <button type="button" id="saveBtn" class="link-btn" data-i18n-attr="title:saveOnlyHint">Save without verification</button>
           </div>
 
+          <div id="sharingConsent"></div>
           <div class="utility-actions">
             <button type="button" id="clearCacheBtn" class="ghost-btn">Clear translation cache</button>
             <button type="button" id="copyDiagnosticsBtn" class="ghost-btn" data-i18n="copyDiagnostics">Copy diagnostics</button>
+            <button type="button" id="clearStatsBtn" class="ghost-btn"></button>
+            <button type="button" id="deleteKeysBtn" class="ghost-btn"></button>
           </div>
+          <button type="button" id="resetSettingsBtn" class="link-btn"></button>
         </div>
       </details>
 
-      <div id="reviewPrompt" hidden>
-        <a href="https://chromewebstore.google.com/detail/bhajnflcikmidmdalnjhknillnkaojhk/reviews" target="_blank" rel="noopener noreferrer" data-i18n="rateInStore">Rate on the Chrome Web Store</a>
-        <button type="button" id="dismissReviewBtn" class="ghost-btn" data-i18n="dismissReview">Don’t show again</button>
-      </div>
     </main>
 
     <div class="action-panel">
       <div class="state-row">
         <div class="state-copy">
           <img id="stateIcon" src="assets/icons/check.svg" alt="" hidden>
+          <span id="activeMode"></span>
           <span id="configState" aria-live="polite"></span>
         </div>
       </div>
@@ -1014,7 +1046,8 @@
         </p>
         <div class="footer-links">
           <a href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator" target="_blank" rel="noopener noreferrer" data-i18n="openDocs">Docs</a>
-          <a href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator/issues" target="_blank" rel="noopener noreferrer" data-i18n="feedback">Feedback</a>
+          <a id="feedbackLink" href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator/issues" target="_blank" rel="noopener noreferrer" data-i18n="feedback">Feedback</a>
+          <a id="rateLink" href="https://chromewebstore.google.com/detail/bhajnflcikmidmdalnjhknillnkaojhk/reviews" target="_blank" rel="noopener noreferrer">Rate</a>
           <a href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator#support" target="_blank" rel="noopener noreferrer" data-i18n="supportDeveloper">Support</a>
         </div>
       </div>
@@ -1023,6 +1056,8 @@
   <div id="privacyInfo" popover="auto"><strong data-i18n="privacyTitle">Privacy details</strong><p id="privacyBody"></p></div>
   <script src="popup-locales.js"></script>
   <script src="shared.js"></script>
+  <script src="service-config.js"></script>
+  <script src="sharing.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

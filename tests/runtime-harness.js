@@ -104,7 +104,9 @@ function createRuntime(file, { language = '', stored = {}, extra = {}, setHandle
     const nodeModule = context.module;
     delete context.module;
     vm.runInContext(source("shared.js"), context, {filename:"shared.js"});
+    if (file === 'background.js') vm.runInContext(source('insights.js'), context, {filename:'insights.js'});
     context.module = nodeModule;
+    if (file === "popup.js") vm.runInContext(source("sharing.js"),context,{filename:"sharing.js"});
     if (file === "popup.js") vm.runInContext(source("popup-locales.js"), context, {filename:"popup-locales.js"});
     vm.runInContext(source(file), context, {filename:file});
     return { api:context.module.exports, context, chrome, data, titles, messages, writes, opened, timers, document, storageReads, accessLevels,

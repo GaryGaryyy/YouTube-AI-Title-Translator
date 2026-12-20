@@ -11,12 +11,12 @@ const WELCOME_TEXT = {
         targetLabel: "把标题翻译成",
         saved: "已保存",
         saveFailed: "保存失败，请在扩展弹窗里重新选择",
-        localNote: "现在使用 Chrome 本机翻译：免费，无需 API Key。第一次遇到新语言时 Chrome 可能要下载语言包，标题上出现提示时点一下即可。",
-        localUnsupported: "没有检测到本机翻译功能（需要桌面版 Chrome 138 或更新版本）。请点击工具栏的扩展图标，改用 AI 翻译并填入 API Key。",
-        aiNote: "想要更懂语境的翻译和内容标签？点击工具栏的扩展图标，切换到 AI 翻译并填入自己的 API Key。",
+        localNote: "本机翻译免费，无需 API Key。首次使用时，YouTube 可能提示下载语言包。",
+        localUnsupported: "没有检测到本机翻译功能（需要桌面版 Chrome 138 或更新版本）。请在下方配置 AI 翻译并填入 API Key。",
+        aiNote: "API Key 保存在本机。点击「验证并保存」会将示例标题和密钥发送至所选服务商。启用后，待译标题也会发送至该服务商。这些请求可能产生费用。",
         pinTip: "提示：点击工具栏的拼图图标，把本扩展固定到工具栏，方便随时调整设置。",
         openYouTube: "打开 YouTube",
-        privacy: "设置和 Key 只保存在本机浏览器，开发者不收集任何数据。"
+        privacy: "设置和 Key 保存在本机浏览器。只有你主动选择分享时，才会发送自愿分享数据或反馈。"
     },
     en: {
         beforeLabel: "Before translation",
@@ -30,12 +30,12 @@ const WELCOME_TEXT = {
         targetLabel: "Translate titles into",
         saved: "Saved",
         saveFailed: "Couldn't save. Please choose again in the extension popup.",
-        localNote: "You're using Chrome's on-device translation: free, no API key. Chrome may need to download a language pack the first time; click the prompt on a title when it appears.",
-        localUnsupported: "On-device translation wasn't detected (it needs desktop Chrome 138 or later). Click the extension icon in the toolbar, switch to AI translation and add an API key.",
-        aiNote: "Want more context-aware translations and topic tags? Click the extension icon, switch to AI translation and add your own API key.",
+        localNote: "Chrome's on-device translation is free and needs no API key. YouTube may require a separate language pack download; click the prompt on a title if it appears.",
+        localUnsupported: "On-device translation wasn’t detected (it needs desktop Chrome 138 or later). You can set up AI translation and enter an API key below.",
+        aiNote: "Your API key is stored in this browser. Verify & save sends the sample title and your key to your chosen provider. Once enabled, titles to be translated are also sent to that provider. These requests may incur charges.",
         pinTip: "Tip: click the puzzle icon in the toolbar and pin this extension so settings are one click away.",
         openYouTube: "Open YouTube",
-        privacy: "Settings and keys stay in this browser. The developer collects no data."
+        privacy: "Settings and keys stay in this browser. Optional sharing and feedback are sent only if you choose to share."
     },
     ja: {
         beforeLabel: "翻訳前",
@@ -49,12 +49,12 @@ const WELCOME_TEXT = {
         targetLabel: "タイトルの翻訳先",
         saved: "保存しました",
         saveFailed: "保存できませんでした。拡張機能のポップアップでもう一度選んでください。",
-        localNote: "現在は Chrome のデバイス内翻訳を使用しています。無料で API キーは不要です。初めての言語では言語パックのダウンロードが必要な場合があります。タイトルに案内が出たらクリックしてください。",
-        localUnsupported: "デバイス内翻訳が見つかりませんでした（デスクトップ版 Chrome 138 以降が必要です）。ツールバーの拡張機能アイコンをクリックし、AI 翻訳に切り替えて API キーを入力してください。",
-        aiNote: "文脈を踏まえた翻訳やトピックタグを使いたい場合は、拡張機能アイコンをクリックし、AI 翻訳に切り替えてご自身の API キーを入力してください。",
+        localNote: "Chrome の端末内翻訳は無料で API キー不要です。YouTube では別途言語パックが必要な場合があります。タイトルに案内が出たらクリックしてください。",
+        localUnsupported: "端末内翻訳が見つかりませんでした（デスクトップ版 Chrome 138 以降が必要です）。下の AI 翻訳設定で API キーを入力してください。",
+        aiNote: "API キーはこのブラウザーに保存されます。「確認して保存」を押すと、サンプルタイトルとキーが選択したプロバイダーに送信されます。有効にすると、翻訳対象のタイトルも送信されます。これらのリクエストには料金がかかる場合があります。",
         pinTip: "ヒント：ツールバーのパズルアイコンからこの拡張機能を固定すると、設定をすぐに開けます。",
         openYouTube: "YouTube を開く",
-        privacy: "設定とキーはこのブラウザ内にのみ保存されます。開発者はデータを収集しません。"
+        privacy: "設定とキーはこのブラウザー内に保存されます。任意の共有データとフィードバックは、ご自身で共有を選んだときにのみ送信されます。"
     },
     ko: {
         beforeLabel: "번역 전",
@@ -68,12 +68,12 @@ const WELCOME_TEXT = {
         targetLabel: "제목을 번역할 언어",
         saved: "저장됨",
         saveFailed: "저장하지 못했습니다. 확장 프로그램 팝업에서 다시 선택해 주세요.",
-        localNote: "현재 Chrome의 기기 내 번역을 사용합니다. 무료이며 API 키가 필요 없습니다. 새로운 언어를 처음 접하면 언어 팩을 다운로드해야 할 수 있습니다. 제목에 안내가 나타나면 클릭하세요.",
-        localUnsupported: "기기 내 번역 기능을 찾지 못했습니다(데스크톱 Chrome 138 이상 필요). 도구 모음의 확장 프로그램 아이콘을 클릭하고 AI 번역으로 전환한 뒤 API 키를 입력하세요.",
-        aiNote: "문맥을 더 잘 이해하는 번역과 주제 태그를 원하시나요? 확장 프로그램 아이콘을 클릭하고 AI 번역으로 전환한 뒤 본인의 API 키를 입력하세요.",
+        localNote: "Chrome 기기 내 번역은 무료이며 API 키가 필요 없습니다. YouTube에서는 언어 팩을 따로 다운로드해야 할 수 있으므로 제목에 안내가 나타나면 클릭하세요.",
+        localUnsupported: "기기 내 번역 기능을 찾지 못했습니다(데스크톱 Chrome 138 이상 필요). 아래에서 AI 번역을 설정하고 API 키를 입력하세요.",
+        aiNote: "API 키는 이 브라우저에 저장됩니다. 확인 후 저장을 누르면 예시 제목과 키가 선택한 제공업체로 전송됩니다. AI 번역을 사용하면 번역할 제목도 같은 제공업체로 전송됩니다. 이 요청에는 요금이 발생할 수 있습니다.",
         pinTip: "도움말: 도구 모음의 퍼즐 아이콘을 클릭해 이 확장 프로그램을 고정하면 설정을 쉽게 열 수 있습니다.",
         openYouTube: "YouTube 열기",
-        privacy: "설정과 키는 이 브라우저에만 저장됩니다. 개발자는 어떤 데이터도 수집하지 않습니다."
+        privacy: "설정과 키는 이 브라우저에 저장됩니다. 선택적으로 공유하는 데이터와 피드백은 직접 공유를 선택한 경우에만 전송됩니다."
     },
     th: {
         beforeLabel: "ก่อนแปล",
@@ -87,12 +87,12 @@ const WELCOME_TEXT = {
         targetLabel: "แปลชื่อวิดีโอเป็น",
         saved: "บันทึกแล้ว",
         saveFailed: "บันทึกไม่สำเร็จ โปรดเลือกอีกครั้งในป๊อปอัปของส่วนขยาย",
-        localNote: "คุณกำลังใช้การแปลบนอุปกรณ์ของ Chrome ซึ่งฟรีและไม่ต้องใช้คีย์ API เมื่อพบภาษาใหม่ครั้งแรก Chrome อาจต้องดาวน์โหลดชุดภาษา หากมีข้อความแจ้งบนชื่อวิดีโอ ให้คลิกได้เลย",
-        localUnsupported: "ไม่พบการแปลบนอุปกรณ์ (ต้องใช้ Chrome บนเดสก์ท็อปเวอร์ชัน 138 ขึ้นไป) คลิกไอคอนส่วนขยายบนแถบเครื่องมือ เปลี่ยนเป็นการแปลด้วย AI แล้วใส่คีย์ API",
-        aiNote: "อยากได้คำแปลที่เข้าใจบริบทและแท็กหัวข้อไหม? คลิกไอคอนส่วนขยาย เปลี่ยนเป็นการแปลด้วย AI แล้วใส่คีย์ API ของคุณเอง",
+        localNote: "การแปลบนอุปกรณ์ของ Chrome ฟรีและไม่ต้องใช้คีย์ API บน YouTube อาจต้องดาวน์โหลดชุดภาษาแยกต่างหาก เมื่อมีข้อความแจ้งบนชื่อวิดีโอให้คลิก",
+        localUnsupported: "ไม่พบการแปลบนอุปกรณ์ (ต้องใช้ Chrome บนเดสก์ท็อปเวอร์ชัน 138 ขึ้นไป) ตั้งค่าการแปลด้วย AI และใส่คีย์ API ด้านล่างได้",
+        aiNote: "คีย์ API จะเก็บไว้ในเบราว์เซอร์นี้ เมื่อกดตรวจสอบและบันทึก ระบบจะส่งชื่อวิดีโอตัวอย่างและคีย์ไปยังผู้ให้บริการที่คุณเลือก เมื่อเปิดใช้แล้ว ชื่อวิดีโอที่ต้องแปลจะถูกส่งไปยังผู้ให้บริการนั้นด้วย คำขอเหล่านี้อาจมีค่าใช้จ่าย",
         pinTip: "เคล็ดลับ: คลิกไอคอนจิ๊กซอว์บนแถบเครื่องมือ แล้วปักหมุดส่วนขยายนี้เพื่อเปิดการตั้งค่าได้สะดวก",
         openYouTube: "เปิด YouTube",
-        privacy: "การตั้งค่าและคีย์เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ผู้พัฒนาไม่เก็บรวบรวมข้อมูลใด ๆ"
+        privacy: "การตั้งค่าและคีย์เก็บไว้ในเบราว์เซอร์นี้ ข้อมูลที่แชร์โดยสมัครใจและความคิดเห็นจะส่งต่อเมื่อคุณเลือกแชร์เท่านั้น"
     },
     es: {
         beforeLabel: "Antes de traducir",
@@ -106,12 +106,12 @@ const WELCOME_TEXT = {
         targetLabel: "Traducir títulos al",
         saved: "Guardado",
         saveFailed: "No se pudo guardar. Vuelve a elegir en la ventana de la extensión.",
-        localNote: "Estás usando la traducción local de Chrome: gratis y sin clave API. La primera vez que encuentre un idioma nuevo, Chrome puede necesitar descargar un paquete de idioma; haz clic en el aviso del título cuando aparezca.",
-        localUnsupported: "No se detectó la traducción local (requiere Chrome 138 o posterior para escritorio). Haz clic en el icono de la extensión en la barra de herramientas, cambia a traducción con IA y añade una clave API.",
-        aiNote: "¿Quieres traducciones con más contexto y etiquetas temáticas? Haz clic en el icono de la extensión, cambia a traducción con IA y añade tu propia clave API.",
+        localNote: "La traducción en el dispositivo de Chrome es gratuita y no requiere clave API. YouTube puede necesitar un paquete de idioma por separado; pulsa el aviso del título si aparece.",
+        localUnsupported: "No se detectó la traducción en el dispositivo (requiere Chrome 138 o posterior para escritorio). Puedes configurar la traducción con IA e introducir una clave API más abajo.",
+        aiNote: "Tu clave API se guarda en este navegador. Al verificar y guardar, se envían el título de ejemplo y la clave al proveedor que elijas. Si activas la traducción con IA, también se le envían los títulos que haya que traducir. Estas solicitudes pueden generar cargos.",
         pinTip: "Consejo: haz clic en el icono del rompecabezas y fija esta extensión para acceder fácilmente a los ajustes.",
         openYouTube: "Abrir YouTube",
-        privacy: "Los ajustes y las claves se guardan en este navegador. El desarrollador no recopila datos."
+        privacy: "Los ajustes y las claves se guardan en este navegador. Los datos y comentarios opcionales solo se envían si decides compartirlos."
     },
     fr: {
         beforeLabel: "Avant traduction",
@@ -125,12 +125,12 @@ const WELCOME_TEXT = {
         targetLabel: "Traduire les titres en",
         saved: "Enregistré",
         saveFailed: "Échec de l’enregistrement. Choisissez à nouveau dans la fenêtre de l’extension.",
-        localNote: "Vous utilisez la traduction locale de Chrome : gratuite, sans clé API. Chrome peut devoir télécharger un pack lors de la première rencontre avec une langue ; cliquez sur le message affiché sur le titre.",
-        localUnsupported: "La traduction locale n’a pas été détectée (Chrome 138 ou version ultérieure sur ordinateur est nécessaire). Cliquez sur l’icône de l’extension, passez à la traduction par IA et ajoutez une clé API.",
-        aiNote: "Vous souhaitez des traductions plus sensibles au contexte et des étiquettes thématiques ? Cliquez sur l’icône de l’extension, passez à la traduction par IA et ajoutez votre propre clé API.",
+        localNote: "La traduction sur l’appareil de Chrome est gratuite, sans clé API. YouTube peut exiger un téléchargement distinct du pack de langue ; cliquez sur le message du titre s’il apparaît.",
+        localUnsupported: "La traduction sur l’appareil n’a pas été détectée (Chrome 138 ou version ultérieure sur ordinateur est nécessaire). Vous pouvez configurer la traduction par IA et saisir une clé API ci-dessous.",
+        aiNote: "Votre clé API est stockée dans ce navigateur. Lorsque vous cliquez sur Vérifier et enregistrer, le titre d’exemple et la clé sont envoyés au fournisseur choisi. Une fois la traduction par IA activée, les titres à traduire lui sont aussi envoyés. Ces requêtes peuvent entraîner des frais.",
         pinTip: "Astuce : cliquez sur l’icône de puzzle et épinglez cette extension pour accéder facilement aux réglages.",
         openYouTube: "Ouvrir YouTube",
-        privacy: "Les réglages et les clés restent dans ce navigateur. Le développeur ne collecte aucune donnée."
+        privacy: "Les réglages et les clés restent dans ce navigateur. Les données et commentaires facultatifs ne sont envoyés que si vous choisissez de les partager."
     },
     de: {
         beforeLabel: "Vor der Übersetzung",
@@ -144,12 +144,12 @@ const WELCOME_TEXT = {
         targetLabel: "Titel übersetzen in",
         saved: "Gespeichert",
         saveFailed: "Speichern fehlgeschlagen. Bitte wähle die Sprache erneut im Erweiterungsfenster.",
-        localNote: "Du nutzt die lokale Übersetzung von Chrome: kostenlos und ohne API-Schlüssel. Bei einer neuen Sprache muss Chrome eventuell ein Sprachpaket herunterladen. Klicke auf den Hinweis am Titel, sobald er erscheint.",
-        localUnsupported: "Die lokale Übersetzung wurde nicht erkannt (erfordert Chrome 138 oder neuer auf dem Desktop). Klicke auf das Erweiterungssymbol, wechsle zur KI-Übersetzung und gib einen API-Schlüssel ein.",
-        aiNote: "Du möchtest Übersetzungen mit mehr Kontext und Themen-Tags? Klicke auf das Erweiterungssymbol, wechsle zur KI-Übersetzung und gib deinen eigenen API-Schlüssel ein.",
+        localNote: "Die Übersetzung auf dem Gerät in Chrome ist kostenlos und braucht keinen API-Schlüssel. YouTube benötigt eventuell einen separaten Download des Sprachpakets; klicke auf den Hinweis am Titel.",
+        localUnsupported: "Die Übersetzung auf dem Gerät wurde nicht erkannt (erfordert Chrome 138 oder neuer auf dem Desktop). Du kannst unten die KI-Übersetzung einrichten und einen API-Schlüssel eingeben.",
+        aiNote: "Dein API-Schlüssel wird in diesem Browser gespeichert. Beim Prüfen und Speichern werden der Beispieltitel und der Schlüssel an den gewählten Anbieter gesendet. Nach der Aktivierung werden auch zu übersetzende Titel dorthin gesendet. Diese Anfragen können Kosten verursachen.",
         pinTip: "Tipp: Klicke auf das Puzzlesymbol und hefte diese Erweiterung an, um die Einstellungen schnell zu öffnen.",
         openYouTube: "YouTube öffnen",
-        privacy: "Einstellungen und Schlüssel bleiben in diesem Browser. Der Entwickler erhebt keine Daten."
+        privacy: "Einstellungen und Schlüssel bleiben in diesem Browser. Freiwillig freigegebene Daten und Feedback werden nur übermittelt, wenn du sie teilen möchtest."
     },
     pt: {
         beforeLabel: "Antes da tradução",
@@ -163,12 +163,12 @@ const WELCOME_TEXT = {
         targetLabel: "Traduzir títulos para",
         saved: "Salvo",
         saveFailed: "Não foi possível salvar. Escolha novamente na janela da extensão.",
-        localNote: "Você está usando a tradução local do Chrome: gratuita e sem chave de API. Ao encontrar um novo idioma pela primeira vez, o Chrome pode precisar baixar um pacote de idioma; clique no aviso do título quando ele aparecer.",
-        localUnsupported: "A tradução local não foi detectada (requer Chrome 138 ou posterior para computador). Clique no ícone da extensão na barra de ferramentas, mude para tradução por IA e adicione uma chave de API.",
-        aiNote: "Quer traduções com mais contexto e etiquetas de assuntos? Clique no ícone da extensão, mude para tradução por IA e adicione sua própria chave de API.",
+        localNote: "A tradução local do Chrome é gratuita e não exige chave de API. O YouTube pode exigir um download separado do pacote de idioma; clique no aviso do título se aparecer.",
+        localUnsupported: "A tradução no dispositivo não foi detectada (requer Chrome 138 ou posterior para computador). Você pode configurar a tradução por IA e inserir uma chave de API abaixo.",
+        aiNote: "Sua chave de API é armazenada neste navegador. Ao verificar e salvar, o título de exemplo e a chave são enviados ao provedor escolhido. Depois de ativar a tradução por IA, os títulos a traduzir também são enviados a esse provedor. Essas solicitações podem gerar custos.",
         pinTip: "Dica: clique no ícone de quebra-cabeça e fixe esta extensão para acessar as configurações com facilidade.",
         openYouTube: "Abrir YouTube",
-        privacy: "As configurações e chaves ficam neste navegador. O desenvolvedor não coleta dados."
+        privacy: "As configurações e chaves ficam neste navegador. Dados e comentários opcionais só são enviados se você decidir compartilhá-los."
     },
     id: {
         beforeLabel: "Sebelum diterjemahkan",
@@ -182,12 +182,12 @@ const WELCOME_TEXT = {
         targetLabel: "Terjemahkan judul ke",
         saved: "Tersimpan",
         saveFailed: "Gagal menyimpan. Silakan pilih lagi di jendela ekstensi.",
-        localNote: "Anda menggunakan terjemahan di perangkat Chrome: gratis, tanpa kunci API. Saat pertama kali menemukan bahasa baru, Chrome mungkin perlu mengunduh paket bahasa; klik petunjuk pada judul saat muncul.",
-        localUnsupported: "Terjemahan di perangkat tidak terdeteksi (memerlukan Chrome desktop 138 atau lebih baru). Klik ikon ekstensi di toolbar, beralih ke terjemahan AI, lalu masukkan kunci API.",
-        aiNote: "Ingin terjemahan yang lebih memahami konteks dan tag topik? Klik ikon ekstensi, beralih ke terjemahan AI, lalu masukkan kunci API Anda sendiri.",
+        localNote: "Terjemahan di perangkat Chrome gratis tanpa kunci API. YouTube mungkin memerlukan unduhan paket bahasa terpisah; klik petunjuk pada judul jika muncul.",
+        localUnsupported: "Terjemahan di perangkat tidak terdeteksi (memerlukan Chrome desktop 138 atau lebih baru). Anda dapat mengatur terjemahan AI dan memasukkan kunci API di bawah.",
+        aiNote: "Kunci API Anda disimpan di browser ini. Saat memverifikasi dan menyimpan, judul contoh dan kunci dikirim ke penyedia pilihan Anda. Setelah terjemahan AI diaktifkan, judul yang akan diterjemahkan juga dikirim ke penyedia tersebut. Permintaan ini mungkin dikenai biaya.",
         pinTip: "Tips: klik ikon puzzle di toolbar dan sematkan ekstensi ini agar pengaturan mudah diakses.",
         openYouTube: "Buka YouTube",
-        privacy: "Pengaturan dan kunci hanya disimpan di browser ini. Pengembang tidak mengumpulkan data apa pun."
+        privacy: "Pengaturan dan kunci disimpan di browser ini. Data dan masukan opsional hanya dikirim jika Anda memilih untuk membagikannya."
     },
     vi: {
         beforeLabel: "Trước khi dịch",
@@ -201,12 +201,12 @@ const WELCOME_TEXT = {
         targetLabel: "Dịch tiêu đề sang",
         saved: "Đã lưu",
         saveFailed: "Không thể lưu. Vui lòng chọn lại trong cửa sổ tiện ích.",
-        localNote: "Bạn đang dùng tính năng dịch trên thiết bị của Chrome: miễn phí, không cần khóa API. Khi gặp một ngôn ngữ mới lần đầu, Chrome có thể cần tải gói ngôn ngữ; hãy nhấp vào thông báo trên tiêu đề khi nó xuất hiện.",
-        localUnsupported: "Không phát hiện tính năng dịch trên thiết bị (cần Chrome 138 trở lên trên máy tính). Nhấp vào biểu tượng tiện ích trên thanh công cụ, chuyển sang dịch bằng AI và nhập khóa API.",
-        aiNote: "Muốn bản dịch hiểu ngữ cảnh hơn và có thẻ chủ đề? Nhấp vào biểu tượng tiện ích, chuyển sang dịch bằng AI và nhập khóa API của bạn.",
+        localNote: "Tính năng dịch trên thiết bị của Chrome miễn phí và không cần khóa API. YouTube có thể cần tải gói ngôn ngữ riêng; hãy nhấp vào thông báo trên tiêu đề nếu xuất hiện.",
+        localUnsupported: "Không phát hiện tính năng dịch trên thiết bị (cần Chrome 138 trở lên trên máy tính). Bạn có thể thiết lập dịch bằng AI và nhập khóa API bên dưới.",
+        aiNote: "Khóa API của bạn được lưu trong trình duyệt này. Khi kiểm tra và lưu, tiêu đề mẫu và khóa sẽ được gửi đến nhà cung cấp bạn chọn. Sau khi bật dịch bằng AI, các tiêu đề cần dịch cũng được gửi đến nhà cung cấp đó. Các yêu cầu này có thể phát sinh phí.",
         pinTip: "Mẹo: nhấp vào biểu tượng mảnh ghép trên thanh công cụ và ghim tiện ích này để dễ mở cài đặt.",
         openYouTube: "Mở YouTube",
-        privacy: "Cài đặt và khóa chỉ được lưu trong trình duyệt này. Nhà phát triển không thu thập dữ liệu."
+        privacy: "Cài đặt và khóa được lưu trong trình duyệt này. Dữ liệu chia sẻ tự nguyện và phản hồi chỉ được gửi khi bạn chọn chia sẻ."
     },
     ru: {
         beforeLabel: "До перевода",
@@ -220,12 +220,12 @@ const WELCOME_TEXT = {
         targetLabel: "Переводить заголовки на",
         saved: "Сохранено",
         saveFailed: "Не удалось сохранить. Выберите язык ещё раз во всплывающем окне расширения.",
-        localNote: "Сейчас используется перевод на устройстве в Chrome: бесплатно, без ключа API. При первом появлении нового языка Chrome может скачать языковой пакет. Нажмите на подсказку в заголовке, когда она появится.",
-        localUnsupported: "Перевод на устройстве не обнаружен (нужен Chrome 138 или новее для компьютера). Нажмите на значок расширения на панели инструментов, переключитесь на перевод с ИИ и введите ключ API.",
-        aiNote: "Нужны перевод с учётом контекста и тематические метки? Нажмите на значок расширения, переключитесь на перевод с ИИ и введите свой ключ API.",
+        localNote: "Перевод на устройстве в Chrome бесплатный и не требует ключа API. Для YouTube может понадобиться отдельно скачать языковой пакет; нажмите на подсказку у заголовка, если она появится.",
+        localUnsupported: "Перевод на устройстве не обнаружен (нужен Chrome 138 или новее для компьютера). Вы можете настроить ИИ-перевод и ввести ключ API ниже.",
+        aiNote: "Ваш ключ API хранится в этом браузере. При проверке и сохранении пример заголовка и ключ отправляются выбранному провайдеру. После включения ИИ-перевода ему также отправляются заголовки для перевода. За эти запросы может взиматься плата.",
         pinTip: "Совет: нажмите на значок пазла на панели инструментов и закрепите расширение для быстрого доступа к настройкам.",
         openYouTube: "Открыть YouTube",
-        privacy: "Настройки и ключи хранятся только в этом браузере. Разработчик не собирает данные."
+        privacy: "Настройки и ключи хранятся в этом браузере. Добровольные данные и отзывы отправляются только по вашему выбору."
     },
     ar: {
         beforeLabel: "قبل الترجمة",
@@ -239,12 +239,12 @@ const WELCOME_TEXT = {
         targetLabel: "ترجمة العناوين إلى",
         saved: "تم الحفظ",
         saveFailed: "تعذّر الحفظ. يُرجى الاختيار مجددًا من نافذة الإضافة.",
-        localNote: "تستخدم الآن الترجمة على الجهاز في Chrome: مجانية ولا تحتاج إلى مفتاح API. قد يحتاج Chrome إلى تنزيل حزمة لغة عند مصادفتها لأول مرة؛ انقر على التنبيه الذي يظهر على العنوان.",
-        localUnsupported: "لم يتم اكتشاف الترجمة على الجهاز (تتطلب Chrome 138 أو أحدث على الكمبيوتر). انقر على أيقونة الإضافة في شريط الأدوات، وانتقل إلى الترجمة بالذكاء الاصطناعي وأدخل مفتاح API.",
-        aiNote: "هل تريد ترجمة تراعي السياق أكثر ووسومًا للمواضيع؟ انقر على أيقونة الإضافة، وانتقل إلى الترجمة بالذكاء الاصطناعي وأدخل مفتاح API الخاص بك.",
+        localNote: "الترجمة على الجهاز في Chrome مجانية ولا تتطلب مفتاح API. قد يحتاج YouTube إلى تنزيل منفصل لحزمة اللغة؛ انقر التنبيه على العنوان إذا ظهر.",
+        localUnsupported: "لم يتم اكتشاف الترجمة على الجهاز (تتطلب Chrome 138 أو أحدث على الكمبيوتر). يمكنك إعداد الترجمة بالذكاء الاصطناعي وإدخال مفتاح API أدناه.",
+        aiNote: "يُحفظ مفتاح API في هذا المتصفح. عند التحقق والحفظ، يُرسل عنوان المثال والمفتاح إلى المزوّد الذي تختاره. بعد تفعيل الترجمة بالذكاء الاصطناعي، تُرسل إليه أيضًا العناوين المطلوب ترجمتها. قد تترتب رسوم على هذه الطلبات.",
         pinTip: "نصيحة: انقر على أيقونة الأحجية في شريط الأدوات وثبّت هذه الإضافة للوصول إلى الإعدادات بسهولة.",
         openYouTube: "فتح YouTube",
-        privacy: "تبقى الإعدادات والمفاتيح في هذا المتصفح فقط. لا يجمع المطوّر أي بيانات."
+        privacy: "تُحفظ الإعدادات والمفاتيح في هذا المتصفح. لا تُرسل البيانات الاختيارية والملاحظات إلا إذا اخترت مشاركتها."
     },
     hi: {
         beforeLabel: "अनुवाद से पहले",
@@ -258,12 +258,12 @@ const WELCOME_TEXT = {
         targetLabel: "शीर्षकों का अनुवाद इस भाषा में करें",
         saved: "सेव हो गया",
         saveFailed: "सेव नहीं हो सका। कृपया एक्सटेंशन के पॉपअप में फिर से चुनें।",
-        localNote: "आप Chrome के डिवाइस पर होने वाले अनुवाद का उपयोग कर रहे हैं: मुफ़्त, बिना API कुंजी के। नई भाषा पहली बार मिलने पर Chrome को भाषा पैक डाउनलोड करना पड़ सकता है; शीर्षक पर संदेश दिखे तो उस पर क्लिक करें।",
-        localUnsupported: "डिवाइस पर अनुवाद की सुविधा नहीं मिली (डेस्कटॉप Chrome 138 या नया संस्करण चाहिए)। टूलबार में एक्सटेंशन के आइकन पर क्लिक करें, AI अनुवाद चुनें और API कुंजी डालें।",
-        aiNote: "संदर्भ को बेहतर समझने वाला अनुवाद और विषय टैग चाहते हैं? एक्सटेंशन के आइकन पर क्लिक करें, AI अनुवाद चुनें और अपनी API कुंजी डालें।",
+        localNote: "Chrome में डिवाइस पर अनुवाद मुफ़्त है और API कुंजी की जरूरत नहीं होती। YouTube पर अलग भाषा पैक डाउनलोड करना पड़ सकता है; शीर्षक पर संकेत दिखे तो क्लिक करें।",
+        localUnsupported: "डिवाइस पर अनुवाद की सुविधा नहीं मिली (डेस्कटॉप Chrome 138 या नया संस्करण चाहिए)। नीचे AI अनुवाद सेट करें और API कुंजी डालें।",
+        aiNote: "आपकी API कुंजी इस ब्राउज़र में सहेजी जाती है। जाँचें और सहेजें पर क्लिक करने से उदाहरण का शीर्षक और कुंजी आपके चुने हुए प्रदाता को भेजे जाते हैं। AI अनुवाद चालू होने पर अनुवाद के लिए शीर्षक भी उसी प्रदाता को भेजे जाते हैं। इन अनुरोधों पर शुल्क लग सकता है।",
         pinTip: "सुझाव: टूलबार में पज़ल आइकन पर क्लिक करके इस एक्सटेंशन को पिन करें, ताकि सेटिंग आसानी से खोल सकें।",
         openYouTube: "YouTube खोलें",
-        privacy: "सेटिंग और कुंजियाँ इसी ब्राउज़र में रहती हैं। डेवलपर कोई डेटा इकट्ठा नहीं करता।"
+        privacy: "सेटिंग और कुंजियाँ इसी ब्राउज़र में रहती हैं। वैकल्पिक डेटा और फ़ीडबैक तभी भेजे जाते हैं जब आप उन्हें साझा करना चुनते हैं।"
     }
 };
 
@@ -290,65 +290,106 @@ const WELCOME_TRIAL_KEYS = ["tryLocal", "tryLocalUnsupported", "tryLocalUnavaila
     "compareLocalLabel", "compareLocalMeta", "compareLocalResult", "compareLocalNote",
     "compareAiLabel", "compareAiMeta", "compareAiTag", "compareAiResult", "compareAiNote"];
 const WELCOME_TRIAL_TEXT = {
-    en: ["Download language pack", "This browser doesn’t support on-device translation. Open the extension from the toolbar to set up an AI API key.", "On-device translation is unavailable for this language pair. Choose AI translation in the extension settings.", "Downloading Chrome’s on-device language pack…", "Translating on this device…", "Language pack ready — open YouTube to start.", "Couldn’t complete the download. Click to try again.", "Preview", "Translating…", "Ready", "Open YouTube and start browsing", "YouTube Title Translator", "Click the puzzle icon", "Click Pin to keep it handy", "Interface language",
+    en: ["Download language pack", "This browser doesn’t support on-device translation. You can set up AI translation below.", "On-device translation is unavailable for this language pair. Choose another target language or set up AI translation below.", "Downloading Chrome’s on-device language pack…", "Translating on this device…", "Example translated on this device. Open YouTube to check that translation works there, too.", "Couldn’t complete the download. Click to try again.", "Example preview", "Example · working…", "Live result", "Open YouTube and start browsing", "YouTube Title Translator", "Click the puzzle icon", "Click Pin to keep it handy", "Interface language",
         "On-device vs AI comparison", "Sample title", "史上最高のギターイントロ80選",
         "On-device", "Free · no API key", "80 Great Guitar Intros", "Fast literal translation, ready out of the box, no tags",
         "AI translation", "Context-aware · API key", "Music", "Top 80 Greatest Guitar Intros of All Time", "Natural idiomatic phrasing with automatic topic tags"],
-    "zh-Hans": ["下载本机语言包", "此浏览器不支持本机翻译。请点击工具栏里的扩展图标，切换 AI 翻译并填入 API Key。", "当前语言对暂不支持本机翻译。请在扩展设置中切换 AI 翻译。", "正在下载 Chrome 本机语言包…", "正在本机实时翻译…", "语言包已就绪，打开 YouTube 即可直接使用。", "下载未完成，请再次点击重试。", "效果预览", "本机翻译中…", "语言包已就绪", "打开 YouTube，马上体验", "YouTube 标题翻译", "点击右上角拼图图标", "点击图钉固定扩展", "切换页面语言",
-        "本机 vs AI 翻译对比", "示例原标题", "TOP 80 GREATEST GUITAR INTROS",
-        "本机翻译", "免费 · 无需 Key", "80大吉他前奏", "流畅直译，开箱即用，无分类标签",
-        "AI 翻译", "懂语境 · 需自备 Key", "音乐", "史上最伟大的80段吉他前奏", "更懂语境更地道，自动识别内容分类标签"],
-    ja: ["言語パックをダウンロード", "このブラウザーは端末内翻訳に対応していません。ツールバーの拡張機能アイコンから AI API キーを設定してください。", "この言語の組み合わせでは端末内翻訳を使えません。拡張機能の設定で AI 翻訳を選んでください。", "Chrome の言語パックをダウンロードしています…", "端末内で翻訳しています…", "言語パックの準備が完了しました。YouTube ですぐに使えます。", "ダウンロードに失敗しました。もう一度クリックしてください。", "プレビュー", "翻訳中…", "準備完了", "YouTube を開いて体験する", "YouTube タイトル翻訳", "パズルアイコンをクリック", "ピン留めアイコンをクリック", "表示言語を切り替え",
+    "zh-Hans": ["下载本机语言包", "此浏览器不支持本机翻译。请在下方配置 AI 翻译。", "当前语言对暂不支持本机翻译。请选择其他目标语言，或在下方配置 AI 翻译。", "正在下载 Chrome 本机语言包…", "正在本机实时翻译…", "本机试译成功。", "下载未完成，请再次点击重试。", "示例预览", "示例 · 处理中…", "真实试译结果", "去 YouTube 看双语标题", "YouTube 标题翻译", "点击右上角拼图图标", "点击图钉固定扩展", "切换页面语言",
+        "本机翻译和 AI 翻译有什么区别？", "示例原标题", "TOP 80 GREATEST GUITAR INTROS",
+        "本机翻译", "免费 · 无需 Key", "八十大吉他前奏", "流畅直译，开箱即用，无分类标签",
+        "AI 翻译", "懂语境 · 需自备 Key", "音乐", "史上最伟大的 80 段吉他前奏", "更懂语境更地道，自动识别内容分类标签"],
+    ja: ["言語パックをダウンロード", "このブラウザーは端末内翻訳に対応していません。下で AI 翻訳を設定できます。", "この言語の組み合わせでは端末内翻訳を使えません。翻訳先を変えるか、下で AI 翻訳を設定してください。", "Chrome の言語パックをダウンロードしています…", "端末内で翻訳しています…", "端末内で翻訳できました。YouTube を開き、サイトでも翻訳できるかご確認ください。", "ダウンロードに失敗しました。もう一度クリックしてください。", "サンプルのプレビュー", "サンプル · 処理中…", "実際の翻訳結果", "YouTube を開いて体験する", "YouTube タイトル翻訳", "パズルアイコンをクリック", "ピン留めアイコンをクリック", "表示言語を切り替え",
         "端末内翻訳と AI 翻訳の比較", "サンプル原題", "TOP 80 GREATEST GUITAR INTROS",
         "端末内翻訳", "無料 · キー不要", "ギターイントロ80選", "手軽な直訳ですぐ使え、タグなし",
         "AI 翻訳", "文脈を理解 · キー必要", "音楽", "史上最高のギターイントロ名曲80選", "自然な意訳と自動トピックタグ付き"],
-    ko: ["언어 팩 다운로드", "이 브라우저는 기기 내 번역을 지원하지 않습니다. 도구 모음의 확장 프로그램 아이콘에서 AI API 키를 설정하세요.", "이 언어 조합은 기기 내 번역을 지원하지 않습니다. 확장 프로그램 설정에서 AI 번역을 선택하세요.", "Chrome 언어 팩을 다운로드하는 중…", "기기 내에서 번역하는 중…", "언어 팩 준비 완료! 이제 YouTube에서 바로 사용할 수 있습니다.", "다운로드에 실패했습니다. 버튼을 눌러 다시 시도하세요.", "미리보기", "번역 중…", "준비 완료", "YouTube를 열고 바로 사용하기", "YouTube 제목 번역", "퍼즐 아이콘 클릭", "핀 아이콘으로 고정", "표시 언어 변경",
+    ko: ["언어 팩 다운로드", "이 브라우저는 기기 내 번역을 지원하지 않습니다. 아래에서 AI 번역을 설정할 수 있습니다.", "이 언어 조합은 기기 내 번역을 지원하지 않습니다. 다른 대상 언어를 선택하거나 아래에서 AI 번역을 설정하세요.", "Chrome 언어 팩을 다운로드하는 중…", "기기 내에서 번역하는 중…", "기기 내 예시 번역에 성공했습니다. YouTube를 열어 그곳에서도 번역이 되는지 확인하세요.", "다운로드에 실패했습니다. 버튼을 눌러 다시 시도하세요.", "예시 미리보기", "예시 · 처리 중…", "실제 번역 결과", "YouTube를 열고 바로 사용하기", "YouTube 제목 번역", "퍼즐 아이콘 클릭", "핀 아이콘으로 고정", "표시 언어 변경",
         "기기 내 번역 vs AI 번역 비교", "예시 원제목", "TOP 80 GREATEST GUITAR INTROS",
         "기기 내 번역", "무료 · 키 불필요", "기타 인트로 80선", "간편한 직역, 바로 사용 가능, 태그 없음",
         "AI 번역", "문맥 이해 · 키 필요", "음악", "역대 가장 위대한 기타 인트로 80곡", "자연스러운 의역과 자동 주제 태그 제공"],
-    th: ["ดาวน์โหลดชุดภาษา", "เบราว์เซอร์นี้ไม่รองรับการแปลบนอุปกรณ์ เปิดส่วนขยายจากแถบเครื่องมือเพื่อตั้งค่าคีย์ API สำหรับ AI", "การแปลบนอุปกรณ์ยังไม่รองรับภาษาคู่นี้ เลือกการแปลด้วย AI ในการตั้งค่าส่วนขยาย", "กำลังดาวน์โหลดชุดภาษาของ Chrome…", "กำลังแปลบนอุปกรณ์…", "ชุดภาษาพร้อมแล้ว เปิด YouTube แล้วใช้งานได้ทันที", "ดาวน์โหลดไม่สำเร็จ กดปุ่มเพื่อลองอีกครั้ง", "ตัวอย่าง", "กำลังแปล…", "พร้อมใช้งาน", "เปิด YouTube แล้วเริ่มใช้งานเลย", "แปลชื่อวิดีโอ YouTube", "คลิกไอคอนจิ๊กซอว์", "คลิกปักหมุดส่วนขยาย", "ภาษาที่แสดง",
+    th: ["ดาวน์โหลดชุดภาษา", "เบราว์เซอร์นี้ไม่รองรับการแปลบนอุปกรณ์ คุณสามารถตั้งค่าการแปลด้วย AI ด้านล่างได้", "การแปลบนอุปกรณ์ไม่รองรับภาษาคู่นี้ เลือกภาษาเป้าหมายอื่นหรือตั้งค่าการแปลด้วย AI ด้านล่าง", "กำลังดาวน์โหลดชุดภาษาของ Chrome…", "กำลังแปลบนอุปกรณ์…", "แปลตัวอย่างบนอุปกรณ์สำเร็จแล้ว เปิด YouTube เพื่อตรวจสอบว่าการแปลใช้งานบนเว็บไซต์ได้ด้วย", "ดาวน์โหลดไม่สำเร็จ กดปุ่มเพื่อลองอีกครั้ง", "ตัวอย่างการแสดงผล", "ตัวอย่าง · กำลังดำเนินการ…", "ผลการแปลจริง", "เปิด YouTube แล้วเริ่มใช้งานเลย", "แปลชื่อวิดีโอ YouTube", "คลิกไอคอนจิ๊กซอว์", "คลิกปักหมุดส่วนขยาย", "ภาษาที่แสดง",
         "เทียบการแปลบนอุปกรณ์กับ AI", "ชื่อตัวอย่าง", "TOP 80 GREATEST GUITAR INTROS",
         "แปลบนอุปกรณ์", "ฟรี · ไม่ต้องใช้คีย์", "80 อินโทรกีตาร์ยอดนิยม", "แปลตรงตัวรวดเร็ว พร้อมใช้ทันที ไม่มีแท็ก",
         "แปลด้วย AI", "เข้าใจบริบท · ต้องใช้คีย์", "เพลง", "80 อินโทรกีตาร์ที่ยิ่งใหญ่ที่สุดตลอดกาล", "สำนวนเป็นธรรมชาติพร้อมแท็กหมวดหมู่อัตโนมัติ"],
-    es: ["Descargar paquete de idioma", "Este navegador no admite la traducción en el dispositivo. Abre la extensión desde la barra de herramientas para configurar una clave de API de IA.", "La traducción en el dispositivo no está disponible para este par de idiomas. Selecciona la traducción con IA en los ajustes de la extensión.", "Descargando el paquete de idioma de Chrome…", "Traduciendo en el dispositivo…", "Paquete de idioma listo: abre YouTube para usarlo.", "No se pudo completar la descarga. Pulsa para reintentar.", "Vista previa", "Traduciendo…", "Listo", "Abre YouTube y empieza a navegar", "Traductor de títulos", "Pulsa el icono del puzle", "Pulsa la chincheta para fijar", "Idioma de la página",
+    es: ["Descargar paquete de idioma", "Este navegador no admite la traducción en el dispositivo. Puedes configurar la traducción con IA más abajo.", "La traducción en el dispositivo no está disponible para este par de idiomas. Elige otro idioma de destino o configura la traducción con IA más abajo.", "Descargando el paquete de idioma de Chrome…", "Traduciendo en el dispositivo…", "Ejemplo traducido en el dispositivo. Abre YouTube y comprueba que allí también funciona.", "No se pudo completar la descarga. Pulsa para reintentar.", "Vista previa de ejemplo", "Ejemplo · procesando…", "Traducción real", "Abre YouTube y empieza a navegar", "Traductor de títulos", "Pulsa el icono del puzle", "Pulsa la chincheta para fijar", "Idioma de la página",
         "Local frente a traducción con IA", "Título de ejemplo", "TOP 80 GREATEST GUITAR INTROS",
         "En el dispositivo", "Gratis · sin clave", "Los 80 mejores intros de guitarra", "Traducción directa y rápida, sin etiquetas",
         "Traducción con IA", "Con contexto · requiere clave", "Música", "Los 80 mejores riffs de entrada de guitarra de la historia", "Más natural y con etiquetas temáticas automáticas"],
-    fr: ["Télécharger le pack de langue", "Ce navigateur ne prend pas en charge la traduction sur l’appareil. Ouvrez l’extension depuis la barre d’outils pour configurer une clé d’API d’IA.", "La traduction sur l’appareil est indisponible pour cette paire de langues. Sélectionnez la traduction par IA dans les réglages de l’extension.", "Téléchargement du pack de langue Chrome…", "Traduction sur l’appareil…", "Pack prêt — ouvrez YouTube pour commencer.", "Échec du téléchargement. Cliquez pour réessayer.", "Aperçu", "Traduction…", "Prêt", "Ouvrez YouTube et essayez", "Traducteur de titres", "Cliquez sur le puzzle", "Cliquez sur l’épingle", "Langue de la page",
+    fr: ["Télécharger le pack de langue", "Ce navigateur ne prend pas en charge la traduction sur l’appareil. Vous pouvez configurer la traduction par IA ci-dessous.", "La traduction sur l’appareil est indisponible pour cette paire de langues. Choisissez une autre langue cible ou configurez la traduction par IA ci-dessous.", "Téléchargement du pack de langue Chrome…", "Traduction sur l’appareil…", "Exemple traduit sur votre appareil. Ouvrez YouTube pour vérifier que la traduction y fonctionne aussi.", "Échec du téléchargement. Cliquez pour réessayer.", "Aperçu de l’exemple", "Exemple · traitement…", "Traduction réelle", "Ouvrez YouTube et essayez", "Traducteur de titres", "Cliquez sur le puzzle", "Cliquez sur l’épingle", "Langue de la page",
         "Local vs traduction par IA", "Titre d’exemple", "TOP 80 GREATEST GUITAR INTROS",
         "Sur l’appareil", "Gratuit · sans clé", "80 intros de guitare célèbres", "Traduction littérale rapide, prête à l’emploi, sans étiquette",
         "Traduction IA", "Contextuelle · clé requise", "Musique", "Les 80 plus grandes intros de guitare de tous les temps", "Formulation naturelle avec étiquettes thématiques automatiques"],
-    de: ["Sprachpaket herunterladen", "Dieser Browser unterstützt keine Übersetzung auf dem Gerät. Öffne die Erweiterung über die Symbolleiste und hinterlege einen KI-API-Schlüssel.", "Für dieses Sprachpaar ist keine Übersetzung auf dem Gerät verfügbar. Wähle in den Einstellungen der Erweiterung die KI-Übersetzung aus.", "Chrome-Sprachpaket wird heruntergeladen…", "Wird lokal übersetzt…", "Sprachpaket bereit — öffne YouTube und leg los.", "Download fehlgeschlagen. Klicke zum Wiederholen.", "Vorschau", "Übersetzt…", "Bereit", "YouTube öffnen und loslegen", "YouTube-Titelübersetzer", "Auf das Puzzle klicken", "Mit Pin anheften", "Seitensprache",
+    de: ["Sprachpaket herunterladen", "Dieser Browser unterstützt keine Übersetzung auf dem Gerät. Du kannst unten die KI-Übersetzung einrichten.", "Für dieses Sprachpaar ist die Übersetzung auf dem Gerät nicht verfügbar. Wähle eine andere Zielsprache oder richte unten die KI-Übersetzung ein.", "Chrome-Sprachpaket wird heruntergeladen…", "Wird lokal übersetzt…", "Beispiel lokal übersetzt. Öffne YouTube, um zu prüfen, ob die Übersetzung dort ebenfalls funktioniert.", "Download fehlgeschlagen. Klicke zum Wiederholen.", "Beispielvorschau", "Beispiel · Verarbeitung…", "Tatsächliche Übersetzung", "YouTube öffnen und loslegen", "YouTube-Titelübersetzer", "Auf das Puzzle klicken", "Mit Pin anheften", "Seitensprache",
         "Lokal vs. KI-Übersetzung", "Beispieltitel", "TOP 80 GREATEST GUITAR INTROS",
         "Auf dem Gerät", "Kostenlos · ohne Schlüssel", "80 beste Gitarren-Intros", "Direkte Übersetzung, sofort startklar, ohne Tags",
         "KI-Übersetzung", "Kontextstark · Schlüssel nötig", "Musik", "Die 80 legendärsten Gitarren-Intros aller Zeiten", "Natürlicher Ausdruck mit automatischen Themen-Tags"],
-    pt: ["Baixar pacote de idioma", "Este navegador não oferece tradução no dispositivo. Abra a extensão pela barra de ferramentas para configurar uma chave de API de IA.", "A tradução no dispositivo não está disponível para este par de idiomas. Selecione a tradução por IA nas configurações da extensão.", "Baixando o pacote de idioma do Chrome…", "Traduzindo no dispositivo…", "Pacote pronto — abra o YouTube para começar.", "Não foi possível baixar. Clique para tentar novamente.", "Prévia", "Traduzindo…", "Pronto", "Abra o YouTube e comece a usar", "Tradutor de títulos", "Clique no quebra-cabeça", "Clique no alfinete", "Idioma da página",
+    pt: ["Baixar pacote de idioma", "Este navegador não oferece tradução no dispositivo. Você pode configurar a tradução por IA abaixo.", "A tradução no dispositivo não está disponível para este par de idiomas. Escolha outro idioma de destino ou configure a tradução por IA abaixo.", "Baixando o pacote de idioma do Chrome…", "Traduzindo no dispositivo…", "Exemplo traduzido no dispositivo. Abra o YouTube para verificar se a tradução também funciona lá.", "Não foi possível baixar. Clique para tentar novamente.", "Prévia do exemplo", "Exemplo · processando…", "Resultado real", "Abra o YouTube e comece a usar", "Tradutor de títulos", "Clique no quebra-cabeça", "Clique no alfinete", "Idioma da página",
         "Local vs tradução por IA", "Título de exemplo", "TOP 80 GREATEST GUITAR INTROS",
         "No dispositivo", "Grátis · sem chave", "80 melhores intros de guitarra", "Tradução direta e rápida, pronta para uso, sem etiquetas",
         "Tradução por IA", "Com contexto · exige chave", "Música", "As 80 maiores introduções de guitarra de todos os tempos", "Texto mais natural com etiquetas temáticas automáticas"],
-    id: ["Unduh paket bahasa", "Browser ini tidak mendukung terjemahan di perangkat. Buka ekstensi dari bilah alat untuk mengatur kunci API AI.", "Terjemahan di perangkat belum tersedia untuk pasangan bahasa ini. Pilih terjemahan AI di setelan ekstensi.", "Mengunduh paket bahasa Chrome…", "Menerjemahkan di perangkat…", "Paket bahasa siap — buka YouTube untuk mulai.", "Gagal mengunduh. Klik untuk mencoba lagi.", "Pratinjau", "Menerjemahkan…", "Siap", "Buka YouTube dan mulai jelajah", "Penerjemah Judul YouTube", "Klik ikon puzzle", "Klik ikon pin", "Bahasa halaman",
+    id: ["Unduh paket bahasa", "Browser ini tidak mendukung terjemahan di perangkat. Anda dapat mengatur terjemahan AI di bawah.", "Terjemahan di perangkat tidak tersedia untuk pasangan bahasa ini. Pilih bahasa target lain atau atur terjemahan AI di bawah.", "Mengunduh paket bahasa Chrome…", "Menerjemahkan di perangkat…", "Contoh berhasil diterjemahkan di perangkat. Buka YouTube untuk memastikan terjemahan juga berfungsi di situs tersebut.", "Gagal mengunduh. Klik untuk mencoba lagi.", "Pratinjau contoh", "Contoh · memproses…", "Hasil terjemahan langsung", "Buka YouTube dan mulai jelajah", "Penerjemah Judul YouTube", "Klik ikon puzzle", "Klik ikon pin", "Bahasa halaman",
         "Perbandingan lokal vs AI", "Judul contoh", "TOP 80 GREATEST GUITAR INTROS",
         "Di perangkat", "Gratis · tanpa kunci", "80 intro gitar terbaik", "Terjemahan langsung yang cepat, siap pakai, tanpa tag",
         "Terjemahan AI", "Paham konteks · perlu kunci", "Musik", "80 Intro Gitar Terbaik Sepanjang Masa", "Lebih natural dan dilengkapi tag topik otomatis"],
-    vi: ["Tải gói ngôn ngữ", "Trình duyệt này không hỗ trợ dịch trên thiết bị. Hãy mở tiện ích từ thanh công cụ để thiết lập khóa API AI.", "Tính năng dịch trên thiết bị chưa hỗ trợ cặp ngôn ngữ này. Hãy chọn dịch bằng AI trong phần cài đặt tiện ích.", "Đang tải gói ngôn ngữ Chrome…", "Đang dịch trên thiết bị…", "Gói ngôn ngữ đã sẵn sàng — mở YouTube để dùng ngay.", "Không thể tải xong. Hãy bấm để thử lại.", "Xem trước", "Đang dịch…", "Sẵn sàng", "Mở YouTube và trải nghiệm ngay", "Dịch tiêu đề YouTube", "Nhấp biểu tượng mảnh ghép", "Nhấp ghim lên thanh công cụ", "Ngôn ngữ trang",
+    vi: ["Tải gói ngôn ngữ", "Trình duyệt này không hỗ trợ dịch trên thiết bị. Bạn có thể thiết lập dịch bằng AI bên dưới.", "Dịch trên thiết bị không khả dụng cho cặp ngôn ngữ này. Hãy chọn ngôn ngữ đích khác hoặc thiết lập dịch bằng AI bên dưới.", "Đang tải gói ngôn ngữ Chrome…", "Đang dịch trên thiết bị…", "Đã dịch ví dụ trên thiết bị. Hãy mở YouTube để kiểm tra xem tính năng dịch ở đó có hoạt động không.", "Không thể tải xong. Hãy bấm để thử lại.", "Xem trước ví dụ", "Ví dụ · đang xử lý…", "Kết quả dịch thực tế", "Mở YouTube và trải nghiệm ngay", "Dịch tiêu đề YouTube", "Nhấp biểu tượng mảnh ghép", "Nhấp ghim lên thanh công cụ", "Ngôn ngữ trang",
         "So sánh dịch cục bộ và AI", "Tiêu đề mẫu", "TOP 80 GREATEST GUITAR INTROS",
         "Trên thiết bị", "Miễn phí · không cần khóa", "80 đoạn intro guitar hay nhất", "Dịch trực tiếp nhanh gọn, dùng ngay, không gắn thẻ",
         "Dịch bằng AI", "Hiểu ngữ cảnh · cần khóa", "Âm nhạc", "Top 80 đoạn dạo đầu guitar vĩ đại nhất mọi thời đại", "Diễn đạt tự nhiên hơn cùng thẻ chủ đề tự động"],
-    ru: ["Скачать языковой пакет", "Этот браузер не поддерживает перевод на устройстве. Откройте расширение на панели инструментов и настройте ключ API для ИИ.", "Перевод на устройстве недоступен для этой языковой пары. Выберите перевод с ИИ в настройках расширения.", "Скачивается языковой пакет Chrome…", "Перевод на устройстве…", "Языковой пакет готов — можно открывать YouTube.", "Не удалось скачать. Нажмите, чтобы повторить.", "Предпросмотр", "Перевод…", "Готово", "Откройте YouTube и попробуйте", "Переводчик заголовков", "Нажмите значок пазла", "Нажмите значок булавки", "Язык страницы",
+    ru: ["Скачать языковой пакет", "Этот браузер не поддерживает перевод на устройстве. Вы можете настроить ИИ-перевод ниже.", "Перевод на устройстве недоступен для этой языковой пары. Выберите другой целевой язык или настройте ИИ-перевод ниже.", "Скачивается языковой пакет Chrome…", "Перевод на устройстве…", "Пример переведён на устройстве. Откройте YouTube, чтобы проверить, работает ли перевод там.", "Не удалось скачать. Нажмите, чтобы повторить.", "Предпросмотр примера", "Пример · обработка…", "Результат перевода", "Откройте YouTube и попробуйте", "Переводчик заголовков", "Нажмите значок пазла", "Нажмите значок булавки", "Язык страницы",
         "Сравнение локального и ИИ-перевода", "Пример заголовка", "TOP 80 GREATEST GUITAR INTROS",
         "На устройстве", "Бесплатно · без ключа", "80 лучших гитарных интро", "Быстрый прямой перевод сразу после установки, без меток",
         "Перевод с ИИ", "С контекстом · нужен ключ", "Музыка", "80 величайших гитарных вступлений в истории", "Естественная формулировка и автоматические метки тем"],
-    ar: ["تنزيل حزمة اللغة", "هذا المتصفح لا يدعم الترجمة على الجهاز. افتح الإضافة من شريط الأدوات لإعداد مفتاح واجهة برمجة التطبيقات للذكاء الاصطناعي.", "الترجمة على الجهاز غير متاحة لهاتين اللغتين. اختر الترجمة بالذكاء الاصطناعي في إعدادات الإضافة.", "جارٍ تنزيل حزمة اللغة في Chrome…", "جارٍ الترجمة على الجهاز…", "حزمة اللغة جاهزة — افتح YouTube للبدء.", "تعذّر التنزيل. اضغط للمحاولة مرة أخرى.", "معاينة", "جارٍ الترجمة…", "جاهز", "افتح YouTube وابدأ التصفح", "مترجم عناوين YouTube", "انقر أيقونة الأحجية", "انقر أيقونة الدبوس للتثبيت", "لغة الصفحة",
+    ar: ["تنزيل حزمة اللغة", "هذا المتصفح لا يدعم الترجمة على الجهاز. يمكنك إعداد الترجمة بالذكاء الاصطناعي أدناه.", "الترجمة على الجهاز غير متاحة لهاتين اللغتين. اختر لغة مستهدفة أخرى أو اضبط الترجمة بالذكاء الاصطناعي أدناه.", "جارٍ تنزيل حزمة اللغة في Chrome…", "جارٍ الترجمة على الجهاز…", "تمت ترجمة المثال على الجهاز. افتح YouTube وتحقق من عمل الترجمة هناك أيضًا.", "تعذّر التنزيل. اضغط للمحاولة مرة أخرى.", "معاينة المثال", "مثال · جارٍ المعالجة…", "نتيجة الترجمة الفعلية", "افتح YouTube وابدأ التصفح", "مترجم عناوين YouTube", "انقر أيقونة الأحجية", "انقر أيقونة الدبوس للتثبيت", "لغة الصفحة",
         "مقارنة الترجمة المحلية والذكاء الاصطناعي", "عنوان تجريبي", "TOP 80 GREATEST GUITAR INTROS",
         "على الجهاز", "مجاني · دون مفتاح", "أفضل 80 مقدمة غيتار", "ترجمة مباشرة وسريعة جاهزة فورًا دون وسوم",
         "ترجمة بالذكاء الاصطناعي", "تفهم السياق · تتطلب مفتاحًا", "موسيقى", "أعظم 80 مقدمة غيتار في التاريخ", "صياغة طبيعية مع وسوم تلقائية للمواضيع"],
-    hi: ["भाषा पैक डाउनलोड करें", "यह ब्राउज़र डिवाइस पर अनुवाद की सुविधा नहीं देता। AI की API कुंजी सेट करने के लिए टूलबार से एक्सटेंशन खोलें।", "इन दो भाषाओं के बीच डिवाइस पर अनुवाद उपलब्ध नहीं है। एक्सटेंशन की सेटिंग में AI अनुवाद चुनें।", "Chrome का भाषा पैक डाउनलोड हो रहा है…", "डिवाइस पर अनुवाद हो रहा है…", "भाषा पैक तैयार है — अब YouTube खोलकर इस्तेमाल करें।", "डाउनलोड पूरा नहीं हो सका। दोबारा कोशिश करने के लिए क्लिक करें।", "पूर्वावलोकन", "अनुवाद हो रहा है…", "तैयार", "YouTube खोलें और शुरू करें", "YouTube शीर्षक अनुवादक", "पज़ल आइकन पर क्लिक करें", "पिन आइकन से फिक्स करें", "पेज की भाषा",
+    hi: ["भाषा पैक डाउनलोड करें", "यह ब्राउज़र डिवाइस पर अनुवाद की सुविधा नहीं देता। नीचे AI अनुवाद सेट कर सकते हैं।", "इन दो भाषाओं के बीच डिवाइस पर अनुवाद उपलब्ध नहीं है। कोई दूसरी लक्ष्य भाषा चुनें या नीचे AI अनुवाद सेट करें।", "Chrome का भाषा पैक डाउनलोड हो रहा है…", "डिवाइस पर अनुवाद हो रहा है…", "उदाहरण का डिवाइस पर अनुवाद हो गया। YouTube खोलकर देखें कि अनुवाद वहाँ भी काम करता है।", "डाउनलोड पूरा नहीं हो सका। दोबारा कोशिश करने के लिए क्लिक करें।", "उदाहरण का पूर्वावलोकन", "उदाहरण · काम जारी…", "वास्तविक अनुवाद", "YouTube खोलें और शुरू करें", "YouTube शीर्षक अनुवादक", "पज़ल आइकन पर क्लिक करें", "पिन आइकन से फिक्स करें", "पेज की भाषा",
         "लोकल बनाम AI अनुवाद तुलना", "उदाहरण शीर्षक", "TOP 80 GREATEST GUITAR INTROS",
         "डिवाइस पर", "मुफ़्त · कुंजी नहीं चाहिए", "शीर्ष 80 गिटार इंट्रो", "तुरंत उपयोग के लिए सीधा अनुवाद, बिना टैग के",
         "AI अनुवाद", "संदर्भ समझता है · कुंजी चाहिए", "संगीत", "अब तक के 80 सबसे महान गिटार इंट्रो", "स्वाभाविक भाषा और स्वचालित विषय टैग के साथ"]
 };
 for (const [code, values] of Object.entries(WELCOME_TRIAL_TEXT)) {
     WELCOME_TRIAL_KEYS.forEach((key, index) => { WELCOME_TEXT[code][key] = values[index]; });
+}
+
+const WELCOME_GUIDE = {
+    en: ["How to set up AI translation", "Optional", "Closing this page won’t disable translation. You can change settings from the toolbar."],
+    "zh-Hans": ["配置 AI 翻译", "可选", "关闭此页不影响翻译，随时可在扩展中调整设置。"],
+    ja: ["AI 翻訳の設定方法", "任意", "このページを閉じても翻訳は続きます。設定はツールバーから変更できます。"],
+    ko: ["AI 번역 설정 방법", "선택 사항", "이 페이지를 닫아도 번역은 계속됩니다. 도구 모음에서 설정을 변경할 수 있습니다."],
+    th: ["วิธีตั้งค่าการแปล AI", "ไม่บังคับ", "ปิดหน้านี้ได้โดยไม่กระทบการแปล เปลี่ยนการตั้งค่าได้จากแถบเครื่องมือ"],
+    es: ["Cómo configurar la traducción con IA", "Opcional", "Cerrar esta página no desactiva la traducción. Puedes cambiar los ajustes en la barra de herramientas."],
+    fr: ["Configurer la traduction par IA", "Facultatif", "Fermer cette page ne désactive pas la traduction. Les réglages restent disponibles dans la barre d’outils."],
+    de: ["KI-Übersetzung einrichten", "Freiwillig", "Das Schließen dieser Seite deaktiviert die Übersetzung nicht. Einstellungen lassen sich in der Symbolleiste ändern."],
+    pt: ["Como configurar a tradução por IA", "Opcional", "Fechar esta página não desativa a tradução. Altere os ajustes na barra de ferramentas."],
+    id: ["Cara menyiapkan terjemahan AI", "Opsional", "Menutup halaman ini tidak menonaktifkan terjemahan. Ubah setelan melalui bilah alat."],
+    vi: ["Cách thiết lập bản dịch AI", "Không bắt buộc", "Đóng trang này không tắt tính năng dịch. Bạn có thể đổi cài đặt trên thanh công cụ."],
+    ru: ["Как настроить ИИ-перевод", "Необязательно", "Закрытие страницы не отключает перевод. Настройки доступны на панели инструментов."],
+    ar: ["طريقة إعداد الترجمة بالذكاء الاصطناعي", "اختياري", "لن يؤدي إغلاق الصفحة إلى تعطيل الترجمة. يمكنك تغيير الإعدادات من شريط الأدوات."],
+    hi: ["AI अनुवाद सेट अप करने का तरीका", "वैकल्पिक", "यह पेज बंद करने से अनुवाद बंद नहीं होगा। आप टूलबार से सेटिंग बदल सकते हैं।"]
+};
+for (const [code, [setupTitle, optional, closeNote]] of Object.entries(WELCOME_GUIDE)) {
+    Object.assign(WELCOME_TEXT[code], {setupTitle, optional, closeNote});
+}
+
+const WELCOME_STATUS_KEYS = ["tryLocalChecking", "tryLocalCheckFailed", "tryLocalRetryCheck", "tryLocalCanTranslate", "tryLocalTranslate", "tryLocalNeedsDownload", "tryLocalRetry", "tryLocalTranslationFailed"];
+const WELCOME_STATUS_TEXT = {
+    "en": ["Checking on-device translation for this example…", "Couldn't check on-device translation. Please try again.", "Check again", "On-device translation is available for this example.", "Try translation", "A language pack must be downloaded before you can try this example.", "Try again", "Couldn't translate the example. Please try again."],
+    "zh-Hans": ["正在检查此示例的本机翻译…", "本机翻译检查失败，请重试。", "重新检查", "此示例可使用本机翻译。", "试译一下", "下载语言包后即可试译此示例。", "重试", "此示例未能翻译，请重试。"],
+    "ja": ["この例の端末内翻訳を確認しています…", "端末内翻訳を確認できませんでした。もう一度お試しください。", "再確認", "この例は端末内翻訳が利用できます。", "翻訳を試す", "この例を試すには言語パックをダウンロードしてください。", "もう一度試す", "この例を翻訳できませんでした。もう一度お試しください。"],
+    "ko": ["이 예시를 기기에서 번역할 수 있는지 확인 중…", "기기 내 번역을 확인하지 못했습니다. 다시 시도하세요.", "다시 확인", "이 예시는 기기 내 번역이 가능합니다.", "번역해 보기", "이 예시를 번역하려면 먼저 언어 팩을 다운로드해야 합니다.", "다시 시도", "이 예시를 번역하지 못했습니다. 다시 시도하세요."],
+    "th": ["กำลังตรวจสอบการแปลตัวอย่างบนอุปกรณ์…", "ตรวจสอบการแปลบนอุปกรณ์ไม่สำเร็จ โปรดลองอีกครั้ง", "ตรวจสอบอีกครั้ง", "ตัวอย่างนี้สามารถแปลบนอุปกรณ์ได้", "ลองแปล", "ต้องดาวน์โหลดชุดภาษาก่อนลองแปลตัวอย่างนี้", "ลองอีกครั้ง", "ไม่สามารถแปลตัวอย่างนี้ได้ โปรดลองอีกครั้ง"],
+    "es": ["Comprobando la traducción local de este ejemplo…", "No se pudo comprobar la traducción local. Inténtalo de nuevo.", "Volver a comprobar", "Este ejemplo se puede traducir en el dispositivo.", "Probar traducción", "Descarga un paquete de idioma antes de probar este ejemplo.", "Reintentar", "No se pudo traducir el ejemplo. Inténtalo de nuevo."],
+    "fr": ["Vérification de la traduction locale pour cet exemple…", "Impossible de vérifier la traduction locale. Veuillez réessayer.", "Vérifier à nouveau", "La traduction sur l’appareil est disponible pour cet exemple.", "Essayer la traduction", "Téléchargez un pack de langue pour essayer cet exemple.", "Réessayer", "Impossible de traduire cet exemple. Veuillez réessayer."],
+    "de": ["Übersetzung auf dem Gerät für dieses Beispiel wird geprüft…", "Die lokale Übersetzung konnte nicht überprüft werden. Bitte erneut versuchen.", "Erneut prüfen", "Dieses Beispiel lässt sich auf dem Gerät übersetzen.", "Übersetzung testen", "Lade das Sprachpaket herunter, um dieses Beispiel auszuprobieren.", "Erneut versuchen", "Das Beispiel konnte nicht übersetzt werden. Bitte erneut versuchen."],
+    "pt": ["Verificando a tradução local deste exemplo…", "Não foi possível verificar a tradução local. Tente novamente.", "Verificar novamente", "A tradução no dispositivo está disponível para este exemplo.", "Testar tradução", "Baixe um pacote de idioma antes de testar este exemplo.", "Tentar novamente", "Não foi possível traduzir o exemplo. Tente novamente."],
+    "id": ["Memeriksa terjemahan di perangkat untuk contoh ini…", "Gagal memeriksa terjemahan di perangkat. Silakan coba lagi.", "Periksa lagi", "Contoh ini dapat diterjemahkan di perangkat.", "Coba terjemahkan", "Unduh paket bahasa sebelum mencoba contoh ini.", "Coba lagi", "Gagal menerjemahkan contoh. Silakan coba lagi."],
+    "vi": ["Đang kiểm tra dịch trên thiết bị cho ví dụ này…", "Không thể kiểm tra dịch trên thiết bị. Vui lòng thử lại.", "Kiểm tra lại", "Ví dụ này có thể dịch trên thiết bị.", "Thử dịch", "Hãy tải gói ngôn ngữ trước khi thử ví dụ này.", "Thử lại", "Không thể dịch ví dụ này. Vui lòng thử lại."],
+    "ru": ["Проверяется перевод на устройстве для этого примера…", "Не удалось проверить перевод на устройстве. Попробуйте ещё раз.", "Проверить снова", "Этот пример можно перевести на устройстве.", "Попробовать перевод", "Для перевода этого примера скачайте языковой пакет.", "Повторить попытку", "Не удалось перевести пример. Попробуйте ещё раз."],
+    "ar": ["جارٍ التحقق من الترجمة على الجهاز لهذا المثال…", "تعذّر التحقق من الترجمة على الجهاز. يرجى إعادة المحاولة.", "التحقق مجددًا", "الترجمة على الجهاز متاحة لهذا المثال.", "تجربة الترجمة", "يجب تنزيل حزمة لغة قبل تجربة هذا المثال.", "إعادة المحاولة", "تعذّرت ترجمة المثال. يرجى إعادة المحاولة."],
+    "hi": ["इस उदाहरण के डिवाइस पर अनुवाद की जाँच हो रही है…", "डिवाइस पर अनुवाद की जाँच नहीं हो सकी। फिर कोशिश करें।", "फिर जाँचें", "इस उदाहरण का डिवाइस पर अनुवाद उपलब्ध है।", "अनुवाद आज़माएँ", "इस उदाहरण को आज़माने से पहले भाषा पैक डाउनलोड करें।", "फिर कोशिश करें", "उदाहरण का अनुवाद नहीं हो सका। फिर कोशिश करें।"],
+};
+for (const [code, values] of Object.entries(WELCOME_STATUS_TEXT)) {
+    WELCOME_STATUS_KEYS.forEach((key, index) => { WELCOME_TEXT[code][key] = values[index]; });
 }
 globalThis.WELCOME_SAMPLE_PREVIEWS = WELCOME_SAMPLE_PREVIEWS;
 

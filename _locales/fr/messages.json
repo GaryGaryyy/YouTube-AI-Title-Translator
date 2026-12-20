@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in French"
   },
   "extDescription": {
-    "message": "Traduisez les titres YouTube dans la langue de votre choix tout en gardant le titre original visible. Les réglages et les clés API restent dans votre navigateur.",
+    "message": "Affichez les titres YouTube en deux langues. Traduction gratuite sur l’appareil ou par IA avec votre clé API.",
     "description": "Chrome Web Store extension description in French"
   },
   "actionTitle": {

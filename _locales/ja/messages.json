@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Japanese"
   },
   "extDescription": {
-    "message": "YouTube のタイトルを選択した言語に翻訳し、元のタイトルも表示します。設定と API キーはブラウザ内にのみ保存されます。",
+    "message": "YouTube のタイトルを原文と訳文で表示。無料の端末内翻訳のほか、ご自身の API キーで AI 翻訳とジャンルタグも利用できます。",
     "description": "Chrome Web Store extension description in Japanese"
   },
   "actionTitle": {

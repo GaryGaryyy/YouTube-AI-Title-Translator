@@ -1,73 +1,41 @@
-# Chrome Web Store Privacy Form Checklist
+# v8.3.0 商店隐私申报清单
 
-Use this checklist when completing the Chrome Web Store Developer Dashboard privacy form.
+以下内容用于核对开发者后台，当前商店申报尚未修改。请结合实际界面逐项确认。参考 [Chrome 隐私字段说明](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy)、[用户数据 FAQ](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)、[披露要求](https://developer.chrome.com/docs/webstore/program-policies/disclosure-requirements) 和 [Limited Use](https://developer.chrome.com/docs/webstore/program-policies/limited-use)。
 
-## Single Purpose (单一用途说明)
+[隐私政策](https://youtube-title-translator-insights.garyzhang345.workers.dev/privacy.txt)与[仓库版本](PRIVACY.md)内容相同。服务端接收自愿提交，必须移除旧版声明中“没有开发者服务器”和“完全不收集数据”的表述。
 
-Paste (English recommended for reviewers):
+## 单一用途与权限说明
 
-```
-This extension has a single purpose: it translates YouTube video titles into the user's chosen language and displays the translation together with the original title on YouTube pages.
-```
+**Single purpose**
 
-中文：
+Translate YouTube video titles and show bilingual titles in place. Optional reliability reports and voluntary feedback help diagnose failures in this translation feature.
 
-```
-本扩展具有单一用途：将 YouTube 视频标题翻译为用户选择的语言，并把译文与原始标题一起显示在 YouTube 页面上。
-```
+**Storage**
 
-## Remote Code (您正在使用远程代码吗？)
+Save language, display and provider settings, API keys, translation cache, local diagnostic counters, review preferences and any pending opt-in totals. A session-only configuration digest helps limit repeated authentication failures.
 
-Answer **No / 不，我并未使用远程代码**.
+**Host permissions**
 
-The extension executes only code bundled in its own package. Calls to AI providers fetch data (JSON text), never executable code — that is not "remote code" under the MV3 policy. Answering "Yes" is factually wrong and invites rejection or in-depth review.
+Read and translate titles on https://www.youtube.com/* and https://m.youtube.com/*. Connect directly to the selected built-in provider for AI translation and tests, using OpenAI at api.openai.com, Claude at api.anthropic.com or DeepSeek at api.deepseek.com. The optional HTTPS and HTTP patterns permit a runtime request for a user-configured host. HTTP endpoints are limited to localhost and loopback. The reporting service uses ordinary HTTPS with CORS. No additional mandatory host permission is needed.
 
-## Privacy Policy URL
+**Remote code**
 
-Use one of these public URLs:
+No. The extension executes bundled scripts only. Translation API responses are treated as data. The dashboard and post-uninstall survey are separate web pages.
 
-- GitHub page: https://github.com/GaryGaryyy/YouTube-AI-Title-Translator/blob/main/PRIVACY.md
-- Raw text: https://raw.githubusercontent.com/GaryGaryyy/YouTube-AI-Title-Translator/main/PRIVACY.md
+## 数据类型与用途
 
-## Data Types To Disclose
+| 建议核对的类别 | 本版本用途 |
+| --- | --- |
+| Website content | 处理标题并缓存原文和译文。使用 AI 时直接发送到用户配置的服务商。 |
+| Authentication information | 保存用户提供的 API 密钥，用于调用对应服务商。 |
+| User activity | 本地记录有限的设置操作、展示和排障计数。仅经同意发送版本与翻译、探测、下载、验证、错误和恢复次数。 |
+| Personal communications | 主动反馈可含用户自填文字。按当前表单对通信内容的定义核对并披露，用户可只提交类别。 |
+| 其他数据 | 如果界面提供此类字段，补充偏好、可选诊断和卸载单选原因。核查 Cloudflare 的网络层元数据处理。 |
 
-Disclose the following data types if the form asks what user data the extension handles:
+不读取浏览历史数据库，不将视频 URL、浏览轨迹、标题、密钥或持久标识放进统计。服务商和 Cloudflare 处理网络请求，不能承诺 IP 从不被处理。反馈文字由用户自行填写，界面明确提示勿填敏感内容。
 
-- Website content: YouTube video titles visible on the page are read so the extension can translate and display bilingual titles.
-- Authentication information: API keys entered by the user are stored locally and used to call the user-selected AI service.
-- User activity or user settings/preferences: selected provider, model, endpoint, translation switch, display preferences, local translation cache, and local aggregate usage counters (success/failure counts, error categories, and up to 30 active dates for local diagnostics; no titles, URLs, or keys) are stored locally for extension functionality.
+## 提交前自查
 
-Do not claim that the extension collects personal identity, financial information, health information, or precise location.
-
-## Data Use Statements
-
-Use these statements where relevant:
-
-- User data is used only to provide the extension's title translation features.
-- API keys, preferences, and cached translations are stored locally in the user's browser.
-- The developer does not operate a server for this extension.
-- The extension does not sell user data.
-- The extension does not use user data for advertising.
-- The extension does not use user data for creditworthiness, lending, or unrelated analytics.
-- When AI translation is enabled and configured, visible YouTube title text and the required API credentials are sent directly from the user's browser to the selected endpoint. An explicit Verify & save action sends one sample title to verify the configuration, even when automatic translation is paused or on-device mode is currently saved.
-- On-device mode uses Chrome's built-in translator on supported browsers, devices, and language pairs (Chrome 138+); title text is processed locally. First use may download language packs. Saved provider credentials are preserved without being used for on-device translation.
-
-## Permissions Justification
-
-Paste-ready, storage (需请求 storage 的理由):
-
-```
-The storage permission is used only to save the user's settings (API keys, provider, model, translation mode, target language, UI language, display preferences, and last successful configuration test time), a local translation cache, and local aggregate usage counters for optional diagnostics in the browser. Stored settings, counters, and cache are never uploaded to the developer. AI translation and explicit configuration tests send title text and required API credentials directly to the user's selected endpoint.
-```
-
-Paste-ready, host permissions (需请求主机权限的理由):
-
-```
-Host permissions serve the single purpose: (1) https://www.youtube.com/* and https://m.youtube.com/* allow reading visible video titles and rendering translations in place; (2) https://api.openai.com/*, https://api.anthropic.com/*, and https://api.deepseek.com/* allow direct AI requests; (3) optional https://*/* and http://*/* host access is requested at runtime only when saving a custom OpenAI-compatible endpoint. No host data is sent to the developer.
-```
-
-The first installation opens a welcome page to confirm the target language. Built-in AI providers are limited to OpenAI / Claude / DeepSeek, with custom OpenAI-compatible endpoints also supported.
-
-## Custom Endpoint Note
-
-Custom endpoints must use HTTPS. HTTP is allowed only for local development endpoints such as `localhost` or `127.0.0.1`.
+- 商店、欢迎页、更多设置、反馈页和隐私政策的用途与接收方一致。自动分享默认关闭，无回溯，撤回清队列。用户拒绝后仍能正常翻译。
+- 反馈默认不附诊断，预览与发送字段一致。卸载问卷可以跳过。后台 CSV 排除反馈原文和诊断。应用表保留最近 90 个 UTC 日期。
+- 数据仅用于上述单一用途，不出售、不投放广告、不用于信贷判断。按实际运营情况核对开发者声明后再签署。

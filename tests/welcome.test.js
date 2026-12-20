@@ -35,7 +35,7 @@ test('welcome 14 种界面均渲染前后示例和三步文案，译文与原文
     const html=source('welcome.html');
     const steps=html.match(/<ol class="steps"[^>]*>([\s\S]*?)<\/ol>/)[1];
     assert.equal([...steps.matchAll(/<li>/g)].length,3);
-    assert.match(steps,/<li>[\s\S]*?<h2 id="chooseLanguage"[\s\S]*?<li>[\s\S]*?<h2 id="pinTitle"[\s\S]*?<li>[\s\S]*?<h2 id="readyTitle"[\s\S]*?<a id="openYouTube"/);
+    assert.match(steps,/<li>[\s\S]*?<h2 id="chooseLanguage"[\s\S]*?<li>[\s\S]*?<span id="pinTitle"[\s\S]*?<li>[\s\S]*?<h2 id="readyTitle"[\s\S]*?<a id="openYouTube"/);
     assert.equal([...html.matchAll(/class="thumbnail" aria-hidden="true"/g)].length,2);
     assert.match(html,/id="exampleTranslated"[\s\S]*?id="exampleOriginalAfter"/);
     assert.match(html,/src="icon\/icon48\.png"/);
@@ -98,10 +98,10 @@ test('welcome 保存 callback 失败、同步异常、Promise 拒绝显示当前
 test('welcome HTML 使用本地外部脚本、指定 YouTube 链接和无障碍主题样式', () => {
     const html=source('welcome.html');
     assert.deepEqual([...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(match=>match[1]),
-        ['welcome-locales.js','shared.js','welcome.js']);
-    assert.equal([...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].length,3);
+        ['welcome-locales.js','shared.js','service-config.js','sharing.js','popup-locales.js','welcome-ai.js','welcome.js']);
+    assert.equal([...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].length,7);
     for (const [,body] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) assert.equal(body.trim(),'');
-    assert.match(html,/href="https:\/\/www.youtube.com\/" target="_blank" rel="noopener"/);
+    assert.match(html,/href="https:\/\/www.youtube.com\/" rel="noreferrer"/);
     assert.match(html,/prefers-color-scheme:\s*dark/); assert.match(html,/:focus-visible/);
     assert.match(html,/icon\/icon128\.png/); assert.match(html,/--accent:\s*#d9153c/);
     assert.doesNotMatch(source('welcome.js'),/innerHTML/);
@@ -111,7 +111,7 @@ test('welcome 仅主链接使用按钮样式，资源均本地加载且保留窄
     for (const [,src] of html.matchAll(/\bsrc="([^"]+)"/g)) {
         assert.doesNotMatch(src,/^(?:[a-z]+:|\/\/)/i);
     }
-    assert.doesNotMatch(html,/<link\b|@import|url\s*\(/i);
+    assert.doesNotMatch(html.replace('<link rel="stylesheet" href="sharing.css">',""),/<link\b|@import|url\s*\(/i);
     const links=html.match(/(?:^|\n)\s*a\s*\{([^}]+)\}/)[1];
     assert.doesNotMatch(links,/background|padding|border-radius|display/);
     assert.match(html,/#openYouTube\s*\{[^}]*background:\s*var\(--accent\)/);

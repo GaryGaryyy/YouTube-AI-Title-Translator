@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Hindi"
   },
   "extDescription": {
-    "message": "YouTube शीर्षकों का चुनी गई भाषा में अनुवाद करें और मूल शीर्षक भी दिखाएं। सेटिंग और API कुंजी केवल आपके ब्राउज़र में रहती हैं।",
+    "message": "YouTube के शीर्षक दो भाषाओं में पढ़ें। डिवाइस पर मुफ़्त अनुवाद करें या अपनी API कुंजी से AI का उपयोग करें।",
     "description": "Chrome Web Store extension description in Hindi"
   },
   "actionTitle": {

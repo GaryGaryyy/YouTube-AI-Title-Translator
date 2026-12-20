@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in Arabic"
   },
   "extDescription": {
-    "message": "ترجم عناوين YouTube إلى اللغة التي تختارها مع إبقاء العنوان الأصلي ظاهرًا. تُحفظ الإعدادات ومفاتيح API في متصفحك فقط.",
+    "message": "اقرأ عناوين YouTube بلغتين. ترجم مجانًا على جهازك أو استخدم الذكاء الاصطناعي بمفتاح API الخاص بك.",
     "description": "Chrome Web Store extension description in Arabic"
   },
   "actionTitle": {

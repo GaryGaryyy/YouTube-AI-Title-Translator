@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Feedback · YouTube Title Translator</title>
+  <link rel="icon" type="image/png" href="icon128.png">
+  <link rel="stylesheet" href="forms.css">
+  <script src="forms-locales.js" defer></script>
+  <script src="forms.js" defer></script>
+</head>
+<body data-page="feedback">
+  <main class="page">
+    <header class="brand">
+      <img class="brand-mark" src="icon128.png" width="42" height="42" alt="">
+      <span data-copy="brand">YouTube Title Translator</span>
+    </header>
+    <section class="panel">
+      <h1 data-copy="feedbackTitle">Tell us about your experience</h1>
+      <p class="intro" data-copy="feedbackIntro">Your feedback helps improve title translation.</p>
+      <form id="form" method="post" action="/api/feedback" autocomplete="off" hidden>
+        <fieldset id="fields">
+          <legend data-copy="feedbackQuestion">What would you like to share?</legend>
+          <div id="options" class="options"></div>
+          <div class="message">
+            <label for="message" data-copy="messageLabel">Details (optional)</label>
+            <textarea id="message" name="message" rows="5" maxlength="1000" aria-describedby="messageHint count" dir="auto"></textarea>
+            <div class="message-meta">
+              <p id="messageHint" class="muted" data-copy="messageHint">Please leave out personal details, API keys and video information.</p>
+              <span id="count" dir="ltr">0 / 1000</span>
+            </div>
+          </div>
+          <div id="diagnostics" class="diagnostics" hidden>
+            <label class="diagnostics-checkbox">
+              <input id="includeDiagnostics" type="checkbox">
+              <span data-copy="includeDiagnostics">Include sanitized diagnostics (optional)</span>
+            </label>
+            <button class="text-button" type="button" id="previewButton" aria-expanded="false" aria-controls="diagnosticsPreview" data-copy="preview">Preview diagnostics</button>
+            <div id="diagnosticsPreview" hidden>
+              <p id="diagnosticsStatus" class="muted" role="status"></p>
+              <dl id="diagnosticsValues" class="diagnostic-values"></dl>
+            </div>
+          </div>
+        </fieldset>
+        <p class="notice" data-copy="feedbackPrivacy">Your selected category and any details you provide will be sent to the developer through Cloudflare and kept for up to 90 days.</p>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <button type="submit" id="send" class="primary" disabled data-copy="send">Send feedback</button>
+        </div>
+      </form>
+      <div id="done" class="done" hidden>
+        <span class="done-mark" aria-hidden="true">✓</span>
+        <h2 id="doneTitle" tabindex="-1"></h2>
+        <p id="doneText" class="muted" data-copy="feedbackThanks">Thank you for helping improve the extension.</p>
+      </div>
+      <noscript><p>Please enable JavaScript to send feedback.</p></noscript>
+    </section>
+    <footer><a id="help" href="https://github.com/GaryGaryyy/YouTube-AI-Title-Translator" rel="noreferrer" data-copy="help">Help and setup guide</a><a href="privacy.txt" rel="noreferrer" data-copy="privacyPolicy">Privacy policy</a></footer>
+  </main>
+</body>
+</html>

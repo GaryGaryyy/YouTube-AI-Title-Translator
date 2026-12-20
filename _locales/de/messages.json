@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in German"
   },
   "extDescription": {
-    "message": "Übersetze YouTube-Titel in deine Wunschsprache und behalte den Originaltitel sichtbar. Einstellungen und API-Schlüssel bleiben nur in deinem Browser.",
+    "message": "YouTube-Titel zweisprachig lesen. Kostenlos auf dem Gerät übersetzen oder KI mit eigenem API-Schlüssel nutzen.",
     "description": "Chrome Web Store extension description in German"
   },
   "actionTitle": {

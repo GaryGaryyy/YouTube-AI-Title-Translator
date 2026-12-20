@@ -101,14 +101,12 @@
     /* Steps container */
     .steps {
       list-style: none;
-      counter-reset: step;
       margin: 0;
       padding: 0;
       display: grid;
       gap: 16px;
     }
     .steps > li {
-      counter-increment: step;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -129,19 +127,6 @@
       gap: 12px;
       min-width: 0;
     }
-    .step-num {
-      display: grid;
-      place-items: center;
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-      border-radius: 9px;
-      background: var(--tint);
-      color: var(--accent);
-      font-size: 14px;
-      font-weight: 700;
-    }
-    .step-num::before { content: counter(step); }
     .steps h2 {
       margin: 0;
       font-size: 17px;
@@ -225,6 +210,9 @@
       letter-spacing: 0.01em;
     }
     .preview-badge {
+      max-width:75%;
+      min-width:0;
+      overflow-wrap:anywhere;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -235,7 +223,7 @@
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
-      white-space: nowrap;
+      white-space: normal;
     }
     .preview-badge[data-state="working"] {
       background: var(--info-bg);
@@ -339,8 +327,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
     #tryLocalBtn {
       display: inline-flex;
@@ -523,7 +512,65 @@
       height: 18px;
     }
 
-    /* Step 3: Local vs AI Comparison + Launch YouTube */
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 650;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; margin-inline-start: auto; font-size: 18px; line-height: 1; }
+    details[open] > summary::after { content: "−"; }
+    summary:focus-visible { outline: 2px solid var(--info); outline-offset: 5px; }
+    #compareHeading { color: var(--info); }
+    #optional { font-size: 12px; color: var(--muted); font-weight: 500; }
+    #pinTip { margin-top: 14px; }
+    #modeComparison .compare-box { margin: 12px 0 10px; }
+    .setup-help { padding: 12px 16px; border-radius: 10px; background: var(--info-bg); font-size: 13px; }
+    #quick { background:var(--soft); border:1px solid var(--border); padding:14px 16px; }
+    #quick summary { color:var(--info); font-size:14px; }
+    #setupGrid { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;margin:12px 0; }
+    #setupGrid .wide { grid-column:1/-1; }
+    #setupGrid label { min-width:0; font-weight:600; }
+    #quick input,#quick select,#quick button { font:inherit; color:var(--text); background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:8px 12px; }
+    #quick input,#quick select { display:block; width:100%; height:42px; margin-top:4px; }
+    #quick input { font-weight:400; }
+    #quick select { appearance:none; padding-inline-end:38px; text-overflow:ellipsis; cursor:pointer; }
+    #quick [aria-invalid=true] { border-color:var(--error); }
+    .field-select { position:relative; display:block; }
+    .field-select::after { content:""; position:absolute; inset-inline-end:16px; top:50%; width:7px; height:7px; border:solid var(--muted); border-width:0 1.6px 1.6px 0; transform:translateY(-75%) rotate(45deg); pointer-events:none; }
+    #modelTip { padding:11px 14px; border-radius:9px; background:var(--info-bg); margin-bottom:10px; }
+    #modelTip strong { color:var(--info); }
+    #aiNote { color:var(--muted); }
+    .setup-actions { display:flex;gap:8px;flex-wrap:wrap;margin-top:12px; }
+    #quick button { cursor:pointer;font-weight:600; }
+    #quick #saveAi { background:var(--info);color:var(--surface);border-color:transparent; }
+    #quick button:disabled { opacity:.65;cursor:wait; }
+    #quick :focus-visible,#packLine:focus-visible { outline:2px solid var(--info);outline-offset:3px; }
+    #aiStatus { overflow-wrap:anywhere;color:var(--success); }
+    #aiStatus[data-error] { color:var(--error); }
+    #aiStatus:empty { display:none; }
+    #packLine { display:inline-flex; gap:7px; align-items:start; font:inherit; font-size:13px; text-align:start; padding:4px; margin:2px 0 5px; color:var(--muted); border:1px dashed var(--info); border-radius:6px; background:none; cursor:pointer; }
+    #packTag { color:var(--info); background:var(--info-bg); font-size:11px; border-radius:4px; padding:1px 5px; }
+    @media(max-width:550px){ #setupGrid { grid-template-columns:minmax(0,1fr); } #quick { padding:12px; } }
+    .setup-help p, #closeNote { margin: 4px 0 0; }
+    #closeNote { color: var(--muted); font-size: 13px; }
+    .steps > li:last-child {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; padding: 8px 2px; box-shadow: none;
+      border: none; background: transparent;
+    }
+    .finish-copy { flex: 1 1 260px; }
+    @media (max-width: 600px) {
+      #openYouTube { width: 100%; justify-content: center; }
+      .preview > figure:first-child, .preview-arrow { display: none; }
+    }
+
     .compare-box {
       background: var(--soft);
       border: 1px solid var(--border);
@@ -540,10 +587,6 @@
       gap: 8px;
       flex-wrap: wrap;
       font-size: 12.5px;
-    }
-    .compare-heading {
-      font-weight: 700;
-      color: var(--text);
     }
     .compare-orig-wrap {
       display: inline-flex;
@@ -591,10 +634,6 @@
       color: var(--text);
     }
     .cmp-col.ai .cmp-col-title { color: var(--accent); }
-    .cmp-col-meta {
-      font-size: 11px;
-      color: var(--muted);
-    }
     .cmp-result {
       margin: 0;
       font-size: 14px;
@@ -616,16 +655,10 @@
       font-size: 11px;
       font-weight: 600;
     }
-    .cmp-note {
-      margin: 0;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
     .launch-notes {
       display: grid;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-top: 8px;
     }
     .launch-notes p {
       margin: 0;
@@ -703,8 +736,13 @@
       .pin-arrow { padding-top: 0; }
     }
   </style>
+  <link rel="stylesheet" href="sharing.css">
   <script src="welcome-locales.js" defer></script>
   <script src="shared.js" defer></script>
+  <script src="service-config.js" defer></script>
+  <script src="sharing.js" defer></script>
+  <script src="popup-locales.js" defer></script>
+  <script src="welcome-ai.js" defer></script>
   <script src="welcome.js" defer></script>
 </head>
 <body>
@@ -730,7 +768,6 @@
       <li>
         <div class="step-head">
           <div class="step-title-group">
-            <span class="step-num" aria-hidden="true"></span>
             <h2 id="chooseLanguage"></h2>
           </div>
           <div class="lang-picker">
@@ -740,6 +777,16 @@
           </div>
         </div>
 
+        <div class="local-trial" id="localTrialRow">
+          <button type="button" id="tryLocalBtn" hidden></button>
+          <p id="tryLocalStatus" role="status" aria-live="polite"></p>
+          <p id="tryLocalOutput" dir="auto"></p>
+        </div>
+
+        <div class="launch-notes">
+          <p id="localNote" hidden></p>
+          <p id="localUnsupported" role="note" hidden></p>
+        </div>
         <div class="preview">
           <figure class="video-card">
             <div class="card-top">
@@ -784,6 +831,7 @@
             <div class="yt-meta">
               <span class="yt-avatar" aria-hidden="true">AI</span>
               <div class="yt-lines">
+                <button type="button" id="packLine" hidden><span id="packTag"></span><span id="packText"></span></button>
                 <p class="video-title" id="exampleTranslated" dir="auto"></p>
                 <p class="original-title" id="exampleOriginalAfter" dir="auto"></p>
                 <p class="channel-line" id="exampleChannelAfter" dir="ltr"></p>
@@ -792,106 +840,122 @@
           </figure>
         </div>
 
-        <div class="local-trial" id="localTrialRow" hidden>
-          <button type="button" id="tryLocalBtn" hidden></button>
-          <p id="tryLocalStatus" role="status" aria-live="polite"></p>
-          <p id="tryLocalOutput" dir="auto"></p>
-        </div>
+        <details id="modeComparison">
+          <summary id="compareHeading"></summary>
+          <div class="compare-box">
+            <div class="compare-top">
+              <span class="compare-orig-wrap">
+                <span id="compareOrigLabel"></span>
+                <span id="compareOrig" dir="auto"></span>
+              </span>
+            </div>
+            <div class="compare-grid">
+              <div class="cmp-col">
+                <div class="cmp-col-head">
+                  <span class="cmp-col-title" id="compareLocalLabel"></span>
+                </div>
+                <p class="cmp-result"><span id="compareLocalResult" dir="auto"></span></p>
+              </div>
+              <div class="cmp-col ai">
+                <div class="cmp-col-head">
+                  <span class="cmp-col-title" id="compareAiLabel"></span>
+                </div>
+                <p class="cmp-result"><span class="cmp-tag" id="compareAiTag"></span><span id="compareAiResult" dir="auto"></span></p>
+              </div>
+            </div>
+          </div>
+          <details id="quick" class="setup-help">
+            <summary id="setupTitle"></summary>
+            <div id="setupGrid">
+              <label><span id="providerLabel"></span>
+                <span class="field-select"><select id="vendor">
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Claude</option>
+                  <option value="deepseek">DeepSeek</option>
+                  <option id="customOption" value="custom"></option>
+                </select></span>
+              </label>
+              <label id="presetField"><span id="modelLabel"></span>
+                <span class="field-select"><select id="models"></select></span>
+              </label>
+              <label id="modelField" hidden><span id="manualLabel"></span>
+                <input id="manualModel" dir="ltr" autocomplete="off" spellcheck="false" maxlength="160">
+              </label>
+              <label class="wide" id="urlField" hidden><span id="endpointLabel"></span>
+                <input type="url" id="endpoint" dir="ltr" autocomplete="off" spellcheck="false" placeholder="http://localhost:11434/v1/chat/completions">
+              </label>
+              <label class="wide">API Key
+                <input id="quickKey" type="password" dir="ltr" autocomplete="off" spellcheck="false">
+              </label>
+            </div>
+            <aside id="modelTip"><strong>💡 <span id="tipTitle"></span></strong><p id="tipBody"></p></aside>
+            <p id="aiNote"></p>
+            <div class="setup-actions">
+              <button type="button" id="saveAi"></button>
+              <button type="button" id="useLocal"></button>
+            </div>
+            <p id="aiStatus" role="status" aria-live="polite"></p>
+          </details>
+        </details>
       </li>
 
       <li>
-        <div class="step-head">
-          <div class="step-title-group">
-            <span class="step-num" aria-hidden="true"></span>
-            <h2 id="pinTitle"></h2>
-          </div>
-        </div>
-        <p id="pinTip"></p>
-        <div class="pin-flow">
-          <div class="pin-card">
-            <div class="pin-card-head">
-              <span class="pin-step-pill p1" aria-hidden="true">1</span>
-              <span id="pinStep1"></span>
-            </div>
-            <div class="pin-stage" aria-hidden="true">
-              <div class="chrome-url">youtube.com</div>
-              <span class="toolbar-btn">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4.5 8 A1.5 1.5 0 0 1 6 6.5 H9.4 A2.1 2.1 0 1 1 13.6 6.5 H17 A1.5 1.5 0 0 1 18.5 8 V11.4 A2.1 2.1 0 1 1 18.5 15.6 V19 A1.5 1.5 0 0 1 17 20.5 H6 A1.5 1.5 0 0 1 4.5 19 V15.6 A2.1 2.1 0 1 0 4.5 11.4 Z"></path>
+        <details id="pinGuide">
+          <summary><span id="pinTitle"></span><small id="optional"></small></summary>
+          <p id="pinTip"></p>
+          <div class="pin-flow">
+            <div class="pin-card">
+              <div class="pin-card-head">
+                <span class="pin-step-pill p1" aria-hidden="true">1</span>
+                <span id="pinStep1"></span>
+              </div>
+              <div class="pin-stage" aria-hidden="true">
+                <div class="chrome-url">youtube.com</div>
+                <span class="toolbar-btn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 8 A1.5 1.5 0 0 1 6 6.5 H9.4 A2.1 2.1 0 1 1 13.6 6.5 H17 A1.5 1.5 0 0 1 18.5 8 V11.4 A2.1 2.1 0 1 1 18.5 15.6 V19 A1.5 1.5 0 0 1 17 20.5 H6 A1.5 1.5 0 0 1 4.5 19 V15.6 A2.1 2.1 0 1 0 4.5 11.4 Z"></path>
+                  </svg>
+                </span>
+                <svg class="toolbar-dots" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="5" r="1.9"></circle>
+                  <circle cx="12" cy="12" r="1.9"></circle>
+                  <circle cx="12" cy="19" r="1.9"></circle>
                 </svg>
-              </span>
-              <svg class="toolbar-dots" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5" r="1.9"></circle>
-                <circle cx="12" cy="12" r="1.9"></circle>
-                <circle cx="12" cy="19" r="1.9"></circle>
-              </svg>
+              </div>
+            </div>
+
+            <span class="pin-arrow" aria-hidden="true"></span>
+
+            <div class="pin-card">
+              <div class="pin-card-head">
+                <span class="pin-step-pill p2" aria-hidden="true">2</span>
+                <span id="pinStep2"></span>
+              </div>
+              <div class="pin-stage" aria-hidden="true">
+                <img class="pin-ext-icon" src="icon/icon48.png" alt="">
+                <span class="pin-ext-name" id="pinExtName"></span>
+                <span class="pin-action">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 17v5"></path>
+                    <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+                  </svg>
+                </span>
+              </div>
             </div>
           </div>
-
-          <span class="pin-arrow" aria-hidden="true"></span>
-
-          <div class="pin-card">
-            <div class="pin-card-head">
-              <span class="pin-step-pill p2" aria-hidden="true">2</span>
-              <span id="pinStep2"></span>
-            </div>
-            <div class="pin-stage" aria-hidden="true">
-              <img class="pin-ext-icon" src="icon/icon48.png" alt="">
-              <span class="pin-ext-name" id="pinExtName"></span>
-              <span class="pin-action">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 17v5"></path>
-                  <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
-                </svg>
-              </span>
-            </div>
-          </div>
-        </div>
+        </details>
       </li>
 
       <li>
-        <div class="step-head">
-          <div class="step-title-group">
-            <span class="step-num" aria-hidden="true"></span>
-            <h2 id="readyTitle"></h2>
-          </div>
+        <div class="finish-copy">
+          <h2 id="readyTitle"></h2>
+          <p id="closeNote"></p>
         </div>
-        <div class="compare-box">
-          <div class="compare-top">
-            <span class="compare-heading" id="compareHeading"></span>
-            <span class="compare-orig-wrap">
-              <span id="compareOrigLabel"></span>
-              <span id="compareOrig" dir="auto"></span>
-            </span>
-          </div>
-          <div class="compare-grid">
-            <div class="cmp-col">
-              <div class="cmp-col-head">
-                <span class="cmp-col-title" id="compareLocalLabel"></span>
-                <span class="cmp-col-meta" id="compareLocalMeta"></span>
-              </div>
-              <p class="cmp-result"><span id="compareLocalResult" dir="auto"></span></p>
-              <p class="cmp-note" id="compareLocalNote"></p>
-            </div>
-            <div class="cmp-col ai">
-              <div class="cmp-col-head">
-                <span class="cmp-col-title" id="compareAiLabel"></span>
-                <span class="cmp-col-meta" id="compareAiMeta"></span>
-              </div>
-              <p class="cmp-result"><span class="cmp-tag" id="compareAiTag"></span><span id="compareAiResult" dir="auto"></span></p>
-              <p class="cmp-note" id="compareAiNote"></p>
-            </div>
-          </div>
-        </div>
-        <div class="launch-notes">
-          <p id="localNote" hidden></p>
-          <p id="localUnsupported" role="note" hidden></p>
-          <p id="aiNote"></p>
-        </div>
-        <a id="openYouTube" href="https://www.youtube.com/" target="_blank" rel="noopener"></a>
+        <a id="openYouTube" href="https://www.youtube.com/" rel="noreferrer"></a>
       </li>
     </ol>
 
+    <div id="sharingConsent" role="status"></div>
     <p id="privacy"></p>
   </main>
 </body>

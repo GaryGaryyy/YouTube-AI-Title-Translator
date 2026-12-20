@@ -4,7 +4,7 @@
     "description": "Chrome Web Store extension name in English"
   },
   "extDescription": {
-    "message": "Translate YouTube titles into your chosen language and keep the original title visible. Settings and API keys stay in your browser.",
+    "message": "Read YouTube titles in two languages. Translate on your device for free or use your own AI key for topic labels.",
     "description": "Chrome Web Store extension description in English"
   },
   "actionTitle": {

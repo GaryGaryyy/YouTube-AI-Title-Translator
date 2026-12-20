@@ -1,0 +1,185 @@
+:root {
+  color-scheme: light dark;
+  --background: #f7f8fa;
+  --surface: #fff;
+  --text: #20242d;
+  --muted: #535e70;
+  --line: #dfe3e9;
+  --soft: #f6f7fa;
+  --accent: #d9153c;
+  --action: #bd1235;
+  --tint: #fff2f4;
+  --error: #a52335;
+  --success: #146c43;
+  --success-bg: #edf9f0;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-width: 280px;
+  background: var(--background);
+  color: var(--text);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.page { max-width: 680px; margin: 52px auto; padding: 0 24px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  color: var(--text);
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+.brand-mark {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 12px 45px #18243e08;
+}
+h1, h2 { margin: 0; letter-spacing: -.025em; line-height: 1.25; overflow-wrap: anywhere; }
+h1 { font-size: clamp(23px, 4vw, 30px); }
+h2 { font-size: 23px; }
+.intro { color: var(--muted); margin: 9px 0 26px; }
+.uninstalled {
+  display: flex;
+  color: var(--success);
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 650;
+  margin-bottom: 16px;
+}
+.uninstalled > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--success-bg);
+}
+fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+legend { font-weight: 650; margin-bottom: 10px; padding: 0; }
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.option:hover { border-color: var(--accent); }
+.option:has(input:checked) { background: var(--tint); border-color: var(--accent); }
+.option span { overflow-wrap: anywhere; }
+input[type="radio"], input[type="checkbox"] {
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.message { margin-top: 25px; }
+.message label { display: block; font-weight: 650; margin-bottom: 8px; }
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 114px;
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.message-meta {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.message-meta p { margin: 0; }
+#count { white-space: nowrap; }
+.diagnostics {
+  margin-top: 20px;
+  padding: 13px;
+  background: var(--soft);
+  border-radius: 10px;
+}
+.diagnostics-checkbox { display: flex; gap: 10px; align-items: center; cursor: pointer; font-weight: 600; }
+.text-button { display: inline-block; background: none; padding: 8px 0 0; border: 0; color: var(--action); font: inherit; cursor: pointer; text-decoration: underline; }
+.diagnostic-values { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5px 12px; font-size: 13.5px; margin: 8px 0 0; }
+.diagnostic-values dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.notice { color: var(--muted); font-size: 12.5px; margin: 24px 0 14px; padding-top: 17px; border-top: 1px solid var(--line); }
+.status { color: var(--error); margin: 0 0 12px; }
+.status:empty { display: none; }
+.actions { display: flex; align-items: stretch; flex-wrap: wrap; gap: 10px; }
+.primary, .secondary {
+  padding: 11px 22px;
+  border-radius: 10px;
+  min-height: 44px;
+  font: 650 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+.primary { background: var(--action); border: 1px solid transparent; color: #fff; }
+.primary:hover:enabled { filter: brightness(.94); }
+.secondary { color: var(--text); background: var(--surface); border: 1px solid var(--line); }
+.secondary:hover:enabled { border-color: var(--accent); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.muted { color: var(--muted); }
+.done { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 22px; }
+.done-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--success-bg); color: var(--success); font-size: 24px; margin-bottom: 12px; }
+.done p { margin: 8px 0 0; }
+.next-steps { margin-top: 22px; padding: 16px; border-radius: 12px; background: var(--soft); }
+.next-steps p { margin: 0 0 14px; }
+.next-links { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+a { color: var(--action); font-weight: 600; text-underline-offset: 3px; }
+a.reinstall { font-weight: 500; color: var(--muted); }
+footer { display: flex; flex-wrap: wrap; gap: 7px 22px; justify-content: center; margin-top: 22px; font-size: 13px; }
+footer a { color: var(--muted); font-weight: 500; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #12141a;
+    --surface: #1e222b;
+    --text: #f0f2f6;
+    --muted: #b0bbce;
+    --line: #3b4354;
+    --soft: #292e39;
+    --accent: #ff6c8b;
+    --action: #ef496b;
+    --tint: #352330;
+    --error: #ff9eae;
+    --success: #83dbab;
+    --success-bg: #193f32;
+  }
+  .primary { background: #cf1640; }
+}
+@media (max-width: 520px) {
+  .page { margin: 26px auto; padding: 0 15px; }
+  .panel { padding: 20px; border-radius: 15px; }
+  .options { grid-template-columns: minmax(0, 1fr); }
+  .primary { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+.diagnostic-values dt { overflow-wrap: anywhere; }
+@media (max-width: 340px) {
+  .diagnostic-values { grid-template-columns: minmax(0, 1fr); }
+  .diagnostic-values dd { text-align: start; margin-bottom: 4px; }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>使用洞察 · YouTube AI 标题翻译</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main id="login-view" class="login-view">
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="brand-icon" aria-hidden="true"><span>译</span></div>
+      <p class="product-name">YouTube AI 标题翻译</p>
+      <h1 id="login-title">使用洞察</h1>
+      <p class="login-description">登录以查看运行统计汇总、主动反馈与卸载原因。</p>
+      <form id="login-form">
+        <label for="secret">管理访问密钥</label>
+        <input id="secret" type="password" autocomplete="off" required placeholder="输入密钥">
+        <button class="primary-button" type="submit">进入看板</button>
+      </form>
+      <p id="login-error" class="error-text" role="alert"></p>
+      <p class="login-note">私人管理页面 · 密钥仅保留在当前页面内存</p>
+    </section>
+  </main>
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon" aria-hidden="true"><span>译</span></div><div><strong>使用洞察</strong><small>YouTube AI 标题翻译</small></div></div>
+      <nav aria-label="看板导航">
+        <a class="active" href="#overview"><span class="nav-icon" aria-hidden="true">▦</span>概览</a>
+        <a href="#onboarding"><span class="nav-icon" aria-hidden="true">◉</span>首用阻断</a>
+        <a href="#translation"><span class="nav-icon" aria-hidden="true">↗</span>翻译表现</a>
+        <a href="#feedback"><span class="nav-icon" aria-hidden="true">☷</span>用户反馈</a>
+        <a href="#uninstall"><span class="nav-icon" aria-hidden="true">↪</span>卸载原因</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="private-label"><span aria-hidden="true"></span> 私有看板</div>
+        <p>数据保留最近 90 个 UTC 日。</p>
+        <button id="logout" class="quiet-button" type="button">退出登录</button>
+      </div>
+    </aside>
+    <main class="workspace">
+      <header class="page-header">
+        <div><p class="eyebrow">扩展运行统计</p><h1>使用洞察</h1><p>跟踪翻译效果、首用问题与用户提交的反馈。</p></div>
+        <div class="header-actions">
+          <label class="version-control"><span>扩展版本</span><select id="version"><option value="">全部版本</option></select></label>
+          <div class="period-control" role="group" aria-label="时间范围">
+            <button data-days="7" type="button" aria-pressed="false">7 天</button><button data-days="30" type="button" aria-pressed="true">30 天</button><button data-days="90" type="button" aria-pressed="false">90 天</button>
+          </div>
+          <button id="refresh" class="icon-button" type="button" aria-label="刷新数据" title="刷新数据">↻</button>
+        </div>
+      </header>
+      <div class="range-strip">
+        <div><span class="status-dot"></span><span id="date-range">正在加载数据…</span></div>
+        <div class="export-actions"><label for="export-type" class="sr-only">导出数据类型</label><select id="export-type"><option value="metrics">运行统计</option><option value="feedback">反馈汇总</option><option value="uninstall">卸载汇总</option></select><button id="export" class="secondary-button" type="button">导出 CSV <span aria-hidden="true">↓</span></button></div>
+      </div>
+      <p id="dashboard-error" class="error-text" role="alert" hidden></p>
+      <p id="sample-notice" class="sample-notice" role="status" hidden></p>
+      <section id="overview" class="dashboard-section" aria-labelledby="overview-title">
+        <div class="section-heading"><div><h2 id="overview-title">概览</h2><p>当前筛选范围内的实际提交与事件次数。</p></div><span class="section-note">报告次数 · UTC</span></div>
+        <div class="kpi-grid">
+          <article class="kpi"><p>运行报告</p><strong id="kpi-reports">—</strong><small>扩展提交的批次数</small></article>
+          <article class="kpi"><p>翻译成功率</p><strong id="kpi-success">—</strong><small id="kpi-success-note">成功 ÷ 已报告的完成事件</small></article>
+          <article class="kpi"><p>主动反馈</p><strong id="kpi-feedback">—</strong><small id="kpi-feedback-note">等待处理的反馈</small></article>
+          <article class="kpi"><p>卸载问卷</p><strong id="kpi-uninstall">—</strong><small>全版本自愿提交</small></article>
+        </div>
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h3>运行报告趋势</h3><p>每日上报批次</p></div><span class="chart-key"><i></i> 运行报告</span></div>
+          <div id="reports-chart" class="chart" role="img" aria-label="每日运行报告趋势图"></div>
+          <p class="chart-note">同一安装实例可以多次提交。所有统计均为报告或事件次数，无法用于计算人数、活跃用户或用户留存率。</p>
+        </article>
+      </section>
+      <section id="onboarding" class="dashboard-section" aria-labelledby="onboarding-title">
+        <div class="section-heading"><div><h2 id="onboarding-title">首用阻断</h2><p>观察本地模型准备情况、下载与 AI 服务验证的阻断点。</p></div></div>
+        <div class="two-columns">
+          <article class="panel"><div class="panel-heading"><div><h3>本地模型探测</h3><p>探测结果事件</p></div></div><div id="probe-bars" class="bars"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>下载与服务验证</h3><p>开始、成功与失败的独立事件</p></div></div><div id="setup-bars" class="bars"></div><p class="chart-note">不同事件可能来自不同实例或报告。无法关联为个人漏斗。</p></article>
+        </div>
+      </section>
+      <section id="translation" class="dashboard-section" aria-labelledby="translation-title">
+        <div class="section-heading"><div><h2 id="translation-title">翻译表现</h2><p>本地与 AI 模式的完成结果、失败分类和恢复次数。</p></div></div>
+        <div class="two-columns">
+          <article class="panel"><div class="panel-heading"><div><h3>模式表现</h3><p>已报告的成功与失败事件</p></div></div><div class="mode-grid" id="mode-performance"></div><p class="chart-note">完成事件不足 20 次时，成功率仅供参考。</p></article>
+          <article class="panel"><div class="panel-heading"><div><h3>失败分类</h3><p>扩展上报的分类事件</p></div><strong class="submetric" id="recovered">—</strong></div><div id="failure-bars" class="bars"></div><p class="chart-note">分类事件与模式失败事件可能采用不同统计口径。</p></article>
+        </div>
+        <article class="panel chart-panel"><div class="panel-heading"><div><h3>翻译完成趋势</h3><p>每日成功及失败事件总计</p></div><span class="chart-key"><i></i> 成功 <i class="failure-dot"></i> 失败</span></div><div id="translation-chart" class="chart" role="img" aria-label="每日翻译成功与失败事件趋势图"></div></article>
+      </section>
+      <section id="feedback" class="dashboard-section" aria-labelledby="feedback-title">
+        <div class="section-heading"><div><h2 id="feedback-title">用户反馈</h2><p>主动提交的建议与问题，可更改处理状态。</p></div></div>
+        <div class="two-columns feedback-summary">
+          <article class="panel"><div class="panel-heading"><div><h3>反馈分类</h3><p>问题与建议的报告次数</p></div></div><div id="feedback-bars" class="bars"></div></article>
+          <article class="panel"><div class="panel-heading"><div><h3>处理进度</h3><p>当前状态</p></div></div><div id="status-bars" class="bars"></div><p class="chart-note">未提供版本的反馈仅在全部版本中显示。</p></article>
+        </div>
+        <article class="panel feedback-panel">
+          <div class="panel-heading"><div><h3>反馈列表</h3><p id="feedback-count">正在加载反馈…</p></div><label class="status-control"><span class="sr-only">筛选处理状态</span><select id="feedback-status"><option value="">全部状态</option><option value="new">待处理</option><option value="reviewing">处理中</option><option value="resolved">已解决</option></select></label></div>
+          <div id="feedback-list" class="feedback-list" aria-live="polite"></div>
+          <div class="pagination"><button id="previous-page" class="secondary-button" type="button" disabled>上一页</button><span id="pagination-label">—</span><button id="next-page" class="secondary-button" type="button" disabled>下一页</button></div>
+        </article>
+      </section>
+      <section id="uninstall" class="dashboard-section" aria-labelledby="uninstall-title">
+        <div class="section-heading"><div><h2 id="uninstall-title">卸载原因</h2><p>自愿提交的问卷原因分布。</p></div><span class="section-note">全版本 · 不受版本筛选影响</span></div>
+        <article class="panel"><div class="panel-heading"><div><h3>原因分布</h3><p>每个选项的提交次数</p></div></div><div id="uninstall-bars" class="bars uninstall-bars"></div><p class="chart-note">问卷提交次数仅反映愿意回答的人，无法代表卸载总量或卸载率。</p></article>
+      </section>
+      <footer class="workspace-footer">数据来自用户允许的运行统计汇总与主动提交。历史数据已按 90 天窗口筛选。</footer>
+    </main>
+  </div>
+</body>
+</html>

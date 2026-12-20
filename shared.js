@@ -10,6 +10,77 @@
         "zh-Hans", "en", "ja", "ko", "th", "es", "fr", "de", "pt", "id", "vi", "ru", "ar", "hi"
     ]);
 
+    // Chrome can leave create() pending indefinitely during component downloads.
+    // Let the user retry and release any engine Chrome finishes after the deadline.
+    function waitForLocalEngine(creation) {
+        return new Promise((resolve, reject) => {
+            let expired = false;
+            const timer = setTimeout(() => {
+                expired = true;
+                reject(Object.assign(new Error("Language pack timeout"), { name: "TimeoutError" }));
+            }, 120000);
+            Promise.resolve(creation).then(engine => {
+                clearTimeout(timer);
+                if (expired) {
+                    try { engine?.destroy?.(); } catch { /* already closed */ }
+                } else resolve(engine);
+            }, error => {
+                clearTimeout(timer);
+                reject(error);
+            });
+        });
+    }
+
+    const PRESETS = {
+        openai: {
+            url: "https://api.openai.com/v1/chat/completions",
+            helpUrl: "https://platform.openai.com/api-keys",
+            models: [
+                { id: "gpt-6-luna", name: "GPT-6 Luna", tier: "tierRecommended" },
+                { id: "gpt-6.1-terra", name: "GPT-6.1 Terra", tier: "" },
+                { id: "gpt-6.1-sol", name: "GPT-6.1 Sol", tier: "" }
+            ]
+        },
+        anthropic: {
+            url: "https://api.anthropic.com/v1/messages",
+            helpUrl: "https://console.anthropic.com/settings/keys",
+            models: [
+                { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", tier: "tierRecommended" },
+                { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", tier: "" },
+                { id: "claude-opus-5-5", name: "Claude Opus 5.5", tier: "" }
+            ]
+        },
+        deepseek: {
+            url: "https://api.deepseek.com/chat/completions",
+            helpUrl: "https://platform.deepseek.com/api_keys",
+            models: [
+                { id: "deepseek-flash", name: "DeepSeek V4.1 Flash", tier: "tierRecommended" },
+                { id: "deepseek-v4-pro", name: "DeepSeek V4 Pro", tier: "" }
+            ]
+        },
+        custom: {
+            url: "",
+            helpUrl: "https://github.com/GaryGaryyy/YouTube-AI-Title-Translator#custom-endpoint",
+            models: []
+        }
+    };
+
+    function validateCustomEndpoint(url) {
+        let parsed;
+        try { parsed = new URL(url); } catch (e) { return { ok: false, key: "endpointInvalid" }; }
+        const localHttp = parsed.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(parsed.hostname);
+        if ((parsed.protocol !== "https:" && !localHttp) || parsed.username || parsed.password) {
+            return { ok: false, key: "endpointHttps" };
+        }
+        return { ok: true, url: parsed };
+    }
+
+    function testFailKey(error) {
+        const type = error && error.type;
+        return { auth:"testFailAuth", quota:"testFailQuota", model:"testFailModel", parameter:"testFailParameter",
+            extension:"testFailExtension", parse:"testFailResponse", empty:"testFailEmpty", network:"testFailNetwork", service:"testFailService" }[type] || "testFailed";
+    }
+
     const RETIRED_PROVIDERS = ["google", "minimax", "zhipu", "kimi"];
 
     // 用户从未保存过语言时，跟随浏览器界面语言；识别不了的语言回落英文。
@@ -103,6 +174,13 @@
         };
     }
 
+    function getAiCacheScope(stored, provider, active) {
+        const revision = stored.customEndpointCacheRevision?.revision;
+        // The initial revision keeps v8.2 cache keys usable. Later endpoints get separate keys.
+        return JSON.stringify(provider === "custom" && Number.isSafeInteger(revision) && revision > 0
+            ? [provider, active.model, revision] : [provider, active.model]);
+    }
+
     function buildPublicConfig(stored, browserLanguage) {
         const normalized = migrateProviderSettings(stored).stored;
         const provider = normalized.selectedProvider || "deepseek";
@@ -117,7 +195,7 @@
             translationMode,
             configured,
             batchSize: getModelBatchSize(active?.model),
-            cacheScope: configured ? JSON.stringify([provider, active.model]) : "",
+            cacheScope: configured ? getAiCacheScope(normalized, provider, active) : "",
             targetLanguage: SUPPORTED_TARGET_LANGUAGES.has(stored.targetLanguage) ? stored.targetLanguage : defaults.targetLanguage,
             uiLanguage: SUPPORTED_UI_LANGUAGES.has(stored.uiLanguage) ? stored.uiLanguage : defaults.uiLanguage,
             ...getDisplayPreferences(stored, translationMode)
@@ -125,8 +203,9 @@
     }
 
     return {
+        waitForLocalEngine, PRESETS, validateCustomEndpoint, testFailKey,
         SUPPORTED_TARGET_LANGUAGES, SUPPORTED_UI_LANGUAGES, RETIRED_PROVIDERS,
         isChineseLanguage, normalizeSkipLanguages,
-        getBrowserDefaultLanguages, getBrowserLanguage, migrateProviderSettings, getModelBatchSize, getDisplayPreferences, buildPublicConfig
+        getBrowserDefaultLanguages, getBrowserLanguage, migrateProviderSettings, getModelBatchSize, getDisplayPreferences, getAiCacheScope, buildPublicConfig
     };
 });

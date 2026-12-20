@@ -1,0 +1,54 @@
+🎬 BILINGUAL YOUTUBE TITLES — Translation on top, original below, understood at a glance!
+
+No hovering, no clutter. Read global YouTube titles naturally across feeds, search, and Shorts.
+
+━━━━━━━━━━━━━━
+✨ KEY FEATURES
+━━━━━━━━━━━━━━
+
+📌 BILINGUAL DISPLAY · FLEXIBLE ORDER
+• Shows translation and original together right in place
+• Switch between Translated First or Original First anytime
+• Works on Home, Search, Watch pages, Shorts, and Mobile YouTube
+
+⚡ FREE ON-DEVICE + CONTEXT-AWARE AI
+• On supported devices and language pairs, use Chrome 138+ on-device translation (free, no API key)
+• Optional AI mode: bring your own API key for cloud or local compatible models
+• Automatic topic tags in AI mode: [Tech] [Music] [Life] [Finance] [Gaming]
+
+🎯 SMART SKIP · INSTANT SHORTCUT
+• Automatically skips your target language (Simplified & Traditional Chinese skip each other)
+• Choose any extra familiar languages to skip
+• Press Alt+Shift+T anytime to pause or resume translation
+
+🚀 LOCAL CACHE · ONE-CLICK RETRY
+• Caches translations in your browser to save requests and quota
+• Click any failed badge to retry immediately
+
+━━━━━━━━━━━━━━
+🧭 3-STEP QUICK START
+━━━━━━━━━━━━━━
+
+1️⃣ Install, confirm your target language on the welcome page, and pin the icon
+2️⃣ Open YouTube to translate on-device (click to download language packs on first use)
+3️⃣ Want AI phrasing & topic tags? Choose a provider on the welcome page or in the toolbar, then verify and save your API key. Provider charges may apply
+
+━━━━━━━━━━━━━━
+🔒 LANGUAGES & PRIVACY
+━━━━━━━━━━━━━━
+
+🌍 12 target languages & 14 interface languages supported
+
+On-device translation runs on your device and does not send titles to an AI provider. Chrome may download language packs on first use.
+
+Keys and settings are stored in this browser. AI translation and configuration tests send title text and the credentials needed for the API call directly to your chosen provider. That provider processes them under its own privacy policy.
+
+If you opt in, the developer receives weekly totals for translation, language packs, checks and errors, plus the extension version, via Cloudflare for up to 90 days. No titles, URLs, keys or user IDs. Turn off anytime in More settings.
+
+What would you like to share?
+Your category, text and diagnostics you choose to include will be sent to the developer through Cloudflare and kept for up to 90 days.
+
+Why did you uninstall?
+If you submit, your selected reason will be sent to the developer through Cloudflare and kept for up to 90 days.
+
+Sharing is off by default. Settings clicks, review state and display counts stay local. Feedback requires no login. Diagnostics are optional and can be previewed before sending. You can skip the post-uninstall survey.

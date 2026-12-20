@@ -1,0 +1,51 @@
+🎬 ZWEISPRACHIGE YOUTUBE-TITEL — Übersetzung oben, Original darunter, sofort verständlich!
+
+Kein Drüberfahren nötig. Verstehe internationale Videos direkt im Feed, in der Suche und bei Shorts.
+
+━━━━━━━━━━━━━━
+✨ HIGHLIGHTS
+━━━━━━━━━━━━━━
+
+📌 ZWEISPRACHIG · REIHENFOLGE WÄHLBAR
+• Zeigt Übersetzung und Originaltitel direkt zusammen an
+• Jederzeit zwischen „Übersetzung zuerst“ und „Original zuerst“ wechseln
+• Läuft auf Startseite, Suche, Videoseiten, Shorts und mobilem YouTube
+
+⚡ LOKAL KOSTENLOS + KONTEXTSTARKE KI
+• Sofort startklar mit Chromes lokaler Übersetzung ab Chrome 138 (kostenlos, ohne Schlüssel)
+• Optionaler KI-Modus: eigenen API-Schlüssel für kompatible Cloud- oder Lokalmodelle nutzen
+• Automatische Themen-Tags im KI-Modus: [Tech] [Musik] [Leben] [Finanzen] [Gaming]
+
+🎯 SMARTES ÜBERSPRINGEN · SHORTCUT
+• Überspringt automatisch deine Zielsprache sowie vertraute Sprachen
+• Mit Alt+Shift+T jederzeit sofort pausieren oder fortsetzen
+
+🚀 LOKALER CACHE · 1-KLICK-WIEDERHOLUNG
+• Speichert Übersetzungen im Browser und spart doppelte Anfragen
+• Fehlerhafte Titel lassen sich mit einem Klick erneut übersetzen
+
+━━━━━━━━━━━━━━
+🧭 IN 3 SCHRITTEN STARTKLAR
+━━━━━━━━━━━━━━
+
+1️⃣ Installieren, Zielsprache auf der Startseite bestätigen und Symbol anheften
+2️⃣ YouTube öffnen und lokal übersetzen (beim ersten Mal Sprachpaket laden)
+3️⃣ KI-Qualität & Tags gewünscht? Symbol anklicken, KI-Modus wählen und Schlüssel eingeben
+
+━━━━━━━━━━━━━━
+🔒 SPRACHEN & DATENSCHUTZ
+━━━━━━━━━━━━━━
+
+🌍 12 Zielsprachen und 14 Oberflächensprachen
+
+Die Übersetzung läuft auf Ihrem Gerät und sendet keine Titel an KI-Anbieter. Schlüssel und Einstellungen bleiben in diesem Browser.  Beim ersten Einsatz kann Chrome Sprachpakete herunterladen.
+
+Schlüssel und Einstellungen werden in diesem Browser gespeichert. KI-Übersetzungen und Konfigurationstests senden Titel und die für den API-Aufruf nötigen Zugangsdaten direkt an den gewählten Anbieter. Dieser verarbeitet sie gemäß seiner eigenen Datenschutzerklärung.
+
+Nach Zustimmung erhält der Entwickler über Cloudflare wöchentliche Summen zu Übersetzungen, Sprachpaketen, Prüfungen und Fehlern sowie die Erweiterungsversion. Maximal 90 Tage, ohne Titel, URLs, Schlüssel oder Nutzer-IDs. Jederzeit in weiteren Einstellungen abschaltbar.
+
+Was möchtest du mitteilen?
+Kategorie, Text und freiwillig angehängte Diagnosedaten werden über Cloudflare an den Entwickler gesendet und bis zu 90 Tage gespeichert.
+
+Warum hast du die Erweiterung deinstalliert?
+Bei der Übermittlung wird der gewählte Grund über Cloudflare an den Entwickler gesendet und bis zu 90 Tage gespeichert.

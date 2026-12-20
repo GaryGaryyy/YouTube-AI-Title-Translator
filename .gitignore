@@ -2,3 +2,12 @@
 *.zip
 
 dist/
+
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
+backend/worker-configuration.d.ts
+
+backend/.private/
+output/playwright/

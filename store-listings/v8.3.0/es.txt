@@ -1,0 +1,51 @@
+🎬 TÍTULOS BILINGÜES EN YOUTUBE — Traducción arriba, original abajo, ¡al instante!
+
+Sin pasar el ratón. Entiende vídeos de todo el mundo mientras navegas por YouTube.
+
+━━━━━━━━━━━━━━
+✨ FUNCIONES CLAVE
+━━━━━━━━━━━━━━
+
+📌 VISTA BILINGÜE · ORDEN FLEXIBLE
+• Muestra la traducción y el título original juntos en su sitio
+• Cambia entre «Traducción primero» u «Original primero» cuando quieras
+• Compatible con Inicio, Búsqueda, Vídeos, Shorts y versión móvil
+
+⚡ MODO LOCAL GRATIS + IA CONTEXTUAL
+• Listo al instante con la traducción local de Chrome 138+ (gratis y sin clave API)
+• Modo IA opcional: usa tu propia clave API con modelos compatibles en la nube o locales
+• Etiquetas automáticas en modo IA: [Tech] [Música] [Vida] [Finanzas] [Juegos]
+
+🎯 OMISIÓN INTELIGENTE · ATAJO RÁPIDO
+• Omite automáticamente tu idioma objetivo y los idiomas que ya dominas
+• Pulsa Alt+Shift+T para pausar o reanudar al instante
+
+🚀 CACHÉ LOCAL · REINTENTO EN UN CLIC
+• Guarda traducciones en tu navegador para evitar solicitudes repetidas
+• Haz clic en cualquier aviso de error para reintentar al momento
+
+━━━━━━━━━━━━━━
+🧭 EMPIEZA EN 3 PASOS
+━━━━━━━━━━━━━━
+
+1️⃣ Instala, confirma tu idioma en la bienvenida y fija el icono en la barra
+2️⃣ Abre YouTube para traducir localmente (descarga el paquete la primera vez)
+3️⃣ ¿Quieres IA y etiquetas? Abre el icono, cambia a modo IA y añade tu clave API
+
+━━━━━━━━━━━━━━
+🔒 IDIOMAS Y PRIVACIDAD
+━━━━━━━━━━━━━━
+
+🌍 12 idiomas de destino y 14 idiomas de interfaz
+
+La traducción se ejecuta en tu dispositivo y no envía títulos a proveedores de IA. Las claves y los ajustes permanecen en este navegador. Chrome puede descargar paquetes de idiomas la primera vez.
+
+Las claves y los ajustes se guardan en este navegador. La traducción con IA y las pruebas de configuración envían los títulos y las credenciales necesarias para llamar a la API directamente al proveedor elegido. Este los trata conforme a su política de privacidad.
+
+Si aceptas, el desarrollador recibirá por Cloudflare los totales semanales de traducciones, paquetes de idiomas, verificaciones y errores, y la versión de la extensión. Se guardan hasta 90 días, sin títulos, URL, claves ni identificadores. Desactívalo en Más ajustes.
+
+¿Qué quieres compartir?
+La categoría, el texto y los diagnósticos que decidas incluir se enviarán al desarrollador a través de Cloudflare y se conservarán hasta 90 días.
+
+¿Por qué desinstalaste la extensión?
+Si envías la respuesta, el motivo elegido se enviará al desarrollador a través de Cloudflare y se conservará hasta 90 días.
